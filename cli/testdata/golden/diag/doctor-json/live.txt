@@ -1,0 +1,10 @@
+# as doctor-json/healthy
+# args: ABOX_TEST_SERVER_LIVE=1 doctor --json
+# exit: 1
+--- stdout: changed
+-.checks[38].detail = "abox-opencode.service is idle (starts on use)"
++.checks[38].detail = "abox-opencode.service is active"
+-.checks[42].detail = "running; abox-opencode.service is idle (starts on use)"
++.checks[42].detail = "running"
+-.checks[46].detail = "idle (starts on use): not asked, which would start it. agentd checks its models at its first run"
++.checks[46].detail = "v2.4.0, instance 4242, model deepseek/deepseek-flash"

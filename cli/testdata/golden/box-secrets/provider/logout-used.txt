@@ -1,0 +1,5 @@
+# args: provider logout deepseek
+# exit: 1
+--- stdout
+--- stderr
+abox: provider deepseek is still used by default model, small model. Point those models at another provider first. Run sudo abox model set default|small|abox <provider/model>

@@ -1,0 +1,17 @@
+# as uninstall/yes
+# args: purge-retained --dry-run
+# exit: 0
+--- stdout
+Purge plan: what the uninstall kept
+  remove  <ROOT>/var/backups/abox
+  remove  <ROOT>/var/lib/abox/skills
+  remove  <ROOT>/var/log/abox
+  remove  <ROOT>/var/backups/hindsight
+  remove  <ROOT>/var/lib/hindsight
+  remove  the credential <ROOT>/etc/credstore.encrypted/abox-github-token.cred
+  remove  the credential <ROOT>/etc/credstore.encrypted/abox-hindsight-db-password.cred
+  remove  <ROOT>/var/lib/abox/retained.json
+  remove  <ROOT>/var/lib/abox (abox's state: the upgrade snapshots)
+Dry run: nothing was removed.
+--- stderr
+--- calls

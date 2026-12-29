@@ -1,0 +1,27 @@
+
+const file = "/run/__ID__/heartbeat";
+
+// services.heartbeat: abox writes its unit, abox-__ID__-heartbeat.service, from the manifest: the extension's own
+// account (made by systemd, named __ID__), no network, /run/__ID__ (its runtime folder) its only write. It runs until
+// systemd stops it, which aborts ctx.signal.
+export const services: Services = {
+  async heartbeat(ctx) {
+    const beat = () => writeFileSync(file, `${new Date().toISOString()}\n`);
+    beat();
+    const timer = setInterval(beat, 60_000);
+    await new Promise((stopped) => ctx.signal.addEventListener("abort", stopped, { once: true }));
+    clearInterval(timer);
+  },
+};
+
+// checks.heartbeat: `sudo abox doctor` runs it as the hooks run (root, in the sandbox): true passes, a string is the
+// failure it shows.
+export const checks: Checks = {
+  heartbeat() {
+    const beat = statSync(file, { throwIfNoEntry: false });
+    if (beat === undefined || Date.now() - beat.mtimeMs > 180_000) {
+      return `no heartbeat in ${file} for 3 minutes: is the service running? (sudo abox ext status __ID__)`;
+    }
+    return true;
+  },
+};

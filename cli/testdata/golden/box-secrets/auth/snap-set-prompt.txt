@@ -1,0 +1,31 @@
+# credstore
+600 abox-abox-gateway-secret.cred
+600 abox-github-token.cred
+600 abox-opencode-server-password.cred
+600 abox-provider-deepseek.cred
+# instance .secrets
+{
+  "key": "host",
+  "items": [
+    {
+      "name": "abox-gateway-secret",
+      "file": "<ROOT>/etc/credstore.encrypted/abox-abox-gateway-secret.cred",
+      "provenance": "created"
+    },
+    {
+      "name": "github_token",
+      "file": "<ROOT>/etc/credstore.encrypted/abox-github-token.cred",
+      "provenance": "created"
+    },
+    {
+      "name": "opencode_server_password",
+      "file": "<ROOT>/etc/credstore.encrypted/abox-opencode-server-password.cred",
+      "provenance": "created"
+    },
+    {
+      "name": "provider_deepseek",
+      "file": "<ROOT>/etc/credstore.encrypted/abox-provider-deepseek.cred",
+      "provenance": "created"
+    }
+  ]
+}

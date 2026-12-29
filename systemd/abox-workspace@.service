@@ -1,0 +1,65 @@
+[Unit]
+Description=abox workspace helper (one request)
+Documentation=file://__ABOX_TREE__/README.md
+
+# One request on the connection the socket accepted, then the instance ends:
+# prepare, export or validate, in the agents' working trees, as the agents' account. It holds no credential at all.
+[Service]
+Type=simple
+User=__ABOX_AGENT_USER__
+Group=__ABOX_AGENT_GROUP__
+WorkingDirectory=__ABOX_AGENT_HOME__
+ExecStart=__ABOX_TREE__/bin/workspace-helper
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+Environment=ABOX_TREE=__ABOX_TREE__
+Environment=HOME=__ABOX_AGENT_HOME__
+Environment=ABOX_WORKSPACE_ROOT=__ABOX_AGENT_HOME__/workspace
+# agentd's PATH.
+Environment=PATH=__ABOX_AGENT_PATH____ABOX_TREE__/bin:__ABOX_TREE__/node/current/bin:/usr/local/bin:/usr/bin:/bin
+# A test may use the agents' user manager (a rendered uid: in a system unit systemd's uid specifier is root's).
+Environment=XDG_RUNTIME_DIR=/run/user/__ABOX_AGENT_UID__
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/__ABOX_AGENT_UID__/bus
+Environment=NO_COLOR=1
+Environment=DO_NOT_TRACK=1
+Environment=DISABLE_TELEMETRY=1
+Environment=DISABLE_ERROR_REPORTING=1
+Environment=OTEL_SDK_DISABLED=true
+__ABOX_AGENT_ENV__
+# The helper ends its commands at agentd's deadline; this is only the backstop.
+RuntimeMaxSec=1d
+UMask=0077
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__ABOX_AGENT_HOME__
+# the skills store: root's, outside the agents' home, seen read-only at ~/.agents/skills; "-": a missing store is skipped (the doctor says so)
+BindReadOnlyPaths=-__ABOX_STATE_DIR__/skills/store:__ABOX_AGENT_HOME__/.agents/skills
+InaccessiblePaths=-__ABOX_HOME__
+# the person's account: "-" so a box without it still starts
+InaccessiblePaths=-__ABOX_DEV_HOME__
+# every harness's own files and an empty /run/credentials: the commands a run's tests run here are the agents'
+# own code, so the helper reads no harness's sign-in, keys, data or Memory folder
+__ABOX_HARNESS_WALL__
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RemoveIPC=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+# agentd's limits.
+MemoryMax=__ABOX_LIMIT_HELPER_MEMORY__
+TasksMax=256
+CPUQuota=__ABOX_LIMIT_HELPER_CPU__

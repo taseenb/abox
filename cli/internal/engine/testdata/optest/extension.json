@@ -1,0 +1,49 @@
+{
+  "id": "optest",
+  "version": "1.0.0",
+  "name": "Op test",
+  "description": "Admin operations, for the engine's and the helper's tests (never shipped).",
+  "icon": "icon.png",
+  "options": {
+    "mode": { "type": "string", "enum": ["off", "on"], "default": "off", "description": "A mode an op sets." }
+  },
+  "credentials": {
+    "optest_key": { "supplied": true },
+    "optest_made": { "generate": "hex32" }
+  },
+  "ops": {
+    "echo": {
+      "summary": "Echo the request",
+      "run": ["{{ext.dir}}/bin/op", "echo"],
+      "timeout_s": 10,
+      "args": {
+        "word": { "type": "string", "description": "A word.", "pattern": "^[a-z]+$", "max_len": 16 },
+        "token": { "type": "secret", "description": "A token, never on argv." }
+      }
+    },
+    "seal": {
+      "summary": "Seal the key and turn the mode on",
+      "run": ["{{ext.dir}}/bin/op", "seal"],
+      "write": true,
+      "sensitive": true,
+      "credentials": ["optest_key"],
+      "args": { "key": { "type": "secret", "description": "The key." } },
+      "seals": ["optest_key"],
+      "sets": ["mode"]
+    },
+    "begin": {
+      "summary": "Fill a form on forms.example",
+      "run": ["{{ext.dir}}/bin/op", "begin"],
+      "write": true,
+      "network": true,
+      "handoff": { "callback": "finish", "origins": ["https://forms.example"] }
+    },
+    "finish": {
+      "summary": "Finish the form's flow",
+      "run": ["{{ext.dir}}/bin/op", "finish"],
+      "callback": true,
+      "network": true,
+      "seals": ["optest_key"]
+    }
+  }
+}

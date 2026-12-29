@@ -1,0 +1,5 @@
+# args: history
+# exit: 0
+--- stdout
+no runs recorded yet (<ROOT>/home/abox/.local/state/abox/runs.jsonl does not exist)
+--- stderr

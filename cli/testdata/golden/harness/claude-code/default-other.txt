@@ -1,0 +1,6 @@
+# args: harness default opencode --yes
+# exit: 1
+--- stdout
+--- stderr
+abox: opencode is not installed. Run sudo abox ext add opencode
+--- calls

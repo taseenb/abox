@@ -1,0 +1,21 @@
+#!/bin/sh
+# Test stub: groupadd [--system] NAME adds NAME to $ABOX_ROOT/etc/group (the next gid of the file's, from 990 down for a
+# system group); one already there fails as groupadd does (exit 9). The call is logged.
+printf 'groupadd %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+name=""
+for arg in "$@"; do
+  case "$arg" in
+    -*) ;;
+    *) name=$arg ;;
+  esac
+done
+[ -n "$name" ] || { echo "groupadd: no name" >&2; exit 2; }
+group="$ABOX_ROOT/etc/group"
+mkdir -p "$ABOX_ROOT/etc"
+[ -f "$group" ] || : > "$group"
+if awk -F: -v n="$name" '$1 == n { found = 1 } END { exit !found }' "$group"; then
+  echo "groupadd: group '$name' already exists" >&2
+  exit 9
+fi
+gid=$(awk -F: 'BEGIN { m = 991 } $3 < m && $3 >= 900 { m = $3 } END { print m - 1 }' "$group")
+printf '%s:x:%s:\n' "$name" "$gid" >> "$group"

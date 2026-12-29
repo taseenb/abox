@@ -1,0 +1,5 @@
+| `contracts/__CONTRACT__/` | `__CONTRACT__`'s `contract.json`, `types.ts`, `fake.ts` and `check.ts`, copied from abox's registry (`/opt/abox/contracts/__CONTRACT__/` on a box): its routes, its operations' types (the service's handlers answer them), a fake provider and its conformance check |
+| `contracts/lib/check.ts` | what the contracts' checks share (a copy of abox's) |
+| `contracts/lib/host-error.ts` | `HostError`, the kinds of a failure the service answers with (a copy of abox's) |
+| `contracts/lib/listen.ts` | how the service listens: on the socket systemd hands it, else at a path (a copy of abox's) |
+| `contracts/lib/serve.ts` | how a contract's HTTP is answered: a JSON body read with a bound, a JSON answer, `isMain`, `exitAfterFlush`; the fake answers with it (a copy of abox's) |

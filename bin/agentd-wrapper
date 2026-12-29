@@ -1,0 +1,41 @@
+#!/bin/sh
+# agentd entry point. The lock makes a second instance fail loudly instead of racing the first on state.json.
+# agentd runs as this one process: Node with tsx's loader, not the tsx CLI, whose parent process would take the
+# reload's SIGHUP (systemctl reload sends it to MAINPID) and die of it without passing it on.
+set -eu
+
+STATE_DIR="${ABOX_AGENTD_STATE:-${HOME:-/nonexistent}/.local/state/abox}"
+ABOX_TREE="${ABOX_TREE:-/opt/abox}"
+# tsx's loader (the package's main export, what `node --import tsx` loads), as a file URL: it resolves from any
+# working directory
+TSX_LOADER="$ABOX_TREE/runner/node_modules/tsx/dist/loader.mjs"
+ENTRY="${ABOX_AGENTD_ENTRY:-$ABOX_TREE/runner/src/agentd.ts}"
+
+PATH="$ABOX_TREE/node/current/bin:$PATH"
+export PATH
+
+# defence in depth for manual runs (the unit sets these too)
+DO_NOT_TRACK=1
+DISABLE_TELEMETRY=1
+DISABLE_ERROR_REPORTING=1
+OTEL_SDK_DISABLED=true
+export DO_NOT_TRACK DISABLE_TELEMETRY DISABLE_ERROR_REPORTING OTEL_SDK_DISABLED
+
+[ -f "$TSX_LOADER" ] || { echo "missing tsx's loader at $TSX_LOADER" >&2; exit 1; }
+
+mkdir -p "$STATE_DIR/logs"
+
+# a dry run writes nothing, so it needs no lock: `abox run --dry-run` works beside the daemon
+dry_run=0
+for arg in "$@"; do
+  [ "$arg" = "--dry-run" ] && dry_run=1
+done
+if [ "$dry_run" = 0 ]; then
+  exec 9>"$STATE_DIR/agentd.lock"
+  if ! flock -n 9; then
+    echo "agentd is running: pause it and stop it first (another agentd instance holds $STATE_DIR/agentd.lock)" >&2
+    exit 1
+  fi
+fi
+
+exec node --import "file://$TSX_LOADER" "$ENTRY" "$@"

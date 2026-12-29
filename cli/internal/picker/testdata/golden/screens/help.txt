@@ -1,0 +1,22 @@
+=== help at 60 columns
+a╭─Keys──────────────────────────────────────────────────╮ed
+ │ ↑↓      move between the roles, or the models         │
+ │ enter   search the role's model, choose one           │
+ │ type    search by name, alias or provider             │
+ │ c       clear: small none, abox or a role the default │
+▸│ s       review the changes and save them              │
+ │ esc     back to the roles                             │
+ │ q       quit (asks when changes are unsaved)          │
+ │ ctrl+c  quit from anywhere                            │
+a╰───────────────────────────────────────────────────────╯
+=== help at 100 columns
+abox models · box-1 ·╭─Keys──────────────────────────────────────────────────╮             2 unsaved
+  ROLE       MODEL   │ ↑↓      move between the roles, or the models         │
+  default    anthropi│ enter   search the role's model, choose one           │
+  small      anthropi│ type    search by name, alias or provider             │
+  triage   ● deepseek│ c       clear: small none, abox or a role the default │
+▸ lead     ● = defaul│ s       review the changes and save them              │
+  builder    anthropi│ esc     back to the roles                             │
+  reviewer   deepseek│ q       quit (asks when changes are unsaved)          │
+                     │ ctrl+c  quit from anywhere                            │
+any key close        ╰───────────────────────────────────────────────────────╯

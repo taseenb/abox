@@ -1,0 +1,143 @@
+/* The web's scales: type, the page's width, and the layouts every list and description list share. Colours stay in
+   tokens.css (generated from cli/internal/look/tokens.json, shared with Go). Spacing is Tailwind's 4 px base (gap-1 = 4
+   px ... gap-16 = 64 px); controls are 28, 32 or 36 px high (h-7, h-8, h-9), a row 36 px. src/look/scale.test.ts
+   refuses, outside the kit, arbitrary values (text-[13px], gap-[6px], grid-cols-[...]) and spacing between the steps 0,
+   1, 2, 3, 4, 6, 8, 12 and 16 (gap-1.5, p-5, -my-0.5). */
+@theme {
+  /* type: label 12, meta 13, body 14, title 16 (a section), heading 20, page 24 (a page's title) */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.125rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-title: 1rem;
+  --text-title--line-height: 1.5rem;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.75rem;
+  --text-page: 1.5rem;
+  --text-page--line-height: 2rem;
+  --container-page: 85rem;
+}
+
+/* a pane that scrolls inside the page (a log, a framed page): the window's height less the header and the page's top */
+@utility h-pane {
+  height: calc(100svh - 17rem);
+}
+@utility max-h-pane {
+  max-height: calc(100svh - 17rem);
+}
+/* a page that fills the window under the header (the Ask page, its question box at the window's foot): the window's
+ * height less the header (3.5 rem) and the page's top padding (1.5 rem; 2 rem from md, the shell's md:py-8) */
+@utility min-h-window {
+  min-height: calc(100svh - 5rem);
+  @media (width >= 48rem) {
+    min-height: calc(100svh - 5.5rem);
+  }
+}
+
+@layer components {
+  /*
+   * A list: one grid for all its rows, each row a subgrid, so a column (status, value, actions) starts at the same x in
+   * every row and is as wide as its widest cell. An empty column takes no room (the padding is on the cells). Under
+   * 40 rem the status, value and actions wrap under the title.
+   */
+  .kit-list {
+    display: grid;
+    grid-template-columns: [lead] auto [main] minmax(0, 1fr);
+  }
+  .kit-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .kit-slot-lead {
+    grid-column: lead;
+    display: flex;
+    align-self: start;
+    align-items: center;
+    min-height: 1.25rem;
+    padding-inline-end: 0.625rem;
+    color: var(--muted-foreground);
+  }
+  .kit-slot-main {
+    grid-column: main;
+    min-width: 0;
+  }
+  .kit-slot-side {
+    grid-column: main;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.375rem;
+  }
+  .kit-slot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+  .kit-row-detail {
+    grid-column: main / -1;
+    min-width: 0;
+    padding-top: 0.5rem;
+  }
+  @media (width >= 40rem) {
+    .kit-list {
+      grid-template-columns: [lead] auto [main] minmax(0, 1fr) [status] auto [value] auto [actions] auto;
+    }
+    .kit-slot-side {
+      display: contents;
+    }
+    .kit-slot-status {
+      grid-column: status;
+      padding-inline-start: 1rem;
+    }
+    .kit-slot-value {
+      grid-column: value;
+      padding-inline-start: 1rem;
+    }
+    .kit-slot-actions {
+      grid-column: actions;
+      padding-inline-start: 1rem;
+    }
+  }
+
+  /* A description list: one label column per list, as wide as its longest label (at most 40 %). */
+  .kit-dl {
+    display: grid;
+    grid-template-columns: [label] fit-content(40%) [value] minmax(0, 1fr);
+  }
+  .kit-dl-item {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    column-gap: 1rem;
+    align-items: baseline;
+    min-height: 2.25rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* A filter form: as many 12 rem columns as fit, the fields' feet on one line. */
+  .kit-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    align-items: end;
+    gap: 0.75rem;
+  }
+
+  /* A bordered surface: a list, a description list or a block of content, one per section. */
+  .kit-bordered {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--card);
+  }
+  .kit-divided > * + * {
+    border-top: 1px solid var(--border);
+  }
+}

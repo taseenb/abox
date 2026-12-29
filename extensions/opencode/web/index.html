@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OpenCode</title>
+  <link rel="stylesheet" href="/kit/abox.css">
+  <link rel="stylesheet" href="page.css">
+  <script src="/kit/abox.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <p id="said" class="muted" role="status"></p>
+  <div id="problems"></div>
+  <section class="section" aria-labelledby="config-title">
+    <div class="section-header">
+      <div>
+        <span class="icon" data-icon="config"></span>
+        <div>
+          <h2 id="config-title">Your OpenCode configuration</h2>
+          <p><code>opencode.jsonc</code><span id="where" hidden> in <code id="source"></code></span>: merged into the managed configuration (MCP servers, commands, settings).</p>
+        </div>
+      </div>
+      <div class="actions"><button type="button" class="xs" id="edit-config">Edit opencode.jsonc</button></div>
+    </div>
+  </section>
+  <div id="editor"></div>
+  <section class="section" aria-labelledby="new-title">
+    <div class="section-header">
+      <div>
+        <span class="icon" data-icon="file"></span>
+        <div>
+          <h2 id="new-title">A new piece</h2>
+          <p>Name a skill, agent, command or plugin of your own, then write it in its editor.</p>
+        </div>
+      </div>
+    </div>
+    <form id="new" class="surface" aria-labelledby="new-title">
+      <label>Kind <select name="kind"><option>skill</option><option>agent</option><option>command</option><option>plugin</option></select></label>
+      <label>Name <input name="name" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+      <button type="submit">Open its editor</button>
+      <p id="new-problem" class="alert error" role="alert" hidden></p>
+    </form>
+  </section>
+  <div id="pieces"></div>
+</body>
+</html>

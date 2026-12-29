@@ -1,0 +1,2 @@
+| `services/source.ts` | the trigger source: it serves `__CONTRACT__` on its socket, each file of `/var/lib/__ID__/inbox/` a signal, each reply and status a line of `/var/lib/__ID__/outbox.jsonl` |
+| `test/source.test.ts` | runs `__CONTRACT__`'s conformance check against the source, and an item from the inbox to the outbox |

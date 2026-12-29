@@ -1,0 +1,9 @@
+# The extensions' services (Slice= in each system unit abox writes from a manifest), each with its own MemoryMax= and
+# TasksMax=. Under load they yield to the core's units, which keep the default weights (100).
+[Unit]
+Description=abox extensions' services
+Documentation=file://__ABOX_TREE__/README.md
+
+[Slice]
+CPUWeight=50
+IOWeight=50

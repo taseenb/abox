@@ -1,0 +1,5 @@
+# args: (no CREDENTIALS_DIRECTORY) cred-probe server
+# exit: 1
+--- stdout
+--- stderr
+probe: CREDENTIALS_DIRECTORY is not set. Run the probe from a unit

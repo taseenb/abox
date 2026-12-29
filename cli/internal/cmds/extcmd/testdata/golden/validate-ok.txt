@@ -1,0 +1,3 @@
+ok hello 1.2.0 sha256:996558c56cadac0626be69c92f168c56bae7ac1b7902f694fb0fa284987f07b1
+note: requires docker: checked when it is added
+note: whether its id is one of abox's own extensions': checked when it is added

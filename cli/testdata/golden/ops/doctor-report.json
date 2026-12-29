@@ -1,0 +1,38 @@
+{
+  "ok": 3,
+  "warn": 1,
+  "plan": 1,
+  "fail": 1,
+  "checks": [
+    {
+      "status": "ok",
+      "name": "agentd service",
+      "detail": "active (running)"
+    },
+    {
+      "status": "ok",
+      "name": "agents account",
+      "detail": "abox-agent exists, no sudo"
+    },
+    {
+      "status": "warn",
+      "name": "disk space",
+      "detail": "12% free on /var/lib/abox"
+    },
+    {
+      "status": "fail",
+      "name": "GitHub credential",
+      "detail": "the App's key is refused: 401 Bad credentials"
+    },
+    {
+      "status": "plan",
+      "name": "backup",
+      "detail": "the first backup runs at 03:30"
+    },
+    {
+      "status": "ok",
+      "name": "provider deepseek",
+      "detail": "the key answers"
+    }
+  ]
+}

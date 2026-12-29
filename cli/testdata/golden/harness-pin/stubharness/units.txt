@@ -1,0 +1,79 @@
+## abox-stubharness-agent-harness-1.socket
+# Written by abox from extension stubharness's manifest (provides.agent-harness@1): edit the manifest.
+[Unit]
+Description=stubharness: agent-harness@1 (its socket)
+
+[Socket]
+ListenStream=/run/abox-svc/agent-harness-1/stubharness.sock
+SocketUser=root
+SocketGroup=abox-agent-harness-1
+SocketMode=0660
+DirectoryMode=0750
+Service=abox-stubharness-agent.service
+FileDescriptorName=agent-harness-1
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target
+## abox-stubharness-agent.service
+# Written by abox from extension stubharness's manifest (services.agent): edit the manifest.
+[Unit]
+Description=stubharness: agent
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/bin/mkdir "-p" "-m" "0755" "/run/stubharness/contracts"
+ExecStart=/opt/abox/node/current/bin/node "/opt/abox/extensions/stubharness/src/server.ts" "/run/stubharness/contracts/agent-harness-1.sock"
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+Sockets=abox-stubharness-agent-harness-1.socket
+KillMode=mixed
+SyslogIdentifier=abox-stubharness-agent
+UMask=0077
+Environment="STUBH_STATE_DIR=/home/abox-agent/.stubharness"
+Environment="ABOX_PROVIDE_AGENT_HARNESS_1=/run/stubharness/contracts/agent-harness-1.sock"
+User=abox-agent
+Group=abox-harness-stubharness
+SupplementaryGroups=abox-agent
+WorkingDirectory=/home/abox-agent/workspace
+Environment="ABOX_TREE=/opt/abox"
+Environment="HOME=/home/abox-agent"
+Environment="XDG_RUNTIME_DIR=/run/user/1002"
+Environment="PATH=/opt/abox/bin:/opt/abox/node/current/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="EXT_X=1"
+Environment="ABOX_PROVIDER_ENV=/etc/abox/provider-env"
+RuntimeDirectory=stubharness
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+LoadCredentialEncrypted=provider_deepseek:/etc/credstore.encrypted/abox-provider-deepseek.cred
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/abox-agent
+InaccessiblePaths=-/home/abox
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RemoveIPC=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryMax=6G
+TasksMax=1024
+CPUQuota=300%
+SocketBindDeny=ipv4:tcp:49380-49384
+SocketBindDeny=ipv6:tcp:49380-49384
+InaccessiblePaths=-/home/abox-dev

@@ -1,0 +1,7 @@
+# args: model show
+# exit: 0
+--- stdout
+No model is configured, so no work will start.
+Run sudo abox model set default <provider/model> to set one.
+--- stderr
+abox: warning: no model is configured, so nothing will start work. Set one with sudo abox model set default <provider/model>

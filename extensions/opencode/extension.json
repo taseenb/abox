@@ -1,0 +1,124 @@
+{
+  "id": "opencode",
+  "version": "1.10.0",
+  "name": "OpenCode",
+  "description": "The OpenCode harness: OpenCode's server, run as the agents, serving agent-harness@1 to agentd.",
+  "icon": "icon.png",
+  "options": {
+    "models": {
+      "type": "object",
+      "description": "The model choice: the default model, the small one (titles, and an extension's model without its own) and each role's own, provider/model or provider/model#variant; a role without one takes the default.",
+      "properties": {
+        "default": {
+          "type": "string",
+          "format": "model-ref",
+          "description": "The default model."
+        },
+        "small": {
+          "type": "string",
+          "format": "model-ref",
+          "description": "The small model: session titles, and an extension's model without its own."
+        },
+        "abox": {
+          "type": "string",
+          "format": "model-ref",
+          "description": "The abox agent's model: `abox ask`'s answers; unset: the default model."
+        },
+        "roles": {
+          "type": "object",
+          "description": "A role's own model.",
+          "properties": {
+            "triage": {
+              "type": "string",
+              "format": "model-ref",
+              "description": "The triage role's model."
+            },
+            "lead": {
+              "type": "string",
+              "format": "model-ref",
+              "description": "The lead role's model."
+            },
+            "builder": {
+              "type": "string",
+              "format": "model-ref",
+              "description": "The builder role's model."
+            },
+            "reviewer": {
+              "type": "string",
+              "format": "model-ref",
+              "description": "The reviewer role's model."
+            },
+            "explorer": {
+              "type": "string",
+              "format": "model-ref",
+              "description": "The explorer role's model: the answers to questions."
+            }
+          }
+        }
+      }
+    }
+  },
+  "packages": {
+    "npm": [
+      {
+        "name": "@opencode/cli-{target}",
+        "version": "2.4.1",
+        "integrity": {
+          "linux-x64": "sha512-FYQAnneVlLmqy862674vvRVkj8yHuZAFHJGV3UCGQxo8aKG58IHPKrspbxruVajnIEpb0t8PeO63H/oW4vJG5A==",
+          "linux-arm64": "sha512-olNKfoAuHaDtHrWrlqxh2RPSonSfAZPGJlru7tMNeNTlHyLSrTbDe/+HJ6vdYRp7g4yKLSQ8SG264U/IC7Pgtw=="
+        },
+        "to": "/opt/abox/opencode/"
+      },
+      {
+        "name": "@opencode/client",
+        "version": "2.4.1",
+        "integrity": { "any": "sha512-VKMsNqK8p8EplzwhS3rKBtnBR08Xiz76r6yJ/eZ/7hNF5CTdvWVEjVKZB6dTp5CJ/fyGJBaVPtSPiBaNmhWU+g==" },
+        "to": "/opt/abox/opencode/client/"
+      }
+    ]
+  },
+  "credentials": { "opencode_server_password": { "generate": "hex32" } },
+  "services": {
+    "opencode": {
+      "as": "agents",
+      "run": ["{{node}}", "{{ext.dir}}/src/server.ts", "{{provides.agent-harness@1}}"],
+      "credentials": ["opencode_server_password"],
+      "env": {
+        "OPENCODE_CONFIG_DIR": "/etc/abox/opencode",
+        "OPENCODE_DB": "{{agents.home}}/.local/share/abox/opencode/opencode.db",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "NO_COLOR": "1",
+        "DO_NOT_TRACK": "1",
+        "DISABLE_TELEMETRY": "1",
+        "DISABLE_ERROR_REPORTING": "1",
+        "OTEL_SDK_DISABLED": "true"
+      }
+    }
+  },
+  "provides": {
+    "agent-harness@1": {
+      "service": "opencode",
+      "revision": 2,
+      "reserved_home": ["~/.config/opencode", "~/.local/share/opencode", "~/.local/state/opencode", "~/.local/share/abox/opencode", "~/.cache/opencode"],
+      "env_prefixes": ["OPENCODE_"],
+      "alias": "opencode",
+      "admin": { "dir": "opencode", "kinds": { "agent": ".md", "command": ".md", "plugin": ".js .ts", "config": "opencode.jsonc" } },
+      "session": {
+        "tui": { "run": "bin/opencode-tui-wrapper", "folder_arg": true, "env": ["OPENCODE_DISABLE_AUTOUPDATE=1"] },
+        "server": {
+          "run": "bin/opencode-server-wrapper",
+          "binary": "/opt/abox/opencode/bin/opencode",
+          "reads": ["opencode.jsonc", "AGENTS.md"],
+          "keys": true,
+          "env": ["OPENCODE_CONFIG_DIR={{config_dir}}/session", "OPENCODE_DB={{home}}/.local/share/abox/opencode/opencode.db", "OPENCODE_DISABLE_PROJECT_CONFIG=1", "OPENCODE_DISABLE_AUTOUPDATE=1"]
+        },
+        "prefs": [{ "path": ".config/opencode/tui.json", "max": 16384, "json": true }],
+        "cost": { "server": { "path": "/api/experimental/session/stats?tools=none", "user": "opencode", "at": ["data", "cost"] } }
+      }
+    }
+  },
+  "agents": { "path": ["/opt/abox/opencode/bin"] },
+  "data": { "dirs": ["~/.local/share/abox/opencode"], "backup": true, "restore": true, "scheduled": true },
+  "web": { "ops": ["harness.files_list", "harness.files_read", "harness.files_write", "harness.files_remove"] }
+}

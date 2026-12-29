@@ -1,0 +1,12 @@
+{
+  "harness": {
+    "choices": ["claude-code", "opencode"],
+    "default": "opencode",
+    "about": {
+      "claude-code": "Anthropic's Claude Code, on an Anthropic API key or your own Claude subscription",
+      "opencode": "OpenCode's server, on the API keys of the model providers you choose"
+    }
+  },
+  "github": { "default": true },
+  "hindsight": { "ask": "Enable Memory (long-term memory for the agents, about 2 GB)?" }
+}

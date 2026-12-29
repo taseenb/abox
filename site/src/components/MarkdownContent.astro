@@ -1,0 +1,8 @@
+---
+import Default from "@astrojs/starlight/components/MarkdownContent.astro";
+import { withFigures } from "../figures-html.ts";
+import Player from "./Player.astro";
+const { html, plays } = withFigures(await Astro.slots.render("default"));
+---
+<Default><Fragment set:html={html} /></Default>
+{plays && <Player />}

@@ -1,0 +1,13 @@
+$ abox opencode files edit command review
+exit 0
+config sync: true
+editor: ["<ROOT>/home/tester/.abox/opencode/commands/review.md"]
+questions: []
+--- stdout
+--- stderr
+--- file commands/review.md
+---
+description: reviews a change
+---
+Review $ARGUMENTS
+More.

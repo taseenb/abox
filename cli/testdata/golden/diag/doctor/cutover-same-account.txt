@@ -1,0 +1,17 @@
+# as doctor/healthy
+# args: GH_REPO_OWNER=ABOX-Test-Bot doctor
+# exit: 0
+--- stdout: changed
+   [ok]   deployed config — <ROOT>/etc/abox/config.json
++  [warn] config drift — the admin source differs from the deployed configuration. Run sudo abox config sync
+   [ok]   github credential — sealed; classic token accepted (login abox-test-bot)
++  [warn] same account — the token's account owns o/r. Its own comments are ignored, so /abox typed as that account does nothing. Run sudo abox github setup to give the box its own GitHub App.
+   [ok]   token reach — the token can push only to configured repositories
++  [ok]   github access o/r — can push and open pull requests as abox-test-bot
+-  [ok]   repositories — none are configured, so the daemon stays paused
++  [ok]   repo o/r — cloned at its first run
++  [warn] tests o/r — no test command is configured, so every PR shows "No tests configured" and nothing gates the change. Set repos[].test in the config
+   [warn] people — the people list is empty, so nobody can start a run. Run sudo abox people add NAME github:LOGIN to add someone
++  [ok]   repository visibility — every enabled repository is public
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 49 ok, 0 planned, 12 warning(s), 0 failure(s)

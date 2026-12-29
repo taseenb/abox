@@ -1,0 +1,8 @@
+/* The GitHub page's own rules beyond the kit's (abox.css): its forms' fields. */
+form input:not([type="checkbox"]):not([type="file"]) {
+  width: 100%;
+  max-width: 28rem;
+}
+form label input[type="checkbox"] {
+  margin: 0 6px 0 0;
+}

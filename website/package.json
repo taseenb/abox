@@ -1,0 +1,28 @@
+{
+  "name": "@abox/website",
+  "private": true,
+  "type": "module",
+  "description": "The abox website: one static page, prerendered and not hydrated. scripts/site.sh joins it with the docs and publishes both. Nothing in this directory ships in a release.",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/assets.mjs && vite",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/assets.mjs && tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "card": "node scripts/card.mjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3",
+    "vite": "8.3.8"
+  }
+}

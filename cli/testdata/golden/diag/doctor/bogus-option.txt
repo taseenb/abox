@@ -1,0 +1,6 @@
+# args: doctor --bogus
+# exit: 2
+--- stdout
+--- stderr
+abox: unknown option: --bogus
+usage: abox doctor [options]

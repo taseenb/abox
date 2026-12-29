@@ -1,0 +1,9 @@
+usage: abox net ssh <command> [options]
+
+The SSH hosts this machine trusts: abox net ssh add HOST trusts one.
+
+commands:
+  net ssh add HOST  trust a host's key
+  net ssh list      list the trusted hosts
+
+abox net ssh COMMAND -h shows a command's help and options.

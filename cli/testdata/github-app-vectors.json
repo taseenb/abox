@@ -1,0 +1,77 @@
+{
+  "about": "A GitHub App's requests as both sides make them: the Go client (cli/internal/ghapp, ghapp_test.go) and the github extension's (extensions/github/src/auth/app.ts, extensions/github/test/app.test.ts). jwt: the header and the claims for a fixed clock (seconds), signed RS256 (PKCS #1 v1.5, SHA-256); headers: every request's; permissions: what a token of each use asks for, from the installation's accepted permissions (null: none known); mint_request: the body of a mint for one repository; errors: an installation lookup's answer and the kind it is; mint_errors: a mint's (install_code the lookup's status before it); mint_repositories: a narrowed mint's answer, accepted only for the repository asked (want empty) or not-installed.",
+  "jwt": {
+    "app_id": 42,
+    "now": 1800000000,
+    "header": "{\"alg\":\"RS256\",\"typ\":\"JWT\"}",
+    "claims": "{\"iat\":1799999940,\"exp\":1800000540,\"iss\":42}"
+  },
+  "headers": {
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28"
+  },
+  "permissions": [
+    { "use": "git", "installation": { "workflows": "write" }, "want": { "contents": "write", "metadata": "read", "workflows": "write" } },
+    { "use": "git", "installation": { "workflows": "admin" }, "want": { "contents": "write", "metadata": "read", "workflows": "write" } },
+    { "use": "git", "installation": { "workflows": "read" }, "want": { "contents": "write", "metadata": "read" } },
+    { "use": "git", "installation": null, "want": { "contents": "write", "metadata": "read" } },
+    {
+      "use": "api",
+      "installation": { "contents": "write", "issues": "write", "metadata": "read", "pull_requests": "write" },
+      "want": { "contents": "read", "issues": "write", "metadata": "read", "pull_requests": "write" }
+    },
+    { "use": "api", "installation": null, "want": { "contents": "read", "issues": "write", "metadata": "read", "pull_requests": "write" } },
+    {
+      "use": "read",
+      "installation": { "contents": "write", "issues": "write", "metadata": "read", "pull_requests": "write", "workflows": "write" },
+      "want": { "contents": "read", "metadata": "read" }
+    }
+  ],
+  "mint_request": {
+    "repo": "alice/site",
+    "use": "git",
+    "body": "{\"permissions\":{\"contents\":\"write\",\"metadata\":\"read\"},\"repositories\":[\"site\"]}"
+  },
+  "errors": [
+    { "code": 401, "body": "{\"message\":\"'Expiration time' claim ('exp') is too far in the future\"}", "want": "key-rejected" },
+    { "code": 403, "body": "{\"message\":\"API rate limit exceeded for installation ID 1.\"}", "want": "rate-limited" },
+    { "code": 429, "body": "{\"message\":\"slow down\"}", "want": "rate-limited" },
+    { "code": 403, "body": "{\"message\":\"Resource not accessible by integration\"}", "want": "permission-denied" },
+    { "code": 404, "body": "{\"message\":\"Not Found\"}", "want": "not-installed" },
+    { "code": 404, "body": "{\"message\":\"Integration not found\",\"documentation_url\":\"https://docs.github.com/rest\"}", "want": "key-rejected" },
+    { "code": 403, "body": "{\"message\":\"This installation has been suspended\"}", "want": "suspended" },
+    { "code": 301, "body": "{\"message\":\"Moved Permanently\",\"url\":\"https://api.github.com/repositories/1/installation\"}", "want": "moved" },
+    { "code": 500, "body": "oops", "want": "unavailable" },
+    { "code": 200, "body": "not json", "want": "unavailable" },
+    { "code": 200, "body": "{\"account\":{\"login\":\"acme\"}}", "want": "unavailable" },
+    { "code": 200, "body": "{\"id\":77,\"account\":{\"login\":\"acme\"},\"permissions\":{},\"suspended_at\":\"2026-01-01T00:00:00Z\"}", "want": "suspended" }
+  ],
+  "mint_errors": [
+    { "name": "not installed", "install_code": 404, "code": 0, "body": "", "want": "not-installed" },
+    {
+      "name": "left the installation",
+      "install_code": 200,
+      "code": 422,
+      "body": "{\"message\":\"There is at least one repository that does not exist or is not accessible to the parent installation.\"}",
+      "want": "not-installed"
+    },
+    {
+      "name": "permission refused",
+      "install_code": 200,
+      "code": 422,
+      "body": "{\"message\":\"The permissions requested are not granted to this installation.\"}",
+      "want": "permission-denied"
+    },
+    { "name": "no token in the answer", "install_code": 200, "code": 201, "body": "{\"expires_at\":\"2030-01-01T10:00:00Z\"}", "want": "unavailable" },
+    { "name": "a token of the wrong shape", "install_code": 200, "code": 201, "body": "{\"token\":\"ghs_\\\" x\",\"expires_at\":\"2030-01-01T10:00:00Z\"}", "want": "unavailable" },
+    { "name": "no expiry", "install_code": 200, "code": 201, "body": "{\"token\":\"ghs_0123456789abcdefghij0123\"}", "want": "unavailable" }
+  ],
+  "mint_repositories": [
+    { "name": "the same repository", "repositories": "[{\"full_name\":\"alice/site\"}]", "want": "" },
+    { "name": "without case", "repositories": "[{\"full_name\":\"Alice/Site\"}]", "want": "" },
+    { "name": "another owner's", "repositories": "[{\"full_name\":\"bob/site\"}]", "want": "not-installed" },
+    { "name": "two repositories", "repositories": "[{\"full_name\":\"alice/site\"},{\"full_name\":\"alice/api\"}]", "want": "not-installed" },
+    { "name": "none named", "repositories": "[]", "want": "not-installed" },
+    { "name": "no list at all", "repositories": "", "want": "not-installed" }
+  ]
+}

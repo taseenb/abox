@@ -1,0 +1,4 @@
+// Your OpenCode settings, merged into the box's managed config by sudo abox config sync.
+// Allowed at the top level: mcp, commands, instructions, formatter, lsp, references.
+{
+}

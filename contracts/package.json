@@ -1,0 +1,6 @@
+{
+  "name": "abox-contracts",
+  "private": true,
+  "type": "module",
+  "description": "The contracts' fake.ts are ES modules, run by the box's Node as they are; runner/tsconfig.json checks their types. The box never runs npm."
+}

@@ -1,0 +1,1 @@
+"remote_base": { "type": "string", "format": "http-url", "default": "https://git.example.com/", "description": "The git server's https:// URL: a repository's remote is SLUG.git after it." }

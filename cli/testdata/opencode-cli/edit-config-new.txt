@@ -1,0 +1,12 @@
+$ abox opencode files edit config
+exit 0
+config sync: true
+editor: ["<ROOT>/home/tester/.abox/opencode/opencode.jsonc"]
+questions: []
+--- stdout
+--- stderr
+--- file opencode.jsonc
+// Your OpenCode settings, merged into the box's managed config by sudo abox config sync.
+// Allowed at the top level: mcp, commands, instructions, formatter, lsp, references.
+{
+}

@@ -1,0 +1,7 @@
+# as uninstall/help
+# args: uninstall --keep-workspace
+# exit: 2
+--- stdout
+--- stderr
+abox: option --keep-workspace needs a value
+usage: abox uninstall [options]

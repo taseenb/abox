@@ -1,0 +1,7 @@
+Outside extension outside-hello 1.0.0: Outside hello
+Source   dir outside-hello
+Tree     <DIGEST> (5 files, 0 bytes)
+As root  hooks: up, down  sandboxed, no network
+This is root code from outside abox. abox limits where it writes and what it can read; it cannot judge what it does.
+Inside its sandbox it can still read the rest of the system.
+nothing was added

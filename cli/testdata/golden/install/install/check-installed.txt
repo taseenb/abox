@@ -1,0 +1,28 @@
+# as install/fresh
+# args: --admin-user tester --check
+# exit: 0
+--- stdout
+  [ok]   privileges — root
+  [ok]   admin account — tester, home <ROOT>/home/tester
+  [ok]   distribution — debian 12
+  [ok]   architecture — <UNAME>
+  [ok]   abox binary — <REPO>/dist/abox-testhooks_<VERSION>_linux_<ARCH>
+  [ok]   systemd — systemd 255 (255.4-1ubuntu8)
+  [ok]   apt — apt-get present
+  [ok]   commands — host and credential tools present
+  [ok]   runtime tools — curl, git, rsync and nftables already present
+  [ok]   firewall — the kernel has nf_tables
+  [ok]   OpenCode — v2.4.1 in <ROOT>/opt/abox/opencode
+  [ok]   instance manifest — <ROOT>/etc/abox/instance.json (install <UUID>)
+  [ok]   service account — abox (recorded, marker verified)
+  [ok]   agents account — abox-agent (recorded, marker verified)
+  [ok]   dev account — abox-dev (recorded, marker verified)
+  [ok]   web account — abox-web (recorded, marker verified)
+  [ok]   deployed config — <ROOT>/etc/abox/config.json
+  [ok]   disk space — <DISK>
+  [ok]   code-host login — no code-host login in the service account's home
+
+preflight: 19 ok, 0 planned, 0 warning(s), 0 failure(s)
+The check passed. Nothing was changed.
+--- calls
+systemctl --version

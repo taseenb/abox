@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Test stub for the transient probe units: decrypts the requested sealed credential with the systemd-creds stub, applies
+# --setenv, maps each BindPaths= destination in the command's words back to its source (a sandboxed hook's dump folder),
+# runs the command.
+set -uo pipefail
+printf 'systemd-run %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+
+if [[ "${SYSTEMD_RUN_FAIL:-0}" == "1" ]]; then
+  echo "Job for the transient probe unit failed" >&2
+  exit 1
+fi
+
+# SYSTEMD_RUN_FAIL_ONCE: a credential that fails its first probe and works after it was replaced.
+if [[ "${SYSTEMD_RUN_FAIL_ONCE:-0}" == "1" && -n "${TEST_LOG:-}" ]]; then
+  marker="$TEST_LOG.probe-failed"
+  if [[ ! -e "$marker" ]]; then
+    : > "$marker"
+    echo "Failed to set up credentials: Destination address required" >&2
+    exit 1
+  fi
+fi
+
+cmd=""
+seen_cmd=0
+declare -a creds=() envs=() cmdargs=() binds=()
+for arg in "$@"; do
+  if (( seen_cmd )); then
+    cmdargs+=("$arg")
+    continue
+  fi
+  case "$arg" in
+    --property=LoadCredentialEncrypted=*) creds+=("${arg#--property=LoadCredentialEncrypted=}") ;;
+    --setenv=*) envs+=("${arg#--setenv=}") ;;
+    --property=BindPaths=*) read -ra more <<< "${arg#--property=BindPaths=}"; binds+=("${more[@]}") ;;
+    -*) ;;
+    *) cmd=$arg; seen_cmd=1 ;;
+  esac
+done
+[[ -n "$cmd" ]] || { echo "systemd-run stub: no command" >&2; exit 2; }
+
+# SYSTEMD_RUN_FAKE: an ERE; a command one of whose words matches it is recorded, not run, and succeeds (a hook that needs
+# root and Docker: tests/release-tree.sh)
+if [[ -n "${SYSTEMD_RUN_FAKE:-}" ]]; then
+  for word in "$cmd" ${cmdargs[@]+"${cmdargs[@]}"}; do
+    [[ $word =~ $SYSTEMD_RUN_FAKE ]] && exit 0
+  done
+fi
+
+for bind in ${binds[@]+"${binds[@]}"}; do
+  [[ $bind == *:* ]] || continue
+  src=${bind%%:*} dst=${bind#*:}
+  src=${src#-} dst=${dst%%:*}
+  for i in ${cmdargs[@]+"${!cmdargs[@]}"}; do
+    case "${cmdargs[$i]}" in "$dst" | "$dst"/*) cmdargs[i]=$src${cmdargs[$i]#"$dst"} ;; esac
+  done
+done
+
+creddir=$(mktemp -d /tmp/abox-probe-creds.XXXXXX)
+chmod 0700 "$creddir"
+for cred in ${creds[@]+"${creds[@]}"}; do
+  name=${cred%%:*}
+  file=${cred#*:}
+  systemd-creds decrypt --name="$name" "$file" > "$creddir/$name" 2>/dev/null \
+    || cp "$file" "$creddir/$name"
+  chmod 0600 "$creddir/$name"
+done
+
+env ${envs[@]+"${envs[@]}"} "CREDENTIALS_DIRECTORY=$creddir" "$cmd" ${cmdargs[@]+"${cmdargs[@]}"}
+rc=$?
+rm -rf "$creddir"
+exit "$rc"

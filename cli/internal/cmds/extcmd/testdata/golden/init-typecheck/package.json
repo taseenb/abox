@@ -1,0 +1,13 @@
+{
+  "name": "hello",
+  "private": true,
+  "type": "module",
+  "description": "Checks the TypeScript's types on your machine: npm install, then npm run check. The box never runs npm, and abox leaves node_modules/ out of the extension.",
+  "scripts": {
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "7.0.2"
+  }
+}

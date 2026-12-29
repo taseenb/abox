@@ -1,0 +1,7 @@
+---
+import Default from "@astrojs/starlight/components/Footer.astro";
+// the page's Markdown twin (src/integrations/md-twin.mjs writes it next to the HTML)
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+---
+<Default><slot /></Default>
+<p class="md-twin"><a href={`${path}index.md`}>This page in Markdown</a></p>

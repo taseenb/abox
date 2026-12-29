@@ -1,0 +1,8 @@
+# args: config validate --file <OUT>/fixtures/config/unknown-key.json
+# exit: 1
+--- stdout
+✗ Not valid · <ROOT>/fixtures/unknown-key.json
+--- stderr
+<ROOT>/fixtures/unknown-key.json: schema 4 validation failed
+  reposTypo: unknown key
+  extensions.opencode.models.policies: unknown key

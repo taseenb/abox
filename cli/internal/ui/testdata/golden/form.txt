@@ -1,0 +1,79 @@
+=== radio
+Settings of hindsight
+  Provider
+    ○ anthropic
+  ▸ ● openai
+    ○ deepseek
+  Recall on every run  yes
+  Memory bank          agents
+  API key              hidden
+  Tools                recall
+
+↑↓ choose · enter next · esc cancel
+=== confirm
+Settings of hindsight
+  Provider             openai
+  Recall on every run  [ Yes ]   No  
+  Memory bank          agents
+  API key              hidden
+  Tools                recall
+
+←→ choose · enter next · shift+tab back · esc cancel
+=== text input
+Settings of hindsight
+  Provider             openai
+  Recall on every run  yes
+  Memory bank          agents▌
+  API key              hidden
+  Tools                recall
+
+enter next · shift+tab back · esc cancel
+=== text input refused
+Settings of hindsight
+  Provider             openai
+  Recall on every run  yes
+  Memory bank          Bank▌
+                       ✗ a bank's name is lower-case letters
+  API key              hidden
+  Tools                recall
+
+enter next · shift+tab back · esc cancel
+=== text input mended
+Settings of hindsight
+  Provider             openai
+  Recall on every run  yes
+  Memory bank          bank▌
+  API key              hidden
+  Tools                recall
+
+enter next · shift+tab back · esc cancel
+=== secret
+Settings of hindsight
+  Provider             openai
+  Recall on every run  yes
+  Memory bank          bank
+  API key              •••••••••▌
+  Tools                recall
+
+enter next · shift+tab back · esc cancel
+=== checklist
+Settings of hindsight
+  Provider             openai
+  Recall on every run  yes
+  Memory bank          bank
+  API key              hidden
+  Tools
+  ▸ [x] recall
+    [ ] retain
+    [ ] reflect
+
+↑↓ move · space tick · enter done · shift+tab back · esc cancel
+=== done
+Settings of hindsight
+  Provider             openai
+  Recall on every run  yes
+  Memory bank          bank
+  API key              hidden
+  Tools                recall
+=== cancelled
+

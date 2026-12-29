@@ -1,0 +1,1 @@
+wrote the JSON Schema of the extension manifest for abox dev to <DIR>/extension.schema.json

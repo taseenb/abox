@@ -1,0 +1,7 @@
+# as upgrade/help
+# args: upgrade --source
+# exit: 2
+--- stdout
+--- stderr
+abox: option --source needs a value
+usage: abox upgrade [options]

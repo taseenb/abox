@@ -1,0 +1,5 @@
+# args: web disable
+# exit: 0
+--- stdout
+the web UI is off and stays off across upgrades. Turn it on again with sudo abox web enable
+--- stderr

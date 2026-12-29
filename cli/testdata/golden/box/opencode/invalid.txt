@@ -1,0 +1,6 @@
+# fixture: render-invalid.json
+# exit: 1
+--- stdout
+--- stderr
+<OUT>/fixtures/config/render-invalid.json: schema 4 validation failed
+  extensions.opencode.models.default: must be provider/model

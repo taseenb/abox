@@ -1,0 +1,5 @@
+{"sessions":[{"id":"ses_lead","agent":"lead","parent":null},{"id":"ses_reviewer","agent":"reviewer","parent":"ses_lead"}],
+"lead":[
+{"id":"msg_1","kind":"user","text":"(the lead's prompt, reduced)"},
+{"id":"msg_2","kind":"assistant","text":"I've submitted the diff for review. Waiting on the reviewer's verdict.","tools":[{"id":"call_1","name":"subagent","input":{"agent":"reviewer","description":"Review the diff","prompt":"(reduced)"},"output":"The subagent is working in the background (sessionID: ses_reviewer). You will receive a <background-result kind=\"subagent\"> message when it goes idle, and again after each later round of work.\nDO NOT sleep, poll, proactively check on its progress, or duplicate this subagent's work.\nWork on non-overl…","child":"ses_reviewer"}]}
+]}

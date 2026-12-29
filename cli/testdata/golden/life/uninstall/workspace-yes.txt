@@ -1,0 +1,6 @@
+# as uninstall/yes
+# args: uninstall --yes
+# exit: 0
+--- stdout: changed
+   remove  the credentials abox sealed, but those kept with an extension's data
++  remove  2 workspace clone(s) in <ROOT>/home/abox-agent/workspace: o__r and two

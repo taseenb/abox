@@ -1,0 +1,14 @@
+$ abox opencode files new agent review
+exit 0
+config sync: true
+editor: ["<ROOT>/home/tester/.abox/opencode/agents/review.md"]
+questions: []
+--- stdout
+--- stderr
+--- file agents/review.md
+---
+description: What this agent does, in one sentence (shown when an agent is chosen).
+mode: subagent
+---
+
+You are review. Say what your job is, how you work and what you return.

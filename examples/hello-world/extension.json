@@ -1,0 +1,37 @@
+{
+  "id": "hello",
+  "version": "0.1.0",
+  "name": "Hello",
+  "description": "An option, a file that follows it and an admin command that says hello.",
+  "icon": "icon.png",
+  "options": {
+    "greeting": {
+      "type": "string",
+      "format": "non-empty",
+      "default": "hello world",
+      "description": "What the hello command says (and what greeting.conf holds)."
+    }
+  },
+  "files": [
+    {
+      "target": "/etc/abox/ext/hello/greeting.conf",
+      "mode": "0644",
+      "render": true,
+      "content": "# Written by the hello extension from its option `greeting`.\n# Change it with: abox ext set hello greeting=\"...\" (abox rewrites this file).\ngreeting={{options.greeting}}\n"
+    }
+  ],
+  "ops": {
+    "hello": {
+      "summary": "Say the greeting (optionally to a name) and log it on the caller's terminal",
+      "timeout_s": 10,
+      "args": {
+        "name": {
+          "type": "string",
+          "description": "Who to greet (optional).",
+          "pattern": "^[A-Za-z0-9 ._-]+$",
+          "max_len": 64
+        }
+      }
+    }
+  }
+}

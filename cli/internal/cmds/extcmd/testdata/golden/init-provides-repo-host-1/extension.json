@@ -1,0 +1,26 @@
+{
+  "$schema": "./extension.schema.json",
+  "format": 1,
+  "id": "hello",
+  "version": "0.1.0",
+  "abox": ">=0.44.0",
+  "name": "Hello",
+  "description": "What hello gives the box and its agents, in one sentence.",
+  "icon": "icon.png",
+  "ops": {
+    "hello": {
+      "summary": "Say hello",
+      "args": { "name": { "type": "string", "description": "Who to greet (world when absent)." } }
+    }
+  },
+  "options": {
+    "remote_base": { "type": "string", "format": "http-url", "default": "https://git.example.com/", "description": "The git server's https:// URL: a repository's remote is SLUG.git after it." }
+  },
+  "services": {
+    "heartbeat": {},
+    "host": { "run": ["{{node}}", "{{ext.dir}}/services/host.ts", "{{provides.repo-host@1}}", "/var/lib/hello", "{{options.remote_base}}"] }
+  },
+  "provides": { "repo-host@1": { "service": "host", "revision": 4 } },
+  "checks": [{ "name": "heartbeat" }],
+  "data": { "dirs": ["/var/lib/hello"] }
+}

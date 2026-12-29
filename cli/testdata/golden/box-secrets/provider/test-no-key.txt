@@ -1,0 +1,5 @@
+# args: provider test
+# exit: 0
+--- stdout
+--- stderr
+abox: warning: provider deepseek has no sealed key. Run sudo abox provider login deepseek

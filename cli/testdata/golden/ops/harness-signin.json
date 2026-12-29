@@ -1,0 +1,7 @@
+{
+  "id": "claude-code",
+  "name": "Claude",
+  "signin": true,
+  "output": "{\"loggedIn\": true, \"authMethod\": \"claude.ai\", \"apiProvider\": \"firstParty\", \"email\": \"dev@example.com\", \"orgName\": \"Acme\", \"subscriptionType\": \"max\"}\n",
+  "exit": 0
+}

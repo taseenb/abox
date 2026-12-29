@@ -1,0 +1,5 @@
+# args: repos list
+# exit: 0
+--- stdout
+--- stderr
+abox: warning: the default model's provider nokey has no key, so nothing will start work. Seal one with sudo abox provider login nokey

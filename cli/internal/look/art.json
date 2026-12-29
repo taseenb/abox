@@ -1,0 +1,10 @@
+{
+  "v": 3,
+  "badge": { "rows": [" ╱▔▔▔╲ ","▕ ▐█▌ ▏"," ╲▁▁▁╱ "] },
+  "roles": [
+    { "role": "triage", "name": "triager" },
+    { "role": "lead", "name": "lead" },
+    { "role": "builder", "name": "builder" },
+    { "role": "reviewer", "name": "reviewer" }
+  ]
+}

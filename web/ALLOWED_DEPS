@@ -1,0 +1,11 @@
+# The runtime dependencies web/package.json may have, one name per line.
+# tests/web-deps.test.sh fails when web/package.json gains a runtime dependency that is not listed here, so growth of what ships
+# in the bundle is a reviewed decision: a pull request adds the name here with its reason, and `npm audit --omit=dev` is run.
+# Dev-only tools (Vite, TypeScript, vitest, ...) are not listed: they never reach a box.
+react
+react-dom
+@tanstack/react-query
+class-variance-authority
+clsx
+tailwind-merge
+lucide-react

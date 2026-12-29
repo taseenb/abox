@@ -1,0 +1,8 @@
+# args: provider list
+# exit: 0
+--- stdout
+Model providers (each has one sealed API key; the harness's catalog names its variable):
+  deepseek               key MISSING  default model, small model             (DEEPSEEK_API_KEY)
+                         Run sudo abox provider login deepseek to add its key
+--- stderr
+abox: warning: the default model's provider deepseek has no key, so nothing will start work. Seal one with sudo abox provider login deepseek

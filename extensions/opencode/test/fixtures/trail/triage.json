@@ -1,0 +1,6 @@
+{"data":[
+{"id":"msg_triage1","type":"synthetic","time":{"created":1793724439315},"text":"What the memory holds on this repository.","description":"Hindsight memory"},
+{"id":"msg_triage2","type":"user","time":{"created":1793724439320},"text":"You are triaging a GitHub issue for the repository `acme/web`.\n\nDecide whether this issue can be tur…"},
+{"id":"msg_triage3","type":"assistant","time":{"created":1793724439364,"completed":1793724448422},"agent":"triage","model":{"id":"deepseek-flash","providerID":"deepseek","variant":"default"},"finish":"stop","cost":0.0012232140000000002,"tokens":{"input":2605,"output":258,"reasoning":1116,"cache":{"read":2688,"write":0}},"content":[{"type":"reasoning","text":"We need triage. Issue: search for files containing \"hello\" any case, append line to README.md: \"hell…"},{"type":"text","text":"{\n  \"actionable\": true,\n  \"confidence\": 0.82,\n  \"summary\": \"Case-insensitively find every file in th…"}]},
+{"id":"msg_triage4","type":"idle","time":{"created":1793724448436},"outcome":"succeeded"}
+]}

@@ -1,0 +1,6 @@
+# args: auth test NOT_AN_ID
+# exit: 2
+--- stdout
+--- stderr
+abox: auth test takes an extension's id
+usage: abox auth test [options] [ID]

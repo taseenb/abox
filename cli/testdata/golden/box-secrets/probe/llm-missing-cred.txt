@@ -1,0 +1,5 @@
+# args: CREDENTIALS_DIRECTORY=<CREDS> cred-probe llm --credential no_such_key --base-url https://api.deepseek.com
+# exit: 2
+--- stdout
+--- stderr
+probe: --credential must be provider_<id>

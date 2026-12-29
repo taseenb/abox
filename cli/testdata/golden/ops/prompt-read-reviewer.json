@@ -1,0 +1,12 @@
+{
+  "name": "agent/reviewer",
+  "kind": "agent",
+  "description": "the reviewer agent: reviews the change before it is delivered",
+  "state": "yours",
+  "yours": "You review the change.\n\nAlso read the tests.\n",
+  "base": "You review the change.\n",
+  "default": "You review the change.\n",
+  "digest": "8888888888888888888888888888888888888888888888888888888888888888",
+  "placeholders": [],
+  "front_matter": "---\ndescription: Reviews the change before it is delivered\nmode: subagent\npermission:\n  edit: deny\n---\n"
+}

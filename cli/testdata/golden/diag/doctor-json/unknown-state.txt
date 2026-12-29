@@ -1,0 +1,8 @@
+# as doctor-json/healthy
+# args: doctor --json
+# exit: 1
+--- stdout: changed
+-.checks[50].detail = "on standby (<ROOT>/etc/abox/STANDBY; the service stays up)"
++.checks[50].detail = "booting"
+-.checks[55].detail = "the box is on standby (<ROOT>/etc/abox/STANDBY)"
++.checks[55].detail = "the box is not on standby"

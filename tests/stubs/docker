@@ -1,0 +1,29 @@
+#!/bin/sh
+# Shared docker stub for the non-root tests. Anything unhandled is a silent success, recorded in $TEST_LOG. The exec
+# answers are the ones Memory's entry (extensions/hindsight/main.ts) read: a ready database with pgvector, a dump.
+printf 'docker %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+case "${1:-}" in
+  --version) echo "Docker version 29.9.2, build test" ;;
+  info) [ "${DOCKER_UNAVAILABLE:-0}" = "1" ] && exit 1; exit 0 ;;
+  version) echo "29.9.2" ;;
+  container)
+    case "${2:-}" in
+      inspect) echo "true" ;;
+    esac
+    ;;
+  compose)
+    case " $* " in *" version "*) echo "5.6.1" ;; esac
+    ;;
+  exec)
+    if [ "${DOCKER_UNAVAILABLE:-0}" = "1" ]; then
+      echo "permission denied while trying to connect to the docker API" >&2
+      exit 126
+    fi
+    case "$*" in
+      *pg_dump*) printf 'PGDMP\000\000\000fake-dump' ;;
+      *pg_restore*--list*) printf ';\n1; 0 0 TABLE public memory hindsight\n' ;;
+      *psql*extversion*) printf '0.8.0' ;;
+    esac
+    ;;
+esac
+exit 0

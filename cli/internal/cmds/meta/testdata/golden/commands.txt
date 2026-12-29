@@ -1,0 +1,3 @@
+COMMAND   WHERE     SUMMARY
+version   anywhere  print the version
+commands  anywhere  list every command with where it runs and its options

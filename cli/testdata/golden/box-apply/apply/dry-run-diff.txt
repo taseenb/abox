@@ -1,0 +1,94 @@
+# args: config sync --dry-run
+# exit: 0
+--- stdout
+   dry run: nothing will be changed
+   differences to deploy:
+    --- <FROM>
+    +++ <TO>
+    @@ -6,7 +6,7 @@
+         },
+         "opencode": {
+           "models": {
+    -        "default": "deepseek/deepseek-flash",
+    +        "default": "deepseek/deepseek-pro",
+             "small": "deepseek/deepseek-flash"
+           }
+         }
+    @@ -40,6 +40,15 @@
+           }
+         }
+       },
+    -  "repos": [],
+    +  "repos": [
+    +    {
+    +      "base": "main",
+    +      "enabled": true,
+    +      "setup": [],
+    +      "slug": "o/r",
+    +      "test": [],
+    +      "timeout_min": 60
+    +    }
+    +  ],
+       "schema_version": 4
+     }
+   would add repositories: o/r
+   opencode's configuration would change (<ROOT>/etc/abox/opencode):
+    change ask/opencode.jsonc
+    change opencode.jsonc
+    change session/opencode.jsonc
+    --- <FROM>
+    +++ <TO>
+    @@ -273,7 +273,7 @@
+           "effect": "deny"
+         }
+       ],
+    -  "model": "deepseek/deepseek-flash",
+    +  "model": "deepseek/deepseek-pro",
+       "providers": {
+         "deepseek": {
+           "env": [
+    --- <FROM>
+    +++ <TO>
+    @@ -280,16 +280,16 @@
+           "effect": "deny"
+         }
+       ],
+    -  "model": "deepseek/deepseek-flash",
+    +  "model": "deepseek/deepseek-pro",
+       "agents": {
+         "title": {
+           "model": "deepseek/deepseek-flash"
+         },
+         "builder": {
+    -      "model": "deepseek/deepseek-flash"
+    +      "model": "deepseek/deepseek-pro"
+         },
+         "reviewer": {
+    -      "model": "deepseek/deepseek-flash"
+    +      "model": "deepseek/deepseek-pro"
+         }
+       },
+       "providers": {
+    --- <FROM>
+    +++ <TO>
+    @@ -283,7 +283,7 @@
+           "effect": "deny"
+         }
+       ],
+    -  "model": "deepseek/deepseek-flash",
+    +  "model": "deepseek/deepseek-pro",
+       "default_agent": "build",
+       "agents": {
+         "title": {
+   abox-opencode.service: no change
+   abox-agentd.service: reload (repos[].slug, repos[].base, repos[].setup, repos[].test, repos[].timeout_min, repos[].enabled, repos[].max_parallel_runs, repos[].harness, repos[].new_thread_hint, repos[].handoff_tokens, repos[].plan_first, repos[].plan_folder, repos[].keep_plan, extensions.opencode.models)
+   abox-web.service: no change
+   extensions:
+    ~ update opencode 1.10.0 (options changed)
+      - file /opt/abox/opencode/bin/opencode
+      - file /opt/abox/opencode/.abox-npm
+      - file /opt/abox/opencode/client/bin/opencode
+      - file /opt/abox/opencode/client/.abox-npm
+config: a sync would send 1 file to the box and bring 0 to <ROOT>/home/tester/.abox. Nothing was changed
+  -> config.json
+--- stderr

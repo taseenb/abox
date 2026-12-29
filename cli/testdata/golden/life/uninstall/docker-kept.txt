@@ -1,0 +1,64 @@
+# as uninstall/yes
+# args: uninstall --yes
+# exit: 0
+--- var/lib/abox/retained.json
+{
+  "schema": "abox/retained@1",
+  "schema_version": 1,
+  "install_id": "<UUID>",
+  "uninstalled_at": "<TIME>",
+  "paths": [
+    "<ROOT>/var/backups/abox",
+    "<ROOT>/var/lib/abox/skills",
+    "<ROOT>/var/log/abox"
+  ],
+  "credentials": [
+    "github_token",
+    "hindsight_db_password"
+  ],
+  "packages": [
+    {
+      "name": "apt-transport-https",
+      "provenance": "created"
+    },
+    {
+      "name": "ca-certificates",
+      "provenance": "created"
+    },
+    {
+      "name": "curl",
+      "provenance": "created"
+    },
+    {
+      "name": "git",
+      "provenance": "created"
+    },
+    {
+      "name": "gnupg",
+      "provenance": "created"
+    },
+    {
+      "name": "libatomic1",
+      "provenance": "created"
+    },
+    {
+      "name": "nftables",
+      "provenance": "created"
+    },
+    {
+      "name": "rsync",
+      "provenance": "created"
+    }
+  ],
+  "apt_sources": [
+    {
+      "path": "<ROOT>/etc/apt/sources.list.d/docker.list",
+      "provenance": "created"
+    }
+  ],
+  "extension_data": [
+    "<ROOT>/var/backups/hindsight",
+    "<ROOT>/var/lib/hindsight"
+  ],
+  "credential_key": "host"
+}

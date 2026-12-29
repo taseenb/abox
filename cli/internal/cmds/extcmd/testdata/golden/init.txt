@@ -1,0 +1,8 @@
+created the extension hello 0.1.0 in <DIR>/hello:
+  extension.json
+  icon.png
+  main.ts
+Next: edit the files. Each file explains what it does.
+Check the extension with `abox ext validate <DIR>/hello`.
+Run its op on this machine, with no box: `abox ext run <DIR>/hello op hello`.
+Then add it to a box you can wipe: `abox -b BOX ext add --from <DIR>/hello`

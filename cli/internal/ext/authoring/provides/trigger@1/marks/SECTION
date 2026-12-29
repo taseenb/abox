@@ -1,0 +1,39 @@
+### Providing __CONTRACT__: a trigger source
+
+- **`extension.json`**: `provides.__CONTRACT__` names the service that serves it, `source`; the apply
+  waits for its `GET /health` after it starts the units, and `sudo abox doctor` asks it. Providing `__CONTRACT__`
+  is `elevated` (its signals can start agent runs: the consent says so). agentd reads every `__CONTRACT__` provider, each
+  in its own pass beside GitHub's, with its own cursor: a signal from yours starts a run on one of the box's
+  repositories, and the replies, the statuses and the run's result come back to yours.
+- **`services/source.ts`** listens on the socket systemd hands it (named `__SLUG__`: on a box,
+  `/run/abox-svc/__SLUG__/__ID__.sock`, root's and the group `abox-__SLUG__`'s, which agentd is in), else on
+  `{{provides.__CONTRACT__}}`, its first argument (`/run/__ID__/contracts/__SLUG__.sock`), through
+  `contracts/lib/listen.ts`, and reads its folder, its second, `/var/lib/__ID__`: every `inbox/*.json` is a
+  signal, taken by its name in order (the core keeps the cursor, the last name taken), and every reply and status
+  the core sends is a line appended to `outbox.jsonl`. `/var/lib/__ID__` is the service's state folder (`data.dirs`
+  holds it: abox gives an own service `StateDirectory=`): systemd keeps it at `/var/lib/private/__ID__`, root's `0700`
+  above it, the extension's account its owner, and `/var/lib/__ID__` its link. Only root and the service write it.
+- **Drop a signal in**, on a box: write its file beside the inbox (a name with a dot first is not a signal yet),
+  readable by the service, then move it in whole. `repo` is one of the box's repositories (another gets a reply saying
+  so); `thread` names the conversation (its replies and its run's branch, `agent/THREAD-…`); `person` is who said it:
+  only a person on the box's people list (`__ID__:PERSON`) starts, steers or stops a run.
+
+  ```sh
+  cat > 0001.json <<'EOF'
+  {"id": "0001", "repo": "OWNER/REPO", "thread": "readme", "person": "alice",
+   "body": "Fix the install line in the README"}
+  EOF
+  sudo install -m 0644 0001.json /var/lib/__ID__/inbox/.0001.json
+  sudo mv /var/lib/__ID__/inbox/.0001.json /var/lib/__ID__/inbox/0001.json
+  sudo tail -f /var/lib/__ID__/outbox.jsonl   # {"at", "kind": "reply", "id", "thread", "reply_to", "text", "run_id"} and {"kind": "status", "thread", "state"}
+  ```
+
+- **Your own channel.** Keep the routes and the answers' shapes, and replace the folder: `items` answers what came
+  after the cursor it is given (an opaque string of yours, kept by the core) and the ids the core names in `retry`
+  again; `limit=0` only acknowledges; `reply` posts on the thread (`once`: a reply that holds the text is not posted
+  twice); `status` shows the thread's state; `context` is what the prompts are made from. Each is in
+  `/opt/abox/contracts/__CONTRACT__/README.md` on a box.
+- **`test/source.test.ts`** runs `contracts/__CONTRACT__/check.ts` against it on a socket of this machine, then an item
+  from the inbox to the outbox. On a box you can wipe, as root (it replies on THREAD and sets its status: lines of the
+  outbox): `sudo /opt/abox/node/current/bin/node /opt/abox/contracts/__CONTRACT__/check.ts
+  /run/abox-svc/__SLUG__/__ID__.sock THREAD REPO`.

@@ -1,0 +1,125 @@
+#!/bin/sh
+# The network of the test suites: under ABOX_TEST=1 the binary sends every HTTP request here, as `abox-test-http METHOD
+# URL [--max-time N] [--bearer] [--follow] [--retry N]` with the body on stdin; it prints the status code on its first
+# line and the body after it (non-zero exit: no answer); an unknown URL answers 200 with no body, a Unix socket's health
+# (`GET unix:SOCK:/health`, the apply's wait for a provider's endpoint) included. Docker's apt
+# key is the real one (tests/fixtures/docker-apt-key.asc); an npm tarball is tests/fixtures/opencode-plugin.tgz. Knobs: CURL_FAIL=1, CURL_MODELS_BODY, CURL_CHAT_CODE/_BODY,
+# GH_APP_*, GH_DEFAULT_BRANCH (read below). A request that carries a key (--bearer) is logged in TEST_LOG, never the
+# key.
+[ "${CURL_FAIL:-0}" = "1" ] && exit 7
+
+method=${1:-GET}
+url=${2:-}
+bearer=0
+for arg in "$@"; do
+  [ "$arg" = "--bearer" ] && bearer=1
+done
+[ "$bearer" = 1 ] && printf 'http %s %s (bearer)\n' "$method" "$url" >> "${TEST_LOG:-/dev/null}"
+
+body=""
+code=200
+
+case "$url" in
+  https://api.github.com/*)
+    path=${url#https://api.github.com}
+    request=$(cat)
+    if [ "${GH_APP_REJECT:-0}" = 1 ]; then
+      printf '401\n{"message":"A JSON web token could not be decoded"}'
+      exit 0
+    fi
+    installed() {
+      case " ${GH_APP_NOT_INSTALLED:-} " in *" $1 "*) return 1 ;; esac
+      return 0
+    }
+    slug=$(printf '%s' "$path" | sed -n 's|^/repos/\([^/]*/[^/?]*\).*|\1|p')
+    perms=${GH_APP_PERMISSIONS:-}
+    [ -n "$perms" ] || perms='{"metadata":"read","contents":"write","issues":"write","pull_requests":"write"}'
+    case "$method $path" in
+      "GET /app")
+        printf '200\n{"id":%s,"slug":"%s","name":"%s","html_url":"https://github.com/apps/%s","owner":{"login":"%s"},"permissions":%s,"events":%s}' \
+          "${GH_APP_ID:-42}" "${GH_APP_SLUG:-abox-test}" "${GH_APP_SLUG:-abox-test}" "${GH_APP_SLUG:-abox-test}" "${GH_APP_OWNER:-abox-test-owner}" \
+          "$perms" "${GH_APP_EVENTS:-[]}"
+        ;;
+      "GET /repos/"*/installation)
+        if ! installed "$slug"; then
+          printf '404\n{"message":"Not Found"}'
+        elif [ "${GH_APP_SUSPENDED:-0}" = 1 ]; then
+          printf '200\n{"id":%s,"account":{"login":"%s"},"permissions":%s,"suspended_at":"2026-01-01T00:00:00Z"}' "${GH_APP_INSTALLATION:-7}" "${slug%%/*}" "$perms"
+        else
+          printf '200\n{"id":%s,"account":{"login":"%s"},"permissions":%s,"suspended_at":null}' "${GH_APP_INSTALLATION:-7}" "${slug%%/*}" "$perms"
+        fi
+        ;;
+      "POST /app/installations/"*/access_tokens)
+        printf 'http-body %s %s\n' "$path" "$request" >> "${TEST_LOG:-/dev/null}"
+        printf '201\n{"token":"ghs_aboxTestInstallationToken0000","expires_at":"2099-01-01T00:00:00Z","permissions":{"metadata":"read"}}'
+        ;;
+      "GET /app/installations"*)
+        printf '200\n[{"id":%s}]' "${GH_APP_INSTALLATION:-7}"
+        ;;
+      "GET /installation/repositories"*)
+        list=""
+        for r in ${GH_APP_REPOS:-}; do list="$list${list:+,}{\"full_name\":\"$r\"}"; done
+        printf '200\n{"repositories":[%s]}' "$list"
+        ;;
+      "GET /users/"*)
+        printf '200\n{"login":"%s[bot]","id":%s,"type":"Bot"}' "${GH_APP_SLUG:-abox-test}" "${GH_APP_BOT_ID:-4242}"
+        ;;
+      "GET /repos/"*)
+        if installed "$slug"; then
+          printf '200\n{"full_name":"%s","default_branch":"%s"}' "$slug" "${GH_DEFAULT_BRANCH:-main}"
+        else
+          printf '404\n{"message":"Not Found"}'
+        fi
+        ;;
+      *) printf '404\n{"message":"Not Found"}' ;;
+    esac
+    exit 0
+    ;;
+esac
+
+case "$url" in
+  https://download.docker.com/linux/*/gpg)
+    # Docker's real apt key: the docker extension's repository pins its sha256
+    printf '200\n'
+    cat "$(dirname "$0")/../fixtures/docker-apt-key.asc"
+    exit 0
+    ;;
+  https://registry.npmjs.org/*.tgz)
+    # an OpenCode plugin's tarball: the fixture, which tests/release-tree.sh pins in a test release tree's manifests
+    printf '200\n'
+    cat "$(dirname "$0")/../fixtures/opencode-plugin.tgz"
+    exit 0
+    ;;
+esac
+
+case "$url" in
+  *health/llm)
+    body='{"bank_id":"abox-smoke","operations":[{"operation":"retain","ok":true,"status":"connected","latency_ms":12}]}'
+    ;;
+  */v1/default/banks\?limit*)
+    body='{"banks":[],"total":0,"limit":100,"offset":0}'
+    ;;
+  */models)
+    body=${CURL_MODELS_BODY:-}
+    ;;
+  */chat/completions)
+    # The probe's one test request per model: 200 unless a scripted model list lacks the model (404).
+    request=$(cat)
+    if [ -n "${CURL_CHAT_CODE:-}" ]; then
+      code=$CURL_CHAT_CODE
+      body=${CURL_CHAT_BODY:-}
+    elif [ -n "${CURL_MODELS_BODY:-}" ]; then
+      case "$CURL_MODELS_BODY" in
+        *'"data":[{'*)
+          model=$(printf '%s' "$request" | sed -n 's/.*"model":"\([^"]*\)".*/\1/p')
+          case "$CURL_MODELS_BODY" in
+            *"\"id\":\"$model\""*) ;;
+            *) code=404; body='{"error":{"message":"The model does not exist"}}' ;;
+          esac
+          ;;
+      esac
+    fi
+    ;;
+esac
+printf '%s\n%s' "$code" "$body"
+exit 0

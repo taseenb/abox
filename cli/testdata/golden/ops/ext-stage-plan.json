@@ -1,0 +1,140 @@
+{
+  "consent": {
+    "ok": true,
+    "id": "outside-hello",
+    "version": "2.0.0",
+    "name": "Outside hello",
+    "description": "The release smoke's outside extension: a service that says hello.",
+    "source": {
+      "kind": "git",
+      "location": "https://github.com/taseenb/abox-example-outside-hello",
+      "ref": "v2.0.0",
+      "commit": "5a1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6"
+    },
+    "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+    "staged": "7777777777777777777777777777777777777777777777777777777777777777",
+    "files": 5,
+    "bytes": 2210,
+    "icon": {
+      "path": "icon.png",
+      "bytes": 7619,
+      "data": "data:image/png;base64,iVBORw0KGgo="
+    },
+    "as_root": {
+      "packages": [],
+      "units": [
+        {
+          "name": "abox-outside-hello.service",
+          "user": "dynamic",
+          "network": false,
+          "docker": false
+        }
+      ],
+      "units_network": false,
+      "hooks": [
+        "up"
+      ],
+      "files": [],
+      "data": [],
+      "credentials": []
+    },
+    "agents": {
+      "path": [],
+      "env": [],
+      "dirs": [],
+      "prepare": [],
+      "skills": [
+        "hello"
+      ],
+      "units": []
+    },
+    "texts": [
+      {
+        "path": "systemd/abox-outside-hello.service",
+        "kind": "unit",
+        "text": "[Service]\nExecStart=/bin/sh -c 'echo hello; sleep infinity'\nDynamicUser=yes\n"
+      },
+      {
+        "path": "hooks/up",
+        "kind": "hook",
+        "text": "#!/bin/sh\nset -eu\necho \"\u003ci\u003ehello\u003c/i\u003e: up\"\n"
+      }
+    ],
+    "others": [
+      {
+        "path": "README.md",
+        "bytes": 1290,
+        "text": true
+      },
+      {
+        "path": "skills/hello/SKILL.md",
+        "bytes": 512,
+        "text": true
+      }
+    ],
+    "plan": {
+      "source": "/home/charlie/.abox/config.json",
+      "base_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "valid": true,
+      "problems": [],
+      "deployed": "/etc/abox/config.json",
+      "state": "changed",
+      "diff": [
+        "--- /etc/abox/config.json",
+        "+++ /home/charlie/.abox/config.json",
+        "@@ -4,3 +4,4 @@",
+        "   \"extensions\": {",
+        "+    \"outside-hello\": {},",
+        "     \"docker\": {}"
+      ],
+      "repos": {
+        "added": [],
+        "removed": []
+      },
+      "projects": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "harness": {
+        "id": "opencode",
+        "state": "unchanged",
+        "dir": "/etc/abox/opencode",
+        "lines": [],
+        "diff": [],
+        "more": 0,
+        "problems": []
+      },
+      "units": [
+        {
+          "unit": "abox-opencode.service",
+          "action": "none",
+          "why": []
+        },
+        {
+          "unit": "abox-agentd.service",
+          "action": "none",
+          "why": []
+        },
+        {
+          "unit": "abox-web.service",
+          "action": "none",
+          "why": []
+        }
+      ],
+      "extensions": [
+        {
+          "id": "outside-hello",
+          "action": "install",
+          "version": "2.0.0",
+          "why": "added",
+          "lines": [
+            "+ unit abox-outside-hello.service"
+          ]
+        }
+      ]
+    }
+  },
+  "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777:8888888888888888888888888888888888888888888888888888888888888888"
+}

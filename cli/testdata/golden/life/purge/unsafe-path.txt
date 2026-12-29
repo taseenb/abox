@@ -1,0 +1,64 @@
+# as uninstall/yes
+# args: purge-retained
+# exit: 0
+--- stdout
+Purge plan: what the uninstall kept
+  remove  <ROOT>/var/backups/abox
+  remove  <ROOT>/var/lib/abox/skills
+  remove  <ROOT>/var/log/abox
+  remove  <ROOT>/etc
+  remove  <ROOT>/home/tester
+  remove  <ROOT>/var/backups/hindsight
+  remove  <ROOT>/var/lib/hindsight
+  remove  the credential <ROOT>/etc/credstore.encrypted/abox-github-token.cred
+  remove  the credential <ROOT>/etc/credstore.encrypted/abox-hindsight-db-password.cred
+  remove  <ROOT>/var/lib/abox/retained.json
+  remove  <ROOT>/var/lib/abox (abox's state: the upgrade snapshots)
+✓ Removed what the uninstall kept · 9 path(s)
+The admin's ~/.abox, the packages abox installed, the accounts and the adopted credentials stay, if the uninstall kept them.
+--- stderr
+--- calls
+--- tree: changed
+-etc d 755
+-etc/apt d 755
+-etc/apt/keyrings d 755
+-etc/apt/sources.list.d d 755
+-etc/credstore.encrypted d 700
+-etc/credstore.encrypted/abox-github-token.cred f 600
+-etc/credstore.encrypted/abox-hindsight-db-password.cred f 600
+-etc/group f 644
+-etc/passwd f 644
+-etc/subgid f 644
+-etc/subuid f 644
+-etc/systemd d 755
+-etc/systemd/system d 755
+-home/tester d 755
+-home/tester/.abox d 700
+-home/tester/.abox/config.json f 600
+-var/backups/abox d 755
+-var/backups/abox/hindsight d 755
+-var/backups/abox/opencode d 755
+-var/backups/hindsight d 700
+-var/lib/abox d 755
+-var/lib/abox/extension-cache d 700
+-var/lib/abox/gateway-binary.sha256 f 644
+-var/lib/abox/gateway-secret.sha256 f 600
+-var/lib/abox/retained.json f 644
+-var/lib/abox/skills d 755
+-var/lib/abox/skills/store d 755
+-var/lib/hindsight d 700
+-var/lib/hindsight/hf-cache d 700
+-var/lib/hindsight/postgres d 700
+-var/log/abox d 750
+-var/log/abox/doctor-<STAMP>.log f 640
+-var/log/abox/doctor-<STAMP>.log f 640
+-var/log/abox/install-<STAMP>.log f 640
+-var/log/abox/install-<STAMP>.log f 640
+-var/log/abox/latest-doctor.log l 777
+-var/log/abox/latest.log l 777
+--- var/lib/abox/retained.json
+(absent)
+--- etc/passwd
+(absent)
+--- etc/group
+(absent)

@@ -1,0 +1,6 @@
+# as install/help
+# args: --credential github_token=<WORK>/github_token --option github.auth=token --credential provider_deepseek=<WORK>/provider_deepseek
+# exit: 1
+--- stdout
+--- stderr
+abox: could not find the admin account. Run the install with sudo from the admin account, or pass --admin-user

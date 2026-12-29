@@ -1,0 +1,8 @@
+# args: model set default deepseek/deepseek-flash
+# exit: 0
+--- stdout
+✓ default → deepseek/deepseek-flash  $0.15 in / $0.6 out per 1M
+✓ Applied · nothing to restart
+✓ deepseek's key works
+! model deepseek-flash: the provider refused a test request for lack of balance (HTTP 429: Insufficient balance or no resource package. Please recharge.). Runs on this model are blocked until the account has credit. Run sudo abox provider test deepseek to test it again
+--- stderr

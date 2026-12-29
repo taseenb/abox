@@ -1,0 +1,239 @@
+## PLAN1: plan mode: triage told, a planner round, a plain reply, the plan folder delivered as a draft, waiting for approval
+L run_started <run-1> o/r#2
+L triage_started <run-1> o/r#2
+L control <run-1> o/r#2
+L triage_verdict <run-1> o/r#2
+L build_started <run-1> o/r#2
+L paused <run-1> o/r#2
+L run_started <run-2> o/r#2
+L build_started <run-2> o/r#2
+L control <run-2> o/r#2
+L tests <run-2> o/r#2
+L delivery <run-2> o/r#2
+L run_finished <run-2> o/r#2
+L interpret "" o/r#2
+L explore_started <run-3> o/r#2
+L explore_finished <run-3> o/r#2 answered
+L interpret "" o/r#2
+L run_started <run-4> o/r#2
+L build_started <run-4> o/r#2
+L tests <run-4> o/r#2
+L correction_delivery <run-4> o/r#2
+L run_finished <run-4> o/r#2
+W labels of o/r
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Planning first. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/2/comments 201 {"body":"1. **Format**: Should the settings be JSON or TOML? → *Recommended: JSON*\n\nReply here to answer, or `/abox go` to accept the recommendations for the rest.\n\n<sub>abox · questions · round 1 of 5</sub>"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"This draft holds abox's plan for #2 as first written. The plan's live state is in `abox tasks` and the web. While the plan waits for approval, a comment here changes it, and `/abox go` approves it. abox then builds it on this branch.\n\n**Phases, as first written:**\n\n1. The loader (2 items)\n\n**Estimate, as first written:** $5\n\nCloses #2","draft":true,"head":"agent/issue-2-add-a-settings-loader","title":"Add a settings loader"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"The plan is ready for review: https://github.com/o/r/pull/101\n\n1. The loader (2 items)\n\nEstimate: $5.\n\nReply to change it, or `/abox go` to approve: `budget=N`, `gates=phase`.\n\n<sub>abox · plan · PR #101 · $0.0030 · run <run-2></sub>\n\n<!-- abox-delivery:<run-2> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"The settings live in settings.json.\n\n<sub>abox · answer · PR #101 · $0.0010 · run <run-3></sub>\n\n<!-- abox-answer:<run-3> -->"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"This changes decision 1 (Format): JSON → TOML. Reply yes to confirm, or no to keep JSON.\n\n<sub>abox · confirmation · PR #101</sub>"}
+W POST /repos/o/r/issues/comments/1003/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/comments/1004/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Plan revised.\n\nThe plan is ready for review: https://github.com/o/r/pull/101\n\n1. The loader (2 items)\n2. TOML (1 item)\n\nEstimate: $5.\n\nReply to change it, or `/abox go` to approve: `budget=N`, `gates=phase`.\n\n<sub>abox · plan · PR #101 · $0.0040 · run <run-4></sub>\n\n<!-- abox-delivery:<run-4> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+P refs/heads/agent/issue-2-add-a-settings-loader 3f3334f75861aad781518e3e843604fe69d23b98 agent: Add a settings loader (#2) [plan]
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## PLAN2: a planning run whose prompt was never admitted is prompted with the plan prompt again
+L run_started <run-1> o/r#2
+L triage_started <run-1> o/r#2
+L control <run-1> o/r#2
+L triage_verdict <run-1> o/r#2
+L build_started <run-1> o/r#2
+L build_resumed <run-1> o/r#2
+W labels of o/r
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Planning first. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[{"phase":"planning","slot":0,"thread":"o/r#2"}],"sources":{"github":{"state":"ok"}},"state":"running"}
+
+## PLAN3: a plan revised on approval: an inline review comment and an issue comment, each a commit, each answered once
+L run_started <run-1> o/r#2
+L triage_started <run-1> o/r#2
+L control <run-1> o/r#2
+L triage_verdict <run-1> o/r#2
+L build_started <run-1> o/r#2
+L tests <run-1> o/r#2
+L delivery <run-1> o/r#2
+L run_finished <run-1> o/r#2
+L interpret "" o/r#2
+L run_started <run-2> o/r#2
+L build_started <run-2> o/r#2
+L control <run-2> o/r#2
+L tests <run-2> o/r#2
+L correction_delivery <run-2> o/r#2
+L run_finished <run-2> o/r#2
+L interpret "" o/r#2
+L run_started <run-3> o/r#2
+L build_started <run-3> o/r#2
+L control <run-3> o/r#2
+L tests <run-3> o/r#2
+L correction_delivery <run-3> o/r#2
+L run_finished <run-3> o/r#2
+W labels of o/r
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Planning first. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"This draft holds abox's plan for #2 as first written. The plan's live state is in `abox tasks` and the web. While the plan waits for approval, a comment here changes it, and `/abox go` approves it. abox then builds it on this branch.\n\n**Phases, as first written:**\n\n1. The loader (2 items)\n\n**Estimate, as first written:** $5\n\nCloses #2","draft":true,"head":"agent/issue-2-add-a-settings-loader","title":"Add a settings loader"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"The plan is ready for review: https://github.com/o/r/pull/101\n\n1. The loader (2 items)\n\nEstimate: $5.\n\nReply to change it, or `/abox go` to approve: `budget=N`, `gates=phase`.\n\n<sub>abox · plan · PR #101 · $0.0020 · run <run-1></sub>\n\n<!-- abox-delivery:<run-1> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Awaiting 204
+W POST /repos/o/r/pulls/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Plan revised.\n\nThe plan is ready for review: https://github.com/o/r/pull/101\n\n1. The loader (2 items)\n2. The tests (1 item)\n\nEstimate: $5.\n\nReply to change it, or `/abox go` to approve: `budget=N`, `gates=phase`.\n\n<sub>abox · plan · PR #101 · $0.0030 · run <run-2></sub>\n\n<!-- abox-delivery:<run-2> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Plan revised.\n\nThe plan is ready for review: https://github.com/o/r/pull/101\n\n1. The loader (2 items)\n2. The tests (1 item)\n3. The docs (1 item)\n\nEstimate: $5.\n\nReply to change it, or `/abox go` to approve: `budget=N`, `gates=phase`.\n\n<sub>abox · plan · PR #101 · $0.0040 · run <run-3></sub>\n\n<!-- abox-delivery:<run-3> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+P refs/heads/agent/issue-2-add-a-settings-loader 4d6443d74401886c7b29874df44d641149ae591c agent: Add a settings loader (#2) [plan]
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## PLAN7: a review comment read as a steer with a suggested go revises the plan and gets the reply
+L run_started <run-1> o/r#2
+L triage_started <run-1> o/r#2
+L control <run-1> o/r#2
+L triage_verdict <run-1> o/r#2
+L build_started <run-1> o/r#2
+L tests <run-1> o/r#2
+L delivery <run-1> o/r#2
+L run_finished <run-1> o/r#2
+L interpret "" o/r#2
+L run_started <run-2> o/r#2
+L build_started <run-2> o/r#2
+L control <run-2> o/r#2
+L tests <run-2> o/r#2
+L correction_delivery <run-2> o/r#2
+L run_finished <run-2> o/r#2
+W labels of o/r
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Planning first. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"This draft holds abox's plan for #2 as first written. The plan's live state is in `abox tasks` and the web. While the plan waits for approval, a comment here changes it, and `/abox go` approves it. abox then builds it on this branch.\n\n**Phases, as first written:**\n\n1. The loader (2 items)\n\n**Estimate, as first written:** $5\n\nCloses #2","draft":true,"head":"agent/issue-2-add-a-settings-loader","title":"Add a settings loader"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"The plan is ready for review: https://github.com/o/r/pull/101\n\n1. The loader (2 items)\n\nEstimate: $5.\n\nReply to change it, or `/abox go` to approve: `budget=N`, `gates=phase`.\n\n<sub>abox · plan · PR #101 · $0.0020 · run <run-1></sub>\n\n<!-- abox-delivery:<run-1> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/101/comments 201 {"body":"Did you mean `/abox go`?\n\n<sub>abox · reply · PR #101</sub>"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Awaiting 204
+W POST /repos/o/r/pulls/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Plan revised.\n\nThe plan is ready for review: https://github.com/o/r/pull/101\n\n1. The loader (3 items)\n\nEstimate: $5.\n\nReply to change it, or `/abox go` to approve: `budget=N`, `gates=phase`.\n\n<sub>abox · plan · PR #101 · $0.0030 · run <run-2></sub>\n\n<!-- abox-delivery:<run-2> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+P refs/heads/agent/issue-2-add-a-settings-loader ab4e98a601f115a949878896002fa72841358311 agent: Add a settings loader (#2) [plan]
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## PLAN4: an invalid plan waits for approval with why, and a reply to change it
+L run_started <run-1> o/r#2
+L triage_started <run-1> o/r#2
+L control <run-1> o/r#2
+L triage_verdict <run-1> o/r#2
+L build_started <run-1> o/r#2
+L tests <run-1> o/r#2
+L delivery <run-1> o/r#2
+L run_finished <run-1> o/r#2
+W labels of o/r
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Planning first. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"This draft holds abox's plan for #2 as first written. The plan's live state is in `abox tasks` and the web. While the plan waits for approval, a comment here changes it, and `/abox go` approves it. abox then builds it on this branch.\n\nThe plan is not valid: the plan has no phase file (phase-1-NAME.md). Reply to change it.\n\nCloses #2","draft":true,"head":"agent/issue-2-add-a-settings-loader","title":"Add a settings loader"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"The plan's draft: https://github.com/o/r/pull/101\n\nThe plan is not valid: the plan has no phase file (phase-1-NAME.md). Reply to change it.\n\n<sub>abox · plan · PR #101 · $0.0020 · run <run-1></sub>\n\n<!-- abox-delivery:<run-1> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+P refs/heads/agent/issue-2-add-a-settings-loader 8e5b3c854a7487d5e108c746307c639fd3bfef80 agent: Add a settings loader (#2)
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## PLAN6: a planner that writes another folder is blocked with the plan's words, the row says not written, and `retry` plans again
+L run_started <run-1> o/r#2
+L triage_started <run-1> o/r#2
+L control <run-1> o/r#2
+L triage_verdict <run-1> o/r#2
+L build_started <run-1> o/r#2
+L delivery <run-1> o/r#2
+L blocked <run-1> o/r#2
+L run_started <run-2> o/r#2
+L triage_started <run-2> o/r#2
+L control <run-2> o/r#2
+L triage_verdict <run-2> o/r#2
+L build_started <run-2> o/r#2
+L tests <run-2> o/r#2
+L delivery <run-2> o/r#2
+L run_finished <run-2> o/r#2
+W labels of o/r
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Planning first. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"abox cannot continue: The plan was not written. abox found no file in `plans/2-add-a-settings-loader`, the folder this task names. `/abox retry` plans again. Reply with the fix or a decision, and abox tries again.\n\n<sub>abox · blocked · $0.0020 · run <run-1></sub>"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:blocked"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Ablocked 204
+W POST /repos/o/r/issues/2/comments 201 {"body":"@alice Trying again.\n\n<sub>abox · reply · $0.0020 · run <run-2></sub>"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"This draft holds abox's plan for #2 as first written. The plan's live state is in `abox tasks` and the web. While the plan waits for approval, a comment here changes it, and `/abox go` approves it. abox then builds it on this branch.\n\n**Phases, as first written:**\n\n1. The loader (2 items)\n\n**Estimate, as first written:** $5\n\nCloses #2","draft":true,"head":"agent/issue-2-add-a-settings-loader","title":"Add a settings loader"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"The plan is ready for review: https://github.com/o/r/pull/101\n\n1. The loader (2 items)\n\nEstimate: $5.\n\nReply to change it, or `/abox go` to approve: `budget=N`, `gates=phase`.\n\n<sub>abox · plan · PR #101 · $0.0040 · run <run-2></sub>\n\n<!-- abox-delivery:<run-2> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+P refs/heads/agent/issue-2-add-a-settings-loader d4888f0f167e96210aab6dd096a9090a24e2c36b agent: Add a settings loader (#2)
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## PLAN5: `go budget=3` approves the plan: the budget set, the approval recorded, phase 1 started on the draft's branch
+L run_started <run-1> o/r#2
+L triage_started <run-1> o/r#2
+L control <run-1> o/r#2
+L triage_verdict <run-1> o/r#2
+L build_started <run-1> o/r#2
+L tests <run-1> o/r#2
+L delivery <run-1> o/r#2
+L run_finished <run-1> o/r#2
+L interpret "" o/r#2
+L run_started <run-2> o/r#2
+L correction_started <run-2> o/r#2
+L control <run-2> o/r#2
+L tests <run-2> o/r#2
+L correction_delivery <run-2> o/r#2
+L run_finished <run-2> o/r#2
+W labels of o/r
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Planning first. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"This draft holds abox's plan for #2 as first written. The plan's live state is in `abox tasks` and the web. While the plan waits for approval, a comment here changes it, and `/abox go` approves it. abox then builds it on this branch.\n\n**Phases, as first written:**\n\n1. The loader (2 items)\n\n**Estimate, as first written:** $5\n\nCloses #2","draft":true,"head":"agent/issue-2-add-a-settings-loader","title":"Add a settings loader"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"The plan is ready for review: https://github.com/o/r/pull/101\n\n1. The loader (2 items)\n\nEstimate: $5.\n\nReply to change it, or `/abox go` to approve: `budget=N`, `gates=phase`.\n\n<sub>abox · plan · PR #101 · $0.0020 · run <run-1></sub>\n\n<!-- abox-delivery:<run-1> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/2/comments 201 {"body":"Did you mean `/abox go`?\n\n<sub>abox · reply · PR #101</sub>"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/2/comments 201 {"body":"@alice Approved, budget $3.00.\n\n<sub>abox · reply · PR #101 · $0.0020 · run <run-2></sub>"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/101/comments 201 {"body":"Implemented feature.txt and ran the tests.\n\nTests passed: `touch \"$FAKE_GH_DIR/setup-ran\"`, `test -f feature.txt && touch \"$FAKE_GH_DIR/test-ran\"`.\n\n<sub>abox · phase 1 of 1 · PR #101 · $0.0030 · run <run-2></sub>\n\n<!-- abox-summary:<run-2> -->"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Draft PR [#101](https://github.com/o/r/pull/101) is ready for review.\n\n- Phase 1: The loader, 2 of 2 items\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #101 · $0.0030 · run <run-2></sub>\n\n<!-- abox-delivery:<run-2> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+P refs/heads/agent/issue-2-add-a-settings-loader 23341b9c44b145c1698a95bb1c47b8221d1b3887 agent: Add a settings loader (#2) [phase 1]
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}

@@ -1,0 +1,5 @@
+# args: repos remove o/z
+# exit: 1
+--- stdout
+--- stderr
+abox: no admin configuration at <ROOT>/home/tester/.abox/config.json. Run the installer first

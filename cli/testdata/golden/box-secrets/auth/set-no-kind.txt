@@ -1,0 +1,6 @@
+# args: auth set --secret-file <ROOT>/secret/rotate.env
+# exit: 2
+--- stdout
+--- stderr
+abox: auth set needs a NAME, the credential of an installed extension. For a model's key, run sudo abox provider login PROVIDER
+usage: abox auth set [options] [NAME]

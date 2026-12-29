@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# Test stub for the pinned OpenCode binary, answering from tests/fixtures/opencode/ and recording each request in
+# $OPENCODE_STUB_LOG with the names of the variables set (never a value). `serve` alone waits to be stopped;
+# `serve --hostname H --port P` answers OpenCode's HTTP API there (GET /api/plugin, /api/model, /api/provider,
+# /api/integration, Basic auth opencode:$OPENCODE_SERVER_PASSWORD), logged as `opencode serve` at its start and
+# `opencode api OP ...` per request (OP: plugin.list, ...); $OPENCODE_STUB_PEERS, when set, gets each request's source
+# address. OPENCODE_STUB_SETTLE=N: like OpenCode 2.4, the lists are empty until `plugin.list` was asked N times (counted
+# in the log). Like OpenCode 2.4, an integration whose every key variable is set lists its key method without its form.
+set -euo pipefail
+fixtures=${OPENCODE_STUB_FIXTURES:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../fixtures/opencode" && pwd)}
+self=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")
+case "${1:-}" in
+  --version|-v) echo "opencode v2.4.1"; exit 0 ;;
+  serve)
+    [[ "${OPENCODE_STUB_FAIL:-0}" == "1" ]] && { echo "opencode stub: failing on request" >&2; exit 1; }
+    [[ "${2:-}" == "--hostname" && "${4:-}" == "--port" ]] || exec sleep 300
+    export OPENCODE_STUB_SELF="$self" OPENCODE_STUB_FIXTURES="$fixtures"
+    [[ -z "${OPENCODE_STUB_LOG:-}" ]] || printf 'opencode serve\n' >> "$OPENCODE_STUB_LOG"
+    # Perl (a base package on Debian and macOS), core modules only: one request per connection, then closed.
+    exec perl -MIO::Socket::INET -MMIME::Base64 -e '
+      my %ops = ("/api/plugin" => "plugin.list", "/api/model" => "model.list", "/api/provider" => "provider.list", "/api/integration" => "integration.list");
+      my $auth = "Basic " . encode_base64("opencode:" . ($ENV{OPENCODE_SERVER_PASSWORD} // ""), "");
+      my $srv = IO::Socket::INET->new(LocalAddr => $ARGV[0], LocalPort => $ARGV[1], Listen => 16, ReuseAddr => 1) or die "listen: $!";
+      while (my $c = $srv->accept) {
+        if (my $peers = $ENV{OPENCODE_STUB_PEERS}) { open(my $f, ">>", $peers); print $f $c->peerhost, "\n"; close $f; }
+        my $line = <$c> // ""; my ($method, $path) = split / /, $line; my $given = "";
+        while (my $h = <$c>) { last if $h =~ /^\r?\n$/; $given = $1 if $h =~ /^authorization:\s*(.*?)\r?\n$/i; }
+        $path =~ s/\?.*//;
+        my ($status, $body) = (200, "");
+        if ($given ne $auth) { $status = 401 }
+        elsif ($method ne "GET" || !$ops{$path}) { $status = 404 }
+        else {
+          open(my $p, "-|", $ENV{OPENCODE_STUB_SELF}, "api", $ops{$path}) or die; local $/; $body = <$p> // ""; close $p;
+          $status = 500 if $?;
+        }
+        $body = "" unless $status == 200;
+        print $c "HTTP/1.1 $status X\r\nContent-Type: application/json\r\nContent-Length: " . length($body) . "\r\nConnection: close\r\n\r\n$body";
+        close $c;
+      }
+    ' "$3" "$5" ;;
+  api) ;;
+  *) echo "opencode stub: unsupported: $*" >&2; exit 2 ;;
+esac
+[[ "${OPENCODE_STUB_FAIL:-0}" == "1" ]] && { echo "opencode stub: failing on request" >&2; exit 1; }
+op=${2:-}
+settled=1
+if [[ "${OPENCODE_STUB_SETTLE:-0}" -gt 0 ]]; then
+  asked=$(grep -c '^opencode api plugin.list ' "${OPENCODE_STUB_LOG:-/dev/null}" || true)
+  [[ "$asked" -ge "$OPENCODE_STUB_SETTLE" ]] || settled=0
+fi
+if [[ -n "${OPENCODE_STUB_LOG:-}" ]]; then
+  # Names only. A variable that does not hold the placeholder the caller passes on purpose is "foreign": a real key of
+  # the calling shell must never reach this process.
+  set_names=$(env | grep -E '^[A-Z0-9_]*(API_KEY|TOKEN)=placeholder-not-a-key$' | cut -d= -f1 | sort | paste -sd, - || true)
+  foreign=$(env | grep -E '^[A-Z0-9_]*(API_KEY|TOKEN)=' | grep -v '=placeholder-not-a-key$' | cut -d= -f1 | sort | paste -sd, - || true)
+  printf 'opencode api %s set=%s foreign=%s\n' "$op" "$set_names" "$foreign" >> "$OPENCODE_STUB_LOG"
+fi
+if [[ "$settled" == 0 ]]; then echo '{"location":{"directory":"/"},"data":[]}'; exit 0; fi
+case "$op" in
+  plugin.list) echo '{"location":{"directory":"/"},"data":[{"id":"stub","source":{"type":"builtin"}}]}' ;;
+  integration.list)
+    answered=$(jq -r '.data[] | select(any(.methods[]?; .type == "env")) | [.id, ([.methods[] | select(.type == "env") | .names[]] | join(" "))] | @tsv' "$fixtures/integration-list.json" \
+      | while IFS=$'\t' read -r id names; do
+          all=1
+          for n in $names; do [[ -n "${!n:-}" ]] || all=0; done
+          [[ "$all" == 0 ]] || echo "$id"
+        done | jq -R . | jq -s .)
+    jq --argjson answered "$answered" '.data |= map(if (.id as $i | $answered | index($i)) then .methods |= map(if .type == "key" then del(.form) else . end) else . end)' "$fixtures/integration-list.json"
+    ;;
+  provider.list)
+    active=$(jq -r '.data[] | select(any(.methods[]; .type == "env")) | [.id, ([.methods[] | select(.type == "env") | .names[]] | join(" "))] | @tsv' "$fixtures/integration-list.json" \
+      | while IFS=$'\t' read -r id names; do
+          for n in $names; do
+            if [[ -n "${!n:-}" ]]; then echo "$id"; break; fi
+          done
+        done | jq -R . | jq -s .)
+    jq --argjson active "$active" '.data |= map(select(.id as $i | $active | index($i)))' "$fixtures/provider-list.json"
+    ;;
+  model.list)
+    active=$(jq -r '.data[] | select(any(.methods[]; .type == "env")) | [.id, ([.methods[] | select(.type == "env") | .names[]] | join(" "))] | @tsv' "$fixtures/integration-list.json" \
+      | while IFS=$'\t' read -r id names; do
+          for n in $names; do
+            if [[ -n "${!n:-}" ]]; then echo "$id"; break; fi
+          done
+        done | jq -R . | jq -s .)
+    sources=("$fixtures/model-list.json")
+    if [[ -z "${OPENCODE_DISABLE_MODELS_FETCH:-}" && -f "$fixtures/model-list-online.json" ]]; then
+      if jq -e '.fail == true' "$fixtures/model-list-online.json" >/dev/null; then
+        echo "opencode stub: the catalog host is unreachable" >&2; exit 1
+      fi
+      sources+=("$fixtures/model-list-online.json")
+    fi
+    jq -s --argjson active "$active" '{data: (map(.data) | add | map(select(.providerID as $i | $active | index($i)))), location: .[0].location}' "${sources[@]}"
+    ;;
+  *) echo "opencode stub: unsupported operation: $op" >&2; exit 2 ;;
+esac

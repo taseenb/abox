@@ -1,0 +1,81 @@
+{
+  "name": "run/correct",
+  "kind": "run",
+  "description": "the correction run's task for the lead: act on the maintainers' feedback on a change",
+  "state": "yours, default changed",
+  "yours": "Correct the {{CHANGE_WORD}} {{CHANGE}} on {{BRANCH}}.\n\n{{ISSUE_JSON}}\n\nThe maintainers said:\n{{FEEDBACK}}\n",
+  "base": "Correct the {{CHANGE_WORD}} {{CHANGE}} on {{BRANCH}}.\n\n{{ISSUE_JSON}}\n\n{{FEEDBACK}}\n",
+  "default": "Correct the {{CHANGE_WORD}} {{CHANGE}} on {{BRANCH}} (base {{BASE}}).\n\n{{ISSUE_JSON}}\n\n{{FEEDBACK}}\n\nRun {{TESTS}}.\n",
+  "digest": "7777777777777777777777777777777777777777777777777777777777777777",
+  "placeholders": [
+    {
+      "name": "REPO",
+      "required": false
+    },
+    {
+      "name": "BRANCH",
+      "required": false
+    },
+    {
+      "name": "BASE",
+      "required": false
+    },
+    {
+      "name": "CHANGE",
+      "required": false
+    },
+    {
+      "name": "CHANGE_WORD",
+      "required": false
+    },
+    {
+      "name": "ISSUE_JSON",
+      "required": true
+    },
+    {
+      "name": "CHANGE_DIFF",
+      "required": false
+    },
+    {
+      "name": "FEEDBACK",
+      "required": true
+    },
+    {
+      "name": "SETUP",
+      "required": false
+    },
+    {
+      "name": "TESTS",
+      "required": false
+    },
+    {
+      "name": "SLOT",
+      "required": false
+    },
+    {
+      "name": "TEAM",
+      "required": false
+    },
+    {
+      "name": "PROTECTED",
+      "required": false
+    },
+    {
+      "name": "PROJECT",
+      "required": false
+    }
+  ],
+  "changed": [
+    "--- /home/charlie/.abox/prompts/base/run/correct.md",
+    "+++ abox's default of run/correct",
+    "@@ -1,5 +1,7 @@",
+    "-Correct the {{CHANGE_WORD}} {{CHANGE}} on {{BRANCH}}.",
+    "+Correct the {{CHANGE_WORD}} {{CHANGE}} on {{BRANCH}} (base {{BASE}}).",
+    " ",
+    " {{ISSUE_JSON}}",
+    " ",
+    " {{FEEDBACK}}",
+    "+",
+    "+Run {{TESTS}}."
+  ]
+}

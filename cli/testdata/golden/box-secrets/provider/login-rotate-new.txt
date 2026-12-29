@@ -1,0 +1,6 @@
+# args: provider login deepseek --secret-file <ROOT>/secret/providers.env
+# exit: 0
+--- stdout
+✓ deepseek's key works · rotated
+✓ Applied · agentd restarted
+--- stderr

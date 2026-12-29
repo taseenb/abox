@@ -1,0 +1,5 @@
+# args: config show --file <ROOT>/nope.json
+# exit: 1
+--- stdout
+--- stderr
+abox: file not found: <ROOT>/nope.json

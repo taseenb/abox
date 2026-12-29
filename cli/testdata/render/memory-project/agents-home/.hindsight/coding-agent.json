@@ -1,0 +1,30 @@
+{
+  "serverMode": "self-hosted",
+  "apiUrl": "http://127.0.0.1:8888",
+  "optInOnly": true,
+  "optInPaths": [
+    "<ROOT>/home/abox-agent/workspace/o__r",
+    "<ROOT>/home/abox-agent/workspace/o__web",
+    "<ROOT>/home/abox-agent/workspace/o__scratch"
+  ],
+  "autoUpdate": false,
+  "harnesses": {
+    "opencode": {
+      "disabled": false
+    }
+  },
+  "mapPathToBank": {
+    "<ROOT>/home/abox-agent/workspace/project.demo@0": "coding-agent::project.demo",
+    "<ROOT>/home/abox-agent/workspace/project.demo@0/web": "coding-agent::o__web",
+    "<ROOT>/home/abox-agent/workspace/project.demo@0/o__scratch": "coding-agent::o__scratch",
+    "<ROOT>/home/abox-agent/workspace/project.demo@1": "coding-agent::project.demo",
+    "<ROOT>/home/abox-agent/workspace/project.demo@1/web": "coding-agent::o__web",
+    "<ROOT>/home/abox-agent/workspace/project.demo@1/o__scratch": "coding-agent::o__scratch",
+    "<ROOT>/home/abox-agent/workspace/project.demo@2": "coding-agent::project.demo",
+    "<ROOT>/home/abox-agent/workspace/project.demo@2/web": "coding-agent::o__web",
+    "<ROOT>/home/abox-agent/workspace/project.demo@2/o__scratch": "coding-agent::o__scratch",
+    "<ROOT>/home/abox-agent/workspace/project.demo@3": "coding-agent::project.demo",
+    "<ROOT>/home/abox-agent/workspace/project.demo@3/web": "coding-agent::o__web",
+    "<ROOT>/home/abox-agent/workspace/project.demo@3/o__scratch": "coding-agent::o__scratch"
+  }
+}

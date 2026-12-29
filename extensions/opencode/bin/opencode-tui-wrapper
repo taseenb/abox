@@ -1,0 +1,29 @@
+#!/bin/sh
+# The person's OpenCode TUI (a session's transient unit, as the person's account): execs `opencode --server URL` with
+# the person's arguments and folder, attached to the person's server (abox-dev-opencode.service, 127.0.0.1:49384).
+# The password is the server's (root's /run/abox/dev-opencode/password, made per boot), loaded by the unit with
+# LoadCredential=opencode_server_password and exported here: never in an argument or a log.
+set -eu
+umask 077
+
+ABOX_TREE="${ABOX_TREE:-/opt/abox}"
+# the binary the extension's packages.npm pin unpacks into /opt/abox/opencode/ (package/bin/opencode)
+OPENCODE_BIN="${OPENCODE_BIN:-$ABOX_TREE/opencode/bin/opencode}"
+
+: "${CREDENTIALS_DIRECTORY:?CREDENTIALS_DIRECTORY is not set}"
+: "${ABOX_DEV_SERVER_URL:?ABOX_DEV_SERVER_URL is not set}"
+
+file="$CREDENTIALS_DIRECTORY/opencode_server_password"
+[ -r "$file" ] || { echo "missing credential: opencode_server_password" >&2; exit 1; }
+value=""
+IFS= read -r value < "$file" || [ -n "$value" ] || {
+  echo "empty credential: opencode_server_password" >&2
+  exit 1
+}
+OPENCODE_SERVER_PASSWORD="$value"
+export OPENCODE_SERVER_PASSWORD
+unset value file CREDENTIALS_DIRECTORY
+
+[ -x "$OPENCODE_BIN" ] || { echo "missing OpenCode binary: $OPENCODE_BIN" >&2; exit 1; }
+
+exec "$OPENCODE_BIN" --server "$ABOX_DEV_SERVER_URL" "$@"

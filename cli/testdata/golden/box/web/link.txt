@@ -1,0 +1,12 @@
+# args: web
+# exit: 0
+--- stdout
+abox web: this box's web UI, through an SSH tunnel.
+
+1. On your computer, open the tunnel (use the name you reach this box by in place of <HOST>):
+  ssh -N -L 49390:127.0.0.1:49381 tester@<HOST>
+2. In a browser on your computer, open this link. It works once and for 5 minutes:
+  http://127.0.0.1:49390/#grant=<TOKEN>
+
+The link carries its secret after the #, so it is never sent to the server or logged. Run this command again for a new one.
+--- stderr

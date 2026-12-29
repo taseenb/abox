@@ -1,0 +1,6 @@
+# args: config validate
+# exit: 0
+--- stdout
+✓ Valid · <ROOT>/home/tester/.abox/config.json (schema 4)
+✓ Valid · rendered opencode configuration (the harness's own checks)
+--- stderr

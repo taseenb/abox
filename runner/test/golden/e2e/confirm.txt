@@ -1,0 +1,51 @@
+## CONF1: a change to a decision holds the build until a yes; the next session has it; in review a no keeps the log
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L paused <run-1> o/r#1
+L run_started <run-2> o/r#1
+L build_started <run-2> o/r#1
+L control <run-2> o/r#1
+L interpret <run-2> o/r#1
+L paused <run-2> o/r#1
+L run_started <run-3> o/r#1
+L build_started <run-3> o/r#1
+L tests <run-3> o/r#1
+L delivery <run-3> o/r#1
+L run_finished <run-3> o/r#1
+L interpret "" o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"1. **File name**: Should the feature live in feature.txt? → *Recommended: Yes, feature.txt*\n2. **Style**: Plain text or Markdown? → *Recommended: Plain text*\n   - a) Plain text\n   - b) Markdown\n\nReply here to answer, or `/abox go` to accept the recommendations for the rest.\n\n<sub>abox · questions · round 1 of 5</sub>"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"This changes decision 2 (Style): Markdown → Plain text. Reply yes to confirm, or no to keep Markdown.\n\n<sub>abox · confirmation</sub>"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/comments/1003/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #1\n\nImplemented feature.txt and ran the tests.\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `test -f feature.txt && touch \"$FAKE_GH_DIR/test-ran\"` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-3>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-1-add-a-feature","title":"Add a feature"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Draft PR [#101](https://github.com/o/r/pull/101) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #101 · $0.0040 · run <run-3></sub>\n\n<!-- abox-delivery:<run-3> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"This changes decision 1 (File name): Yes, feature.txt → feature.md. Reply yes to confirm, or no to keep Yes, feature.txt.\n\n<sub>abox · confirmation · PR #101</sub>"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Areview 204
+W POST /repos/o/r/issues/comments/1004/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/comments/1005/reactions 201 {"content":"eyes"}
+P refs/heads/agent/issue-1-add-a-feature c816cdad511ddf2f3ac8c26f94fb414837d646ec agent: Add a feature (#1)
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}

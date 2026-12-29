@@ -1,0 +1,60 @@
+#!/bin/sh
+# Health checks succeed (`-w '%{http_code}'` returns 200); CURL_FAIL=1 makes every request fail. The LLM probe and the
+# bank list return realistic bodies, written to the `-o` target.
+[ "${CURL_FAIL:-0}" = "1" ] && exit 7
+
+# `-K -`: the config is read from stdin (the LLM probe's Authorization header, so the key is in no argument); such a
+# call is logged, never with the value.
+case " $* " in
+  *" -K - "*)
+    printf 'curl %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+    config=$(cat)
+    case "$config" in
+      'header = "Authorization: Bearer '*) printf 'curl-stdin: Authorization header (bearer)\n' >> "${TEST_LOG:-/dev/null}" ;;
+      *) printf 'curl-stdin: no Authorization header\n' >> "${TEST_LOG:-/dev/null}" ;;
+    esac
+    ;;
+esac
+
+out=""
+prev=""
+for arg in "$@"; do
+  [ "$prev" = "-o" ] && out=$arg
+  prev=$arg
+done
+
+body=""
+code=200
+case " $* " in
+  *"health/llm"*)
+    body='{"bank_id":"abox-smoke","operations":[{"operation":"retain","ok":true,"status":"connected","latency_ms":12}]}'
+    ;;
+  *"/v1/default/banks?limit"*)
+    body='{"banks":[],"total":0,"limit":100,"offset":0}'
+    ;;
+  *"/models "*)
+    body=${CURL_MODELS_BODY:-}
+    ;;
+  *"/chat/completions "*)
+    if [ -n "${CURL_CHAT_CODE:-}" ]; then
+      code=$CURL_CHAT_CODE
+      body=${CURL_CHAT_BODY:-}
+    elif [ -n "${CURL_MODELS_BODY:-}" ]; then
+      case "$CURL_MODELS_BODY" in
+        *'"data":[{'*)
+          model=$(printf '%s' "$*" | sed -n 's/.*"model":"\([^"]*\)".*/\1/p')
+          case "$CURL_MODELS_BODY" in
+            *"\"id\":\"$model\""*) ;;
+            *) code=404; body='{"error":{"message":"The model does not exist"}}' ;;
+          esac
+          ;;
+      esac
+    fi
+    ;;
+esac
+[ -n "$out" ] && [ -n "$body" ] && printf '%s' "$body" > "$out"
+
+case " $* " in
+  *" -w "*) printf '%s' "$code" ;;
+esac
+exit 0

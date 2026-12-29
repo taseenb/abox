@@ -1,0 +1,95 @@
+# as uninstall/yes
+# args: uninstall --keep-account
+# exit: 0
+--- stdout
+Uninstall plan
+  remove  the extensions docker, github, hindsight and opencode
+  remove  the tool tree <ROOT>/opt/abox, the configuration <ROOT>/etc/abox and abox's 25 units
+  remove  the credentials abox sealed, but those kept with an extension's data
+  keep    the accounts abox, abox-agent, abox-dev and abox-web, with their homes and the workspace
+  keep    the extensions' data and their credentials (revoke those where they were made)
+  keep    the logs <ROOT>/var/log/abox
+  keep    the admin's configuration <ROOT>/home/tester/.abox
+  keep    the packages abox installed: apt-transport-https, ca-certificates, curl, git, gnupg, libatomic1, nftables and rsync
+✓ Removed the extensions docker, github, hindsight and opencode
+✓ Removed abox's units and credentials
+✓ Removed the tool tree and abox's files
+abox is uninstalled. What it kept is listed in <ROOT>/var/lib/abox/retained.json.
+Next: to delete it, run sudo ./uninstall.sh --purge-retained in a release tree (the abox command is gone).
+That command leaves the accounts abox, abox-agent, abox-dev and abox-web; the admin's configuration <ROOT>/home/tester/.abox; the packages abox installed.
+--- calls: changed
+-loginctl disable-linger abox-agent
+-systemctl stop user@1002.service
+-systemctl is-active --quiet user@1002.service
+-loginctl disable-linger abox
+-systemctl stop user@1001.service
+-systemctl is-active --quiet user@1001.service
+-groupdel abox-agent-harness-1
+-groupdel abox-repo-host-1
+-groupdel abox-run-state-1
+-groupdel abox-trigger-1
+-groupdel abox-harness-claude-code
+-groupdel abox-harness-opencode
+--- tree: changed
+ home d 755
++home/abox d 750
++home/abox-agent d 750
++home/abox-agent/.abox d 700
++home/abox-agent/.abox/mcp d 700
++home/abox-agent/.abox/mcp/abox d 700
++home/abox-agent/.abox/mcp/abox/abox-mcp.ts f 644
++home/abox-agent/.abox/mcp/abox/contracts d 755
++home/abox-agent/.abox/mcp/abox/contracts/agent-harness@1 d 755
++home/abox-agent/.abox/mcp/abox/contracts/agent-harness@1/handoff.ts f 644
++home/abox-agent/.agents d 755
++home/abox-agent/.agents/skills d 755
++home/abox-agent/.cache d 755
++home/abox-agent/.cache/opencode d 700
++home/abox-agent/.claude d 700
++home/abox-agent/.config d 755
++home/abox-agent/.config/docker d 755
++home/abox-agent/.config/opencode d 700
++home/abox-agent/.config/systemd d 755
++home/abox-agent/.config/systemd/user d 755
++home/abox-agent/.hindsight d 700 (contents not listed)
++home/abox-agent/.local d 755
++home/abox-agent/.local/share d 755 (contents not listed)
++home/abox-agent/.local/state d 700
++home/abox-agent/.local/state/opencode d 700
++home/abox-agent/workspace d 750
++home/abox-dev d 750
++home/abox-dev/.git-credentials f 600
++home/abox-dev/work d 750
++home/abox/.cache d 755
++home/abox/.config d 755
++home/abox/.config/systemd d 755
++home/abox/.config/systemd/user d 755
++home/abox/.local d 755
++home/abox/.local/share d 755 (contents not listed)
++home/abox/.local/state d 755
++home/abox/.local/state/abox d 750
++home/abox/.local/state/abox/logs d 700
++home/abox/.local/state/abox/trails d 750
++home/abox/.local/state/abox/web d 700
++home/abox/workspace d 750
+-var/lib/abox-test-systemd/inactive/user@1001.service f 644
+--- etc/passwd
+root:x:0:0:root:/root:/bin/bash
+tester:x:1000:1000::<ROOT>/home/tester:/bin/bash
+abox:x:1001:1001:abox-service-account:<ROOT>/home/abox:/usr/sbin/nologin
+abox-agent:x:1002:1002:abox-agent-account:<ROOT>/home/abox-agent:/usr/sbin/nologin
+abox-dev:x:1003:1003:abox-dev-account:<ROOT>/home/abox-dev:/usr/sbin/nologin
+abox-web:x:1004:1004:abox-web-account:/nonexistent:/usr/sbin/nologin
+--- etc/group
+root:x:0:
+tester:x:1000:
+abox:x:1001:
+abox-agent:x:1002:
+abox-dev:x:1003:
+abox-web:x:1004:
+abox-agent-harness-1:x:990:
+abox-repo-host-1:x:989:
+abox-run-state-1:x:988:
+abox-trigger-1:x:987:
+abox-harness-claude-code:x:986:
+abox-harness-opencode:x:985:

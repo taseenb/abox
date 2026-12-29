@@ -1,0 +1,22 @@
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "roles": {
+          "builder": "b/x"
+        }
+      }
+    }
+  }
+}

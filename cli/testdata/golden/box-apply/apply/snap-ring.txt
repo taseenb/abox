@@ -1,0 +1,116 @@
+# as apply/snap-unchanged
+## opencode.jsonc: changed
+-  "model": "deepseek/deepseek-flash",
++  "model": "deepseek/m7",
+     "builder": {
+-      "model": "deepseek/deepseek-flash"
++      "model": "deepseek/m7"
+-      "model": "deepseek/deepseek-flash"
++      "model": "deepseek/m7"
+           "name": "DeepSeek Pro"
++        },
++        "m1": {
++          "modelID": "m1",
++          "name": "M1"
++        },
++        "m2": {
++          "modelID": "m2",
++          "name": "M2"
++        },
++        "m3": {
++          "modelID": "m3",
++          "name": "M3"
++        },
++        "m4": {
++          "modelID": "m4",
++          "name": "M4"
++        },
++        "m5": {
++          "modelID": "m5",
++          "name": "M5"
++        },
++        "m6": {
++          "modelID": "m6",
++          "name": "M6"
++        },
++        "m7": {
++          "modelID": "m7",
++          "name": "M7"
+## config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        },
+        "pro": {
+          "modelID": "deepseek-pro",
+          "name": "DeepSeek Pro"
+        },
+        "m1": {
+          "modelID": "m1",
+          "name": "M1"
+        },
+        "m2": {
+          "modelID": "m2",
+          "name": "M2"
+        },
+        "m3": {
+          "modelID": "m3",
+          "name": "M3"
+        },
+        "m4": {
+          "modelID": "m4",
+          "name": "M4"
+        },
+        "m5": {
+          "modelID": "m5",
+          "name": "M5"
+        },
+        "m6": {
+          "modelID": "m6",
+          "name": "M6"
+        },
+        "m7": {
+          "modelID": "m7",
+          "name": "M7"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/m7",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "github": {
+      "auth": "token"
+    }
+  }
+}
+## backups
+opencode.jsonc.bak: 1
+config.json.bak: 10
+## calls

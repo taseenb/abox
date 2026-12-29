@@ -1,0 +1,27 @@
+# args: ext add claude-code --set models.default=anthropic/claude-sonnet-5-5 --yes
+# exit: 0
+--- stdout
+✓ Applied · claude-code-agent-harness-1 and agentd restarted
+added claude-code
+Run sudo abox ext status claude-code to see its health
+--- stderr
+--- calls
+systemctl --version
+systemctl --version
+systemctl daemon-reload
+systemctl enable abox-firewall.service
+systemctl reload-or-restart abox-firewall.service
+systemctl daemon-reload
+systemctl stop abox-claude-code.service
+systemctl enable abox-claude-code-agent-harness-1.socket
+systemctl restart abox-claude-code-agent-harness-1.socket
+systemctl is-active --quiet abox-claude-code.service
+systemctl daemon-reload
+systemctl enable --now abox-workspace.socket
+systemctl daemon-reload
+systemctl enable --now abox-backup.timer
+systemctl enable --now abox-restart-owed.path
+systemctl is-active --quiet abox-claude-code.service
+systemctl daemon-reload
+systemctl enable abox-agentd.service
+systemctl restart abox-agentd.service

@@ -1,0 +1,6 @@
+# as upgrade/help
+# args: upgrade --source <WORK>/release-noinstaller
+# exit: 1
+--- stdout
+--- stderr
+abox: <LIB>/install.sh is missing. Is the source an abox release?

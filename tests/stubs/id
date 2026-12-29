@@ -1,0 +1,19 @@
+#!/bin/sh
+# Test stub for id. Service-account lookups resolve against the sandbox passwd database so a real host account cannot
+# leak into the unprivileged suite. Everything else delegates.
+root=${ABOX_ROOT:-}
+case "${1:-}" in
+  -u|-g)
+    if [ -n "${2:-}" ]; then
+      row=$(awk -F: -v k="$2" '$1 == k { print; exit }' "$root/etc/passwd" 2>/dev/null)
+      [ -n "$row" ] || exit 1
+      if [ "$1" = "-u" ]; then
+        printf '%s\n' "$row" | cut -d: -f3
+      else
+        printf '%s\n' "$row" | cut -d: -f4
+      fi
+      exit 0
+    fi
+    ;;
+esac
+exec /usr/bin/id "$@"

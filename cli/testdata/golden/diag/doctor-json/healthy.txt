@@ -1,0 +1,298 @@
+# args: doctor --json
+# exit: 1
+--- stdout
+{
+  "ok": 46,
+  "warn": 9,
+  "plan": 0,
+  "fail": 1,
+  "checks": [
+    {
+      "status": "ok",
+      "name": "distribution",
+      "detail": "debian 12"
+    },
+    {
+      "status": "ok",
+      "name": "architecture",
+      "detail": "<ARCH>"
+    },
+    {
+      "status": "ok",
+      "name": "instance manifest",
+      "detail": "<UUID>"
+    },
+    {
+      "status": "ok",
+      "name": "manifest drift",
+      "detail": "every recorded object exists"
+    },
+    {
+      "status": "ok",
+      "name": "service account",
+      "detail": "abox (marker, nologin, no supplementary groups)"
+    },
+    {
+      "status": "ok",
+      "name": "agents account",
+      "detail": "abox-agent (marker, nologin, no supplementary groups, its own home)"
+    },
+    {
+      "status": "ok",
+      "name": "dev account",
+      "detail": "abox-dev (marker, nologin, no supplementary groups, its own home)"
+    },
+    {
+      "status": "ok",
+      "name": "web account",
+      "detail": "abox-web (marker, nologin, its own uid and group, no supplementary groups)"
+    },
+    {
+      "status": "fail",
+      "name": "manifest",
+      "detail": "drift detected. Run sudo abox doctor --fix"
+    },
+    {
+      "status": "ok",
+      "name": "tool tree",
+      "detail": "<ROOT>/opt/abox"
+    },
+    {
+      "status": "ok",
+      "name": "abox binary",
+      "detail": "abox <VERSION>"
+    },
+    {
+      "status": "ok",
+      "name": "cli",
+      "detail": "<ROOT>/usr/local/bin/abox"
+    },
+    {
+      "status": "ok",
+      "name": "admin config",
+      "detail": "<ROOT>/home/tester/.abox/config.json"
+    },
+    {
+      "status": "ok",
+      "name": "deployed config",
+      "detail": "<ROOT>/etc/abox/config.json"
+    },
+    {
+      "status": "ok",
+      "name": "telemetry",
+      "detail": "telemetry is disabled; abox-opencode.service holds its manifest's settings"
+    },
+    {
+      "status": "ok",
+      "name": "github credential",
+      "detail": "sealed; classic token accepted (login abox-test-bot)"
+    },
+    {
+      "status": "ok",
+      "name": "token reach",
+      "detail": "the token can push only to configured repositories"
+    },
+    {
+      "status": "ok",
+      "name": "provider deepseek",
+      "detail": "key sealed (provider_deepseek)"
+    },
+    {
+      "status": "warn",
+      "name": "model price",
+      "detail": "no price for deepseek/deepseek-flash: its cost shows as $0 and no cost limit applies to it. Set providers.<id>.models.<m>.cost to give it one"
+    },
+    {
+      "status": "ok",
+      "name": "server credential",
+      "detail": "opencode_server_password sealed"
+    },
+    {
+      "status": "ok",
+      "name": "credential sealing",
+      "detail": "key mode host. The key is the file /var/lib/systemd/credential.secret, so the credentials are as safe as that disk"
+    },
+    {
+      "status": "ok",
+      "name": "code-host login",
+      "detail": "no code-host login in the service account's home"
+    },
+    {
+      "status": "ok",
+      "name": "OpenCode",
+      "detail": "2.4.1 pinned in <ROOT>/opt/abox/opencode",
+      "harness": "opencode"
+    },
+    {
+      "status": "ok",
+      "name": "OpenCode",
+      "detail": "2.4.1 pinned in <ROOT>/opt/abox/opencode/client",
+      "harness": "opencode"
+    },
+    {
+      "status": "ok",
+      "name": "OpenCode config",
+      "detail": "<ROOT>/etc/abox/opencode (its checks pass)",
+      "harness": "opencode"
+    },
+    {
+      "status": "ok",
+      "name": "skills store",
+      "detail": "<ROOT>/var/lib/abox/skills/store"
+    },
+    {
+      "status": "ok",
+      "name": "repositories",
+      "detail": "none are configured, so the daemon stays paused"
+    },
+    {
+      "status": "warn",
+      "name": "people",
+      "detail": "the people list is empty, so nobody can start a run. Run sudo abox people add NAME github:LOGIN to add someone"
+    },
+    {
+      "status": "ok",
+      "name": "packaged units",
+      "detail": "docker.service (docker's packages): active"
+    },
+    {
+      "status": "ok",
+      "name": "extension docker",
+      "detail": "docker.service is active"
+    },
+    {
+      "status": "ok",
+      "name": "extension github",
+      "detail": "abox-github.service is active"
+    },
+    {
+      "status": "warn",
+      "name": "extension github",
+      "detail": "provides repo-host@1: abox-github-repo-host-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/repo-host-1/github.sock and its /health"
+    },
+    {
+      "status": "warn",
+      "name": "extension github",
+      "detail": "provides trigger@1: abox-github-trigger-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/trigger-1/github.sock and its /health"
+    },
+    {
+      "status": "ok",
+      "name": "extension hindsight",
+      "detail": "abox-hindsight.service is active"
+    },
+    {
+      "status": "warn",
+      "name": "extension hindsight",
+      "detail": "checks.memory: not checked. Run sudo abox doctor to check it"
+    },
+    {
+      "status": "warn",
+      "name": "extension hindsight",
+      "detail": "plugin hindsight-claude-code: not checked. Run sudo abox doctor to check it"
+    },
+    {
+      "status": "warn",
+      "name": "extension hindsight",
+      "detail": "plugin hindsight-opencode2: not checked. Run sudo abox doctor to check it"
+    },
+    {
+      "status": "ok",
+      "name": "extension hindsight",
+      "detail": "provides memory@1: http://127.0.0.1:8888 answers /health"
+    },
+    {
+      "status": "ok",
+      "name": "extension opencode",
+      "detail": "abox-opencode.service is idle (starts on use)",
+      "harness": "opencode"
+    },
+    {
+      "status": "warn",
+      "name": "extension opencode",
+      "detail": "provides agent-harness@1: abox-opencode-agent-harness-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/agent-harness-1/opencode.sock and its /health",
+      "harness": "opencode"
+    },
+    {
+      "status": "ok",
+      "name": "unit files",
+      "detail": "installed (server, daemon, web)"
+    },
+    {
+      "status": "ok",
+      "name": "units enabled",
+      "detail": "survive reboot"
+    },
+    {
+      "status": "ok",
+      "name": "units active",
+      "detail": "running; abox-opencode.service is idle (starts on use)"
+    },
+    {
+      "status": "ok",
+      "name": "workspace helper",
+      "detail": "test mode"
+    },
+    {
+      "status": "ok",
+      "name": "admin helper",
+      "detail": "test mode"
+    },
+    {
+      "status": "warn",
+      "name": "backup",
+      "detail": "no archive in <ROOT>/var/backups/abox yet. Run sudo abox backup to take one"
+    },
+    {
+      "status": "ok",
+      "name": "OpenCode server",
+      "detail": "idle (starts on use): not asked, which would start it. agentd checks its models at its first run",
+      "harness": "opencode"
+    },
+    {
+      "status": "ok",
+      "name": "web grants",
+      "detail": "<ROOT>/etc/abox/web/grants is closed to others"
+    },
+    {
+      "status": "ok",
+      "name": "web UI",
+      "detail": "unit installed, live probe skipped (test mode)"
+    },
+    {
+      "status": "ok",
+      "name": "trails",
+      "detail": "0 MB of trails (cap 1024 MB), index 0 MB (derived, rebuildable)"
+    },
+    {
+      "status": "ok",
+      "name": "agentd",
+      "detail": "on standby (<ROOT>/etc/abox/STANDBY; the service stays up)"
+    },
+    {
+      "status": "ok",
+      "name": "gateway",
+      "detail": "unit active, its secret sealed and the same in the person's .git-credentials (0600); live probe skipped (test mode)"
+    },
+    {
+      "status": "ok",
+      "name": "scratch cleanup",
+      "detail": "abox-dev-scratch.timer is enabled and active"
+    },
+    {
+      "status": "ok",
+      "name": "firewall",
+      "detail": "the extensions, the agents and the sessions stay off the local network"
+    },
+    {
+      "status": "ok",
+      "name": "logs",
+      "detail": "<ROOT>/var/log/abox (0 file(s))"
+    },
+    {
+      "status": "ok",
+      "name": "standby",
+      "detail": "the box is on standby (<ROOT>/etc/abox/STANDBY)"
+    }
+  ]
+}
+--- stderr

@@ -1,0 +1,8 @@
+# as uninstall/help
+# args: uninstall
+# exit: 1
+--- stdout
+--- stderr
+abox: <ROOT>/etc/abox/instance.json exists but is not a valid abox/instance@1 manifest (schema "something/else" version 0), so nothing was removed
+--- etc/abox/instance.json
+{"schema":"something/else"}

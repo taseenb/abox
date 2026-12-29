@@ -1,0 +1,92 @@
+Outside extension outside-hello 1.0.0 -> 2.0.0: Outside hello
+         An example extension from outside abox: a greeting in its configuration file, and a data folder.
+Source   dir outside-hello-v2
+Tree     <V2> (4 files, 9 KiB), was <V1>
+Icon     icon.png (256 × 256, 8 KiB)
+Risk     low
+As root  files: /etc/abox/ext/outside-hello/greeting.conf
+         data: /var/lib/outside-hello  (kept on remove; purge deletes it)
+── extension.json (changed) ────────────────────────────────────
+--- a/extension.json
++++ b/extension.json
+@@ -4,18 +4,16 @@
+       "/var/lib/outside-hello"
+     ]
+   },
+-  "description": "An example extension from outside abox: a data folder, and a service that waits.",
++  "description": "An example extension from outside abox: a greeting in its configuration file, and a data folder.",
++  "files": [
++    {
++      "mode": "0644",
++      "source": "files/greeting.conf",
++      "target": "/etc/abox/ext/outside-hello/greeting.conf"
++    }
++  ],
+   "icon": "icon.png",
+   "id": "outside-hello",
+   "name": "Outside hello",
+-  "services": {
+-    "outside-hello": {
+-      "run": [
+-        "/bin/sh",
+-        "-c",
+-        "trap \"exit 0\" TERM; sleep infinity \u0026 wait"
+-      ]
+-    }
+-  },
+-  "version": "1.0.0"
++  "version": "2.0.0"
+ }
+── README.md (file, changed) ───────────────────────────────────
+--- a/README.md
++++ b/README.md
+@@ -1,10 +1,11 @@
+ # outside-hello
+ 
+-An example abox extension from outside abox: a data folder, `/var/lib/outside-hello`, and a service that waits (abox
+-writes its unit from `services`, its sandbox in the unit's own text).
++An example abox extension from outside abox: a greeting in its configuration file,
++`/etc/abox/ext/outside-hello/greeting.conf`, and a data folder, `/var/lib/outside-hello`. Version 2.0.0 drops 1.0.0's
++service and adds the file.
+ 
+ ```sh
+-abox ext validate .                                  # ok outside-hello 1.0.0 sha256:…
+-abox -b BOX ext add --from .                         # from a client: the consent screen, then the add
+-sudo abox ext add --from https://HOST/OWNER/REPO@v1.0.0   # on the box, from a public git repository
++abox ext validate .                                  # ok outside-hello 2.0.0 sha256:…
++abox -b BOX ext update outside-hello --from .        # from a client: the diff, then the update
++sudo abox ext update outside-hello --ref v2.0.0      # on the box, for an extension added from a git repository
+ ```
+── the other files ─────────────────────────────────────────────
+  + files/greeting.conf (12 bytes)
+── config sync's plan, with the update ─────────────────────────
+   would deploy a new config to <ROOT>/etc/abox/config.json
+   opencode's configuration would change (<ROOT>/etc/abox/opencode):
+    add AGENTS.md
+    add agents/ask.md
+    add agents/builder.md
+    add agents/explorer.md
+    add agents/lead.md
+    add agents/reviewer.md
+    add agents/triage.md
+    add ask/agents/ask.md
+    add ask/opencode.jsonc
+    add opencode.jsonc
+    add plugins/abox-repo-env.js
+    add session/AGENTS.md
+    add session/opencode.jsonc
+    add session/plugins/abox-repo-env.js
+   extensions:
+    + install opencode 1.10.0
+      + file /etc/abox/pages/opencode/app.js
+      + file /etc/abox/pages/opencode/index.html
+      + file /etc/abox/pages/opencode/page.css
+      + credential opencode_server_password
+      + unit abox-opencode-agent-harness-1.socket
+      + unit abox-opencode.service
+      + the agents' PATH /opt/abox/opencode/bin
+    ~ update outside-hello 2.0.0 (version 1.0.0 -> 2.0.0)
+      - unit abox-outside-hello.service
+This is code from outside abox. abox limits where it writes and what it can read; it cannot judge what it does.
+Inside its sandbox it can still read the rest of the system.
+nothing was updated

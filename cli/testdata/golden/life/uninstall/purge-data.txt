@@ -1,0 +1,141 @@
+# as uninstall/yes
+# args: uninstall --purge-data --yes
+# exit: 0
+--- stdout
+Uninstall plan
+  remove  the accounts abox, abox-agent, abox-dev and abox-web, with their homes
+  remove  the extensions docker, github, hindsight and opencode
+  remove  the tool tree <ROOT>/opt/abox, the configuration <ROOT>/etc/abox and abox's 25 units
+  remove  the credentials abox sealed, but those kept with an extension's data
+  remove  the extensions' data and their credentials
+  keep    the logs <ROOT>/var/log/abox
+  keep    the admin's configuration <ROOT>/home/tester/.abox
+  keep    the packages abox installed: apt-transport-https, ca-certificates, curl, git, gnupg, libatomic1, nftables and rsync
+✓ Removed the extensions docker, github, hindsight and opencode
+✓ Removed abox's units and credentials
+✓ Removed the tool tree and abox's files
+✓ Removed the accounts
+abox is uninstalled. What it kept is listed in <ROOT>/var/lib/abox/retained.json.
+Next: to delete it, run sudo ./uninstall.sh --purge-retained in a release tree (the abox command is gone).
+That command leaves the admin's configuration <ROOT>/home/tester/.abox; the packages abox installed.
+--- stderr
+--- calls
+systemctl disable --now abox-opencode.service
+systemctl disable --now abox-opencode-agent-harness-1.socket
+systemctl daemon-reload
+systemctl reset-failed abox-opencode.service
+systemctl reset-failed abox-opencode-agent-harness-1.socket
+docker info
+docker compose -p abox-hindsight down --remove-orphans
+systemctl disable --now abox-hindsight.service
+systemctl daemon-reload
+systemctl reset-failed abox-hindsight.service
+docker info
+docker image inspect ghcr.io/taseenb/abox-hindsight:1.2.3-slim-onnx@sha256:0c56468904ba4f414618237b884396a4e9fb188dfed33371e7c787ec9389fdf6
+docker rmi ghcr.io/taseenb/abox-hindsight:1.2.3-slim-onnx@sha256:0c56468904ba4f414618237b884396a4e9fb188dfed33371e7c787ec9389fdf6
+docker image inspect docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47
+docker rmi docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47
+systemctl disable --now abox-github.service
+systemctl disable --now abox-github-trigger-1.socket
+systemctl disable --now abox-github-repo-host-1.socket
+systemctl daemon-reload
+systemctl reset-failed abox-github.service
+systemctl reset-failed abox-github-trigger-1.socket
+systemctl reset-failed abox-github-repo-host-1.socket
+systemctl --user disable --now docker.service
+systemctl --user daemon-reload
+apt-get -s remove docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras uidmap slirp4netns
+apt-get remove -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras uidmap slirp4netns
+systemctl stop abox-dev-*
+systemctl disable --now abox-admin.socket
+systemctl disable --now abox-admin@.service
+systemctl disable --now abox-agentd.service
+systemctl disable --now abox-agentd.socket
+systemctl disable --now abox-backup.service
+systemctl disable --now abox-backup.timer
+systemctl disable --now abox-control.socket
+systemctl disable --now abox-dev-scratch.service
+systemctl disable --now abox-dev-scratch.timer
+systemctl disable --now abox-gateway.service
+systemctl disable --now abox-gateway.socket
+systemctl disable --now abox-restart-owed.path
+systemctl disable --now abox-restart-owed.service
+systemctl disable --now abox-web.service
+systemctl disable --now abox-web.socket
+systemctl disable --now abox-workspace.socket
+systemctl disable --now abox-workspace@.service
+systemctl disable --now system-aboxext.slice
+systemctl stop user@1002.service
+systemctl disable --now abox-firewall.service
+systemctl reset-failed abox-*
+loginctl disable-linger abox-agent
+systemctl stop user@1002.service
+systemctl is-active --quiet user@1002.service
+loginctl disable-linger abox
+systemctl stop user@1001.service
+systemctl is-active --quiet user@1001.service
+groupdel abox-agent-harness-1
+groupdel abox-repo-host-1
+groupdel abox-run-state-1
+groupdel abox-trigger-1
+groupdel abox-harness-claude-code
+groupdel abox-harness-opencode
+systemctl daemon-reload
+--- tree: changed
+-etc/credstore.encrypted/abox-github-token.cred f 600
+-etc/credstore.encrypted/abox-hindsight-db-password.cred f 600
+-var/backups/abox d 755
+-var/backups/abox/hindsight d 755
+-var/backups/abox/opencode d 755
+-var/backups/hindsight d 700
+-var/lib/abox/skills d 755
+-var/lib/abox/skills/store d 755
+-var/lib/hindsight d 700
+-var/lib/hindsight/hf-cache d 700
+-var/lib/hindsight/postgres d 700
+--- var/lib/abox/retained.json
+{
+  "schema": "abox/retained@1",
+  "schema_version": 1,
+  "install_id": "<UUID>",
+  "uninstalled_at": "<TIME>",
+  "paths": [
+    "<ROOT>/var/log/abox"
+  ],
+  "credentials": [],
+  "packages": [
+    {
+      "name": "apt-transport-https",
+      "provenance": "created"
+    },
+    {
+      "name": "ca-certificates",
+      "provenance": "created"
+    },
+    {
+      "name": "curl",
+      "provenance": "created"
+    },
+    {
+      "name": "git",
+      "provenance": "created"
+    },
+    {
+      "name": "gnupg",
+      "provenance": "created"
+    },
+    {
+      "name": "libatomic1",
+      "provenance": "created"
+    },
+    {
+      "name": "nftables",
+      "provenance": "created"
+    },
+    {
+      "name": "rsync",
+      "provenance": "created"
+    }
+  ],
+  "apt_sources": []
+}

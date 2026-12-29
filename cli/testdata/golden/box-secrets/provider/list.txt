@@ -1,0 +1,6 @@
+# args: provider list
+# exit: 0
+--- stdout
+Model providers (each has one sealed API key; the harness's catalog names its variable):
+  deepseek               key sealed   default model, small model             (DEEPSEEK_API_KEY)
+--- stderr

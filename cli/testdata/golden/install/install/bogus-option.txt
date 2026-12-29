@@ -1,0 +1,6 @@
+# as install/help
+# args: --admin-user tester --bogus
+# exit: 1
+--- stdout
+--- stderr
+abox: unknown argument: --bogus (try --help)

@@ -1,0 +1,18 @@
+[Unit]
+Description=abox web (the web UI's port)
+Documentation=file://<ROOT>/opt/abox/README.md
+
+# systemd, as root, holds the web UI's loopback port and hands it to abox-web.service as fd 0, so the port is never
+# free for another account to take while the server is down. The server checks the socket is on 127.0.0.1 and its
+# configured port before it serves. A connection while the server is stopped starts it.
+[Socket]
+ListenStream=127.0.0.1:49381
+Service=abox-web.service
+Accept=no
+NoDelay=true
+# The same network fence as the server's: nothing but this machine.
+IPAddressDeny=any
+IPAddressAllow=127.0.0.0/8 ::1
+
+[Install]
+WantedBy=sockets.target

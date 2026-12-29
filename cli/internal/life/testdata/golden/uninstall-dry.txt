@@ -1,0 +1,53 @@
+--- {DryRun:true Yes:false PurgeData:false PurgeLogs:false PurgeConfig:false PurgePackages:false KeepAccount:false KeepCredentials:false KeepWorkspace:}
+Uninstall plan
+  remove  the accounts abox, abox-agent and abox-web, with their homes
+  remove  the extension hindsight
+  remove  the tool tree ROOT/opt/abox, the configuration ROOT/etc/abox and abox's 2 units
+  remove  the credentials abox sealed, but those kept with an extension's data
+  keep    the extensions' data and their credentials (revoke those where they were made)
+  keep    the logs ROOT/var/log/abox
+  keep    the admin's configuration ROOT/home/admin/.abox
+  keep    the packages abox installed: jq
+would: remove extension hindsight 1.3.0
+would: systemctl disable --now abox-agentd.service
+would remove: ROOT/etc/systemd/system/abox-agentd.service
+would: systemctl disable --now abox-opencode.service
+would remove: ROOT/etc/systemd/system/abox-opencode.service
+would: systemctl reset-failed abox-*
+would remove: ROOT/etc/credstore.encrypted/github_token
+would remove: ROOT/usr/local/bin/abox
+would remove: ROOT/etc/abox/config.json
+would write retained state: ROOT/var/lib/abox/retained.json
+would keep credentials: none
+would keep packages: jq
+would remove: ROOT/etc/abox
+would: systemctl daemon-reload
+Dry run: nothing was changed. Add -v to list each removal.
+--- {DryRun:true Yes:false PurgeData:false PurgeLogs:false PurgeConfig:true PurgePackages:true KeepAccount:false KeepCredentials:true KeepWorkspace:}
+Uninstall plan
+  remove  the accounts abox, abox-agent and abox-web, with their homes
+  remove  the extension hindsight
+  remove  the tool tree ROOT/opt/abox, the configuration ROOT/etc/abox and abox's 2 units
+  remove  the admin's configuration ROOT/home/admin/.abox
+  remove  the packages abox installed: jq
+  keep    every sealed credential (--keep-credentials)
+  keep    the extensions' data and their credentials (revoke those where they were made)
+  keep    the logs ROOT/var/log/abox
+would: remove extension hindsight 1.3.0
+would: systemctl disable --now abox-agentd.service
+would remove: ROOT/etc/systemd/system/abox-agentd.service
+would: systemctl disable --now abox-opencode.service
+would remove: ROOT/etc/systemd/system/abox-opencode.service
+would: systemctl reset-failed abox-*
+   kept credential github_token (--keep-credentials)
+would remove: ROOT/usr/local/bin/abox
+would remove: ROOT/etc/abox/config.json
+would write retained state: ROOT/var/lib/abox/retained.json
+would keep credentials: github_token
+would keep packages: 
+would: apt-get remove -y jq
+would: rm -f -- ROOT/etc/apt/sources.list.d/docker.sources
+would remove: ROOT/etc/abox
+would: systemctl daemon-reload
+Dry run: nothing was changed. Add -v to list each removal.
+--- stderr

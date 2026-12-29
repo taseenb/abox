@@ -1,0 +1,815 @@
+## abox-opencode.service
+# Written by abox from extension opencode's manifest (services.opencode): edit the manifest.
+[Unit]
+Description=opencode: opencode
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/bin/mkdir "-p" "-m" "0755" "<ROOT>/run/opencode/contracts"
+ExecStart=<ROOT>/opt/abox/node/current/bin/node "<ROOT>/opt/abox/extensions/opencode/src/server.ts" "<ROOT>/run/opencode/contracts/agent-harness-1.sock"
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+Sockets=abox-opencode-agent-harness-1.socket
+KillMode=mixed
+SyslogIdentifier=abox-opencode
+UMask=0077
+Environment="DISABLE_ERROR_REPORTING=1"
+Environment="DISABLE_TELEMETRY=1"
+Environment="DO_NOT_TRACK=1"
+Environment="NO_COLOR=1"
+Environment="OPENCODE_CONFIG_DIR=/etc/abox/opencode"
+Environment="OPENCODE_DB=<ROOT>/home/abox-agent/.local/share/abox/opencode/opencode.db"
+Environment="OPENCODE_DISABLE_AUTOUPDATE=1"
+Environment="OPENCODE_DISABLE_PROJECT_CONFIG=1"
+Environment="OTEL_SDK_DISABLED=true"
+Environment="ABOX_PROVIDE_AGENT_HARNESS_1=<ROOT>/run/opencode/contracts/agent-harness-1.sock"
+User=abox-agent
+Group=abox-harness-opencode
+SupplementaryGroups=abox-agent
+WorkingDirectory=<ROOT>/home/abox-agent/workspace
+Environment="ABOX_TREE=<ROOT>/opt/abox"
+Environment="HOME=<ROOT>/home/abox-agent"
+Environment="XDG_RUNTIME_DIR=/run/user/1002"
+Environment="PATH=<ROOT>/opt/abox/opencode/bin:<ROOT>/opt/abox/bin:<ROOT>/opt/abox/node/current/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="ABOX_PROVIDER_ENV=<ROOT>/etc/abox/provider-env"
+Environment="ABOX_HARNESS_PORT=49380"
+RuntimeDirectory=opencode
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+LoadCredentialEncrypted=opencode_server_password:<ROOT>/etc/credstore.encrypted/abox-opencode-server-password.cred
+LoadCredentialEncrypted=provider_deepseek:<ROOT>/etc/credstore.encrypted/abox-provider-deepseek.cred
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=<ROOT>/home/abox-agent
+InaccessiblePaths=-<ROOT>/home/abox
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RemoveIPC=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryMax=8G
+TasksMax=512
+CPUQuota=400%
+SocketBindDeny=ipv4:tcp:49381-49384
+SocketBindDeny=ipv6:tcp:49381-49384
+InaccessiblePaths=-<ROOT>/home/abox-dev
+InaccessiblePaths=-<ROOT>/home/abox-agent/.claude
+InaccessiblePaths=-<ROOT>/home/abox-agent/.claude.json
+InaccessiblePaths=-<ROOT>/home/abox-agent/.hindsight/claude-code
+InaccessiblePaths=-<ROOT>/home/abox-agent/.local/share/abox/claude-code
+InaccessiblePaths=-<ROOT>/run/claude-code
+TemporaryFileSystem=<ROOT>/run/credentials:ro
+BindReadOnlyPaths=-<ROOT>/run/credentials/abox-opencode.service
+BindReadOnlyPaths=-<ROOT>/var/lib/abox/skills/store:<ROOT>/home/abox-agent/.agents/skills
+## abox-agentd.service
+[Unit]
+Description=abox agentd — the agents' work orchestrator
+Documentation=file://<ROOT>/opt/abox/README.md
+# after the harnesses' sockets, never their services: each socket starts its harness on first use
+After=network-online.target abox-opencode-agent-harness-1.socket abox-agentd.socket abox-control.socket
+# its own sockets, run-state@1's (abox-agentd.socket) and the control API's (abox-control.socket, root's alone):
+# started with it, stopped and restarted with it (PartOf=)
+Wants=network-online.target abox-agentd.socket abox-control.socket
+# A transient harness restart must not stop the daemon for good: it reconnects and wakes orphaned turns itself.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=abox
+Group=abox
+# The groups of the providers' sockets it reads (/run/abox-svc/trigger-1, repo-host-1, agent-harness-1): the
+# agents' account is in none (tests/core-groups.test.sh).
+SupplementaryGroups=abox-trigger-1 abox-repo-host-1 abox-agent-harness-1
+# run-state@1's socket, handed as run-state-1 (daemon/runstate.ts), and the control API's, handed as control
+# (daemon/controlsock.ts): agentd serves both, no group needed
+Sockets=abox-agentd.socket abox-control.socket
+WorkingDirectory=<ROOT>/home/abox/workspace
+Environment=ABOX_TREE=<ROOT>/opt/abox
+Environment=HOME=<ROOT>/home/abox
+Environment=XDG_RUNTIME_DIR=/run/user/1001
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus
+Environment=PATH=<ROOT>/opt/abox/bin:<ROOT>/opt/abox/node/current/bin:/usr/local/bin:/usr/bin:/bin
+Environment=ABOX_AGENTD_CONFIG=<ROOT>/etc/abox/config.json
+# the box's harness's unit, its manifest's (empty: none)
+Environment=ABOX_HARNESS_UNIT=abox-opencode.service
+# the box's harness, whose option models the configuration holds
+Environment=ABOX_HARNESS=opencode
+# the installed harnesses, ID:ALIAS each (the default first): a run starts on any, its task may name it by either
+Environment=ABOX_HARNESSES=opencode:opencode
+# the release's harnesses' env_prefixes: no provider or repository variable under one (but a key variable)
+Environment=ABOX_HARNESS_ENV_PREFIXES=ANTHROPIC_,CLAUDE_,OPENCODE_
+# the secrets catalog's keys under them, which a repository value may use
+Environment=ABOX_HARNESS_ENV_KEYS=ANTHROPIC_API_KEY
+# the repo hosts' env_prefixes: no provider or repository variable under one, and agentd's runs never carry one
+Environment=ABOX_REPO_HOST_ENV_PREFIXES=
+Environment=ABOX_AGENTD_STATE=<ROOT>/home/abox/.local/state/abox
+Environment=ABOX_AGENTD_WORKSPACE=<ROOT>/home/abox-agent/workspace
+Environment=ABOX_AGENTD_REPOS=<ROOT>/home/abox/repos
+Environment=ABOX_AGENTD_WORKSPACE_SOCKET=/run/abox-workspace/socket
+Environment=ABOX_AGENTD_PROMPTS=<ROOT>/opt/abox/config/prompts
+Environment=ABOX_AGENTD_PROMPT_OVERRIDES=<ROOT>/etc/abox/prompts/run
+Environment=ABOX_AGENTD_STANDBY=<ROOT>/etc/abox/STANDBY
+Environment=ABOX_AGENTD_RESTART_OWED=<ROOT>/etc/abox/restart-owed
+Environment=NO_COLOR=1
+# No telemetry, no update checks, no model-catalog fetch, and no project-level
+# harness config that could weaken the managed policies.
+Environment=DO_NOT_TRACK=1
+Environment=DISABLE_TELEMETRY=1
+Environment=DISABLE_ERROR_REPORTING=1
+Environment=OTEL_SDK_DISABLED=true
+
+ExecStart=<ROOT>/opt/abox/bin/agentd-wrapper
+# agentd reads its configuration, the capacity and the provider env again and lists the providers' sockets on SIGHUP
+# (abox's reload, ext.CoreUnits; abox waits for status.json's reload.digest). A SIGHUP that comes while it loads,
+# before its handler, ends it: restarted.
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartForceExitStatus=SIGHUP
+RestartSec=5
+TimeoutStopSec=30
+KillMode=mixed
+UMask=0077
+
+# No code-host credential: agentd reaches its sources and its repo host through the providers' sockets (trigger@1 and
+# repo-host@1, in /run/abox-svc), and git's credential for one operation comes from the repo host.
+# The provider keys, only so agentd can redact their values from what it publishes; none is passed on. No line when no
+# key is sealed: systemd refuses to start a unit whose credential file is missing.
+LoadCredentialEncrypted=provider_deepseek:<ROOT>/etc/credstore.encrypted/abox-provider-deepseek.cred
+
+# No privilege gain, read-only system, writable only in the agent's home.
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=<ROOT>/home/abox
+InaccessiblePaths=-<ROOT>/home/abox-agent
+# the person's account: "-" so a box without it still starts
+InaccessiblePaths=-<ROOT>/home/abox-dev
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+# No ProcSubset=pid: it would hide /proc/meminfo, whose MemAvailable the live headroom check reads before each start.
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RemoveIPC=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryMax=4G
+# A git child that takes too much memory is ended alone, not agentd and every run with it.
+OOMPolicy=continue
+TasksMax=256
+CPUQuota=200%
+
+# Without [Install] the unit could not be enabled (no start at boot; the doctor fails it).
+[Install]
+WantedBy=multi-user.target
+## opencode.jsonc
+// abox managed OpenCode v2 configuration. Do not edit this file:
+// `sudo abox config sync` regenerates it from ~/.abox/config.json.
+// OpenCode v2 only: v1 and v3+ keys are incompatible.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "update": "disable",
+  "share": "disabled",
+  "instructions": [
+    "<ROOT>/etc/abox/opencode/AGENTS.md"
+  ],
+  "skills": [
+    "<ROOT>/home/abox-agent/.agents/skills"
+  ],
+  "permissions": [
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "/run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.local/state/abox/trails/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.local/state/abox/web/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "/proc/*/environ",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "/proc/*/cmdline",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "~/.ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.config/*",
+      "effect": "deny"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.ssh/*",
+      "effect": "deny"
+    }
+  ],
+  "policies": [
+    {
+      "action": "tool.use",
+      "resource": "shell:sudo",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:sudo *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:su",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:su *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:pkexec",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:pkexec *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:env",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:env *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:printenv",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:printenv *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:cat /proc/*/environ",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:grep * /proc/*/environ",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:tr * /proc/*/environ",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:cat /proc/*/cmdline",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:grep * /proc/*/cmdline",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:tr * /proc/*/cmdline",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:cat /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:head * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:tail * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:less * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:more * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:grep * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:tr * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:awk * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:sed * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:od * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:xxd * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:strings * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:base64 * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:cp /run/credentials/* *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:cp * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:install /run/credentials/* *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:install * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:tar * /run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:/proc/*/environ",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:/proc/*/cmdline",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*/.ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:/run/credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*/.local/state/abox/trails/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*/.local/state/abox/web/*",
+      "effect": "deny"
+    }
+  ],
+  "model": "deepseek/deepseek-flash",
+  "agents": {
+    "title": {
+      "model": "deepseek/deepseek-flash"
+    },
+    "builder": {
+      "model": "deepseek/deepseek-flash"
+    },
+    "reviewer": {
+      "model": "deepseek/deepseek-flash"
+    }
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        },
+        "pro": {
+          "modelID": "deepseek-pro",
+          "name": "DeepSeek Pro"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "abox": {
+        "type": "local",
+        "command": [
+          "/usr/bin/env",
+          "-u",
+          "DEEPSEEK_API_KEY",
+          "<ROOT>/opt/abox/node/current/bin/node",
+          "<ROOT>/home/abox-agent/.abox/mcp/abox/abox-mcp.ts"
+        ]
+      }
+    },
+    "timeout": {
+      "startup": 60000,
+      "catalog": 60000,
+      "execution": 600000
+    }
+  }
+}
+## provider-env
+DEEPSEEK_API_KEY provider_deepseek
+## config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        },
+        "pro": {
+          "modelID": "deepseek-pro",
+          "name": "DeepSeek Pro"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "github": {
+      "auth": "token"
+    }
+  }
+}
+## workspace
+## service account's user units
+## service account's workspace
+## backups
+opencode.jsonc.bak: 0
+config.json.bak: 0
+## manifest
+{
+  "files": [
+    {
+      "path": "<ROOT>/etc/abox/config.json",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/instance.json",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/AGENTS.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/ask.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/builder.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/explorer.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/lead.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/reviewer.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/triage.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/ask/agents/ask.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/ask/opencode.jsonc",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/opencode.jsonc",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/plugins/abox-repo-env.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/session/AGENTS.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/session/opencode.jsonc",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/session/plugins/abox-repo-env.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/github/app.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/github/index.html",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/github/page.css",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/github/repos.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/github/view.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/opencode/app.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/opencode/index.html",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/opencode/page.css",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/provider-env",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/systemd/system/user@1002.service.d/abox-wall.conf",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/opt/abox/opencode/.abox-npm",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/opt/abox/opencode/bin/opencode",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/opt/abox/opencode/client/.abox-npm",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/opt/abox/opencode/client/bin/opencode",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/usr/lib/tmpfiles.d/abox-harnesses.conf",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/usr/lib/tmpfiles.d/abox.conf",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/usr/local/bin/abox",
+      "kind": "symlink",
+      "target": "<ROOT>/opt/abox/bin/abox",
+      "provenance": "created"
+    }
+  ],
+  "units": [
+    "abox-admin.socket",
+    "abox-admin@.service",
+    "abox-agentd.service",
+    "abox-agentd.socket",
+    "abox-backup.service",
+    "abox-backup.timer",
+    "abox-control.socket",
+    "abox-dev-scratch.service",
+    "abox-dev-scratch.timer",
+    "abox-firewall.service",
+    "abox-gateway.service",
+    "abox-gateway.socket",
+    "abox-github-repo-host-1.socket",
+    "abox-github-trigger-1.socket",
+    "abox-github.service",
+    "abox-opencode-agent-harness-1.socket",
+    "abox-opencode.service",
+    "abox-restart-owed.path",
+    "abox-restart-owed.service",
+    "abox-web.service",
+    "abox-web.socket",
+    "abox-workspace.socket",
+    "abox-workspace@.service",
+    "system-aboxext.slice"
+  ]
+}
+## calls
+systemctl daemon-reload
+systemctl enable abox-firewall.service
+systemctl reload-or-restart abox-firewall.service
+systemctl --version
+systemctl enable --now abox-workspace.socket
+systemctl enable --now abox-backup.timer
+systemctl enable --now abox-restart-owed.path
+systemctl enable abox-agentd.service
+systemctl is-active --quiet abox-agentd.service

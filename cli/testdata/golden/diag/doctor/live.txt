@@ -1,0 +1,10 @@
+# as doctor/healthy
+# args: ABOX_TEST_SERVER_LIVE=1 doctor
+# exit: 0
+--- stdout: changed
+-  [ok]   extension opencode — abox-opencode.service is idle (starts on use)
++  [ok]   extension opencode — abox-opencode.service is active
+-  [ok]   units active — running; abox-opencode.service is idle (starts on use)
++  [ok]   units active — running
+-  [ok]   OpenCode server — idle (starts on use): not asked, which would start it. agentd checks its models at its first run
++  [ok]   OpenCode server — v2.4.0, instance 4242, model deepseek/deepseek-flash

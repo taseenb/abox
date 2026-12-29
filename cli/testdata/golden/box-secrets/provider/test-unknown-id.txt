@@ -1,0 +1,5 @@
+# args: provider test nosuch
+# exit: 1
+--- stdout
+--- stderr
+abox: warning: provider nosuch has no sealed key. Run sudo abox provider login nosuch

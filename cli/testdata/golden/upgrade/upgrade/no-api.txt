@@ -1,0 +1,59 @@
+# as upgrade/real
+# args: upgrade --source <WORK>/release-noapi
+# exit: 0
+--- stdout
+✓ Preflight · 19 ok, 2 planned
+✓ Snapshot · <ROOT>/var/lib/abox/upgrades/<STAMP>
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 10 warnings. See them with sudo abox doctor
+✓ Units started
+abox <VERSION> -> 0.0.2-golden on this box. The snapshot is kept for a rollback.
+Next: sudo abox doctor
+--- etc/abox/instance.json: changed
+-.upgrades[0].to = "0.0.1-golden"
++.upgrades[0].to = "0.0.2-golden"
+--- opt/abox/VERSION
+0.0.2-golden
+--- var/lib/abox/upgrades/<STAMP>/snapshot.json: changed
+-.to_version = "0.0.1-golden"
+-.source = "<WORK>/release-1"
++.to_version = "0.0.2-golden"
++.source = "<WORK>/release-noapi"
+--- var/log/abox/upgrade-<STAMP>.log
+   log: <ROOT>/var/log/abox/upgrade-<STAMP>.log
+   upgrading abox <VERSION> -> 0.0.2-golden
+   snapshotting configuration, tool tree and units under <ROOT>/var/lib/abox/upgrades/<STAMP>
+   backing up extension hindsight's data
+hindsight: abox-hindsight-db is not running: nothing to back up
+   extension hindsight had no data to back up
+   backing up extension opencode's data
+no OpenCode database: nothing to back up
+   extension opencode had no data to back up
+✓ Snapshot · <ROOT>/var/lib/abox/upgrades/<STAMP>
+   installing abox 0.0.2-golden from <WORK>/release-noapi
+✓ Preflight · 19 ok, 2 to do
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 10 warnings. See them with sudo abox doctor
+log: <ROOT>/var/log/abox/install-<STAMP>.log
+✓ Units started
+   upgrade complete: <VERSION> -> 0.0.2-golden
+abox <VERSION> -> 0.0.2-golden on this box. The snapshot is kept for a rollback.
+Next: sudo abox doctor

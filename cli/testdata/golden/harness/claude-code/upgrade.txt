@@ -1,0 +1,55 @@
+# as opencode/upgrade
+# args: upgrade --source <WORK>/release-1
+# exit: 0
+--- stdout
+✓ Preflight · 19 ok
+✓ Snapshot · <ROOT>/var/lib/abox/upgrades/<STAMP>
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 9 warnings. See them with sudo abox doctor
+✓ Units started
+abox <VERSION> -> 0.0.1-golden on this box. The snapshot is kept for a rollback.
+Next: sudo abox doctor
+--- calls: changed
+-systemctl is-active --quiet abox-opencode.service
+-systemctl is-enabled abox-opencode.service
++systemctl is-active --quiet abox-claude-code.service
++systemctl is-enabled abox-claude-code.service
+ systemctl is-enabled abox-restart-owed.path
++systemctl is-active --quiet abox-claude-code-agent-harness-1.socket
++systemctl is-enabled abox-claude-code-agent-harness-1.socket
+-systemctl is-active --quiet abox-opencode-agent-harness-1.socket
+-systemctl is-enabled abox-opencode-agent-harness-1.socket
+-systemctl stop abox-agentd.service abox-opencode.service abox-web.service
++systemctl stop abox-agentd.service abox-claude-code.service abox-web.service
+ systemctl is-active abox-agentd.service
++systemctl daemon-reload
+ systemctl --version
++systemctl is-active abox-claude-code.service
++systemctl show -p ActiveState -p UnitFileState abox-claude-code.service abox-claude-code-agent-harness-1.socket
++systemctl is-active abox-claude-code-agent-harness-1.socket
+-systemctl is-active abox-opencode.service
+-systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+-systemctl is-active abox-opencode-agent-harness-1.socket
+-systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket abox-agentd.service abox-web.service abox-workspace.socket abox-admin.socket
+-systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+-systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
++systemctl show -p ActiveState -p UnitFileState abox-claude-code.service abox-claude-code-agent-harness-1.socket abox-agentd.service abox-web.service abox-workspace.socket abox-admin.socket
++systemctl show -p ActiveState -p UnitFileState abox-claude-code.service abox-claude-code-agent-harness-1.socket
+-systemctl enable abox-opencode.service
+-systemctl start abox-opencode.service
++systemctl enable abox-claude-code.service
++systemctl start abox-claude-code.service
+ systemctl start abox-restart-owed.path
++systemctl enable abox-claude-code-agent-harness-1.socket
++systemctl start abox-claude-code-agent-harness-1.socket
+-systemctl enable abox-opencode-agent-harness-1.socket
+-systemctl start abox-opencode-agent-harness-1.socket

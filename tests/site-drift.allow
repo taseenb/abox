@@ -1,0 +1,2 @@
+# Deliberate exceptions to the site check (tests/docs.test.sh, tests/lib/site-drift.mjs), one "FILE: MESSAGE" per line
+# (the problem as the check prints it, without its line number), each with a comment saying why.

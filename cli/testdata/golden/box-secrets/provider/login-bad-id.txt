@@ -1,0 +1,5 @@
+# args: provider login NOT/ID
+# exit: 1
+--- stdout
+--- stderr
+abox: 'NOT/ID' is not a provider id. A provider id uses lower-case letters, digits, '.' and '-'

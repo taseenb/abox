@@ -1,0 +1,38 @@
+[
+  {
+    "name": "a short name two members share (any case) takes OWNER__REPO for both",
+    "repos": ["acme/web", "acme/api", "other/Web", "solo/tool"],
+    "members": ["acme/web", "acme/api", "other/web"],
+    "folders": [["acme/web", "acme__web"], ["acme/api", "api"], ["other/Web", "other__Web"]]
+  },
+  {
+    "name": "three members share a short name in different cases",
+    "repos": ["a/Tool", "b/tool", "c/TOOL", "d/x"],
+    "members": ["a/Tool", "b/tool", "c/TOOL", "d/x"],
+    "folders": [["a/Tool", "a__Tool"], ["b/tool", "b__tool"], ["c/TOOL", "c__TOOL"], ["d/x", "x"]]
+  },
+  {
+    "name": "scratch in any case takes OWNER__REPO: scratch/ is the slot's own",
+    "repos": ["acme/Scratch", "acme/api", "o/SCRATCH", "p/scratch"],
+    "members": ["acme/Scratch", "acme/api", "o/SCRATCH", "p/scratch"],
+    "folders": [["acme/Scratch", "acme__Scratch"], ["acme/api", "api"], ["o/SCRATCH", "o__SCRATCH"], ["p/scratch", "p__scratch"]]
+  },
+  {
+    "name": "a member given in another case than its repository's entry: the entry's slug and folder",
+    "repos": ["Acme/Web", "acme/api"],
+    "members": ["acme/WEB", "ACME/api"],
+    "folders": [["Acme/Web", "Web"], ["acme/api", "api"]]
+  },
+  {
+    "name": "a member absent from repos is left out, and its short name is no one's to share",
+    "repos": ["acme/web"],
+    "members": ["acme/web", "other/web", "gone/api"],
+    "folders": [["acme/web", "web"]]
+  },
+  {
+    "name": "the project's order, not the repos'",
+    "repos": ["acme/api", "acme/web"],
+    "members": ["acme/web", "acme/api"],
+    "folders": [["acme/web", "web"], ["acme/api", "api"]]
+  }
+]

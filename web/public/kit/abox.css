@@ -1,0 +1,533 @@
+/*
+ * abox's page kit, the stylesheet: the UI's design tokens (tokens.css, generated from cli/internal/look/tokens.json) and
+ * a few plain elements and classes on them, light and dark. A page links it: <link rel="stylesheet" href="/kit/abox.css">.
+ * abox.js sets the theme the UI uses (the `dark` or `light` class on <html>).
+ */
+@import url("tokens.css");
+/* the UI's kind and state icons as masks: <span class="icon" data-icon="repository"></span> (generated) */
+@import url("icons.css");
+
+:root {
+  color-scheme: light;
+  /* the brand's three corners (brand/tokens.json; look/page-kit-style.test.ts holds them equal): a control, a panel, a
+     frame. A kit page cannot load the brand's CSS, so the kit carries them. */
+  --abox-radius: 3px;
+  --abox-radius-panel: 4px;
+  --abox-radius-frame: 4px;
+  /* the UI's scale (web/src/look/scale.css): type 12/13/14/16/20/24 px, controls 28/32/36 px, a row 36 px */
+  --abox-text-label: 12px;
+  --abox-text-meta: 13px;
+  --abox-text-body: 14px;
+  --abox-text-title: 16px;
+  --abox-text-heading: 20px;
+  --abox-text-page: 24px;
+  --abox-control-xs: 28px;
+  --abox-control-sm: 32px;
+  --abox-control: 36px;
+  --abox-row: 36px;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+:root.dark {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/* `hidden` hides whatever display a class gives (a .list is a grid) */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--look-surface);
+  color: var(--look-ink);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 8px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: var(--abox-text-heading);
+}
+h2 {
+  font-size: var(--abox-text-title);
+}
+h3 {
+  font-size: var(--abox-text-body);
+}
+p {
+  margin: 0 0 8px;
+}
+code {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: var(--abox-text-label);
+  padding: 1px 4px;
+  border-radius: var(--abox-radius);
+  background: var(--look-raised);
+}
+
+.muted {
+  color: var(--look-muted);
+  font-size: var(--abox-text-label);
+}
+
+/* a panel and its rows */
+.panel {
+  border: 1px solid var(--look-line);
+  border-radius: var(--abox-radius-panel);
+  background: var(--look-surface);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rows > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-top: 1px solid var(--look-line);
+}
+.rows > li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* a link is the ink, so its underline says that it is one */
+a:not(.button) {
+  color: var(--look-ink);
+  text-decoration: underline 1px var(--look-edge);
+  text-underline-offset: 0.2em;
+}
+a:not(.button):hover {
+  text-decoration-color: currentColor;
+}
+
+/* controls */
+button,
+.button {
+  font: inherit;
+  font-size: var(--abox-text-meta);
+  font-weight: 500;
+  padding: 4px 10px;
+  border: 1px solid var(--look-edge);
+  border-radius: var(--abox-radius);
+  background: var(--look-surface);
+  color: var(--look-ink);
+  cursor: pointer;
+}
+button:hover {
+  background: var(--look-raised);
+}
+/* the main button is the ink, its words the page's colour, as the web UI's */
+button.primary {
+  background: var(--look-ink);
+  border-color: var(--look-ink);
+  color: var(--look-bg);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--look-focus);
+  outline-offset: 2px;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: var(--abox-text-meta);
+  padding: 4px 8px;
+  border: 1px solid var(--look-edge);
+  border-radius: var(--abox-radius);
+  background: var(--look-bg);
+  color: var(--look-ink);
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select {
+  min-height: var(--abox-control-sm);
+}
+label {
+  display: block;
+  font-size: var(--abox-text-label);
+  font-weight: 500;
+  margin: 8px 0 4px;
+}
+
+/* a badge, and an alert, in the three status colours and the ink */
+.badge {
+  display: inline-block;
+  font-size: var(--abox-text-label);
+  font-weight: 500;
+  padding: 0 6px;
+  border-radius: var(--abox-radius);
+  border: 1px solid var(--look-line);
+  color: var(--look-muted);
+}
+.badge.ok {
+  color: var(--look-ok);
+  border-color: currentColor;
+}
+.badge.warn {
+  color: var(--look-warn);
+  border-color: currentColor;
+}
+.badge.error {
+  color: var(--look-error);
+  border-color: currentColor;
+}
+.badge.info {
+  color: var(--look-ink);
+  border-color: currentColor;
+}
+.alert {
+  border: 1px solid var(--look-line);
+  border-left: 3px solid var(--look-ink);
+  border-radius: var(--abox-radius);
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  background: var(--look-raised);
+}
+.alert.warn {
+  border-left-color: var(--look-warn);
+}
+.alert.error {
+  border-left-color: var(--look-error);
+}
+.alert.ok {
+  border-left-color: var(--look-ok);
+}
+
+/*
+ * The kit's structure, the same as the UI's: a page header, sections with a header (icon, title, description,
+ * actions), one bordered list per section whose rows have fixed slots, a description list, a status badge with its
+ * icon, a bordered surface for a form. The markup is in the docs, "Pages" of the guide.
+ */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+.page-header h1 {
+  font-size: var(--abox-text-page);
+  line-height: 32px;
+  margin: 0;
+}
+.page-header p {
+  color: var(--look-muted);
+  font-size: var(--abox-text-meta);
+  margin: 2px 0 0;
+}
+.surface {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--look-line);
+  border-radius: var(--abox-radius-panel);
+  background: var(--look-surface);
+}
+.surface > :last-child {
+  margin-bottom: 0;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.section-header > div:first-child {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.section-header > div:first-child > .icon {
+  margin-top: 4px;
+  color: var(--look-muted);
+}
+.section-header h2 {
+  font-size: var(--abox-text-title);
+  line-height: 24px;
+  margin: 0;
+}
+.section-header p {
+  color: var(--look-muted);
+  font-size: var(--abox-text-meta);
+  margin: 0;
+}
+.section-footer {
+  color: var(--look-muted);
+  font-size: var(--abox-text-label);
+  margin: 12px 0 0;
+}
+
+/* a bordered list: one grid, a subgrid per row, so the status, value and actions columns line up */
+.list {
+  display: grid;
+  grid-template-columns: [lead] auto [main] minmax(0, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--look-line);
+  border-radius: var(--abox-radius-panel);
+  background: var(--look-surface);
+}
+.list > .row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: var(--abox-row);
+  padding: 8px 12px;
+}
+.list > .row + .row {
+  border-top: 1px solid var(--look-line);
+}
+.row > .lead {
+  grid-column: lead;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding-right: 10px;
+  color: var(--look-muted);
+}
+.row > .main {
+  grid-column: main;
+  min-width: 0;
+}
+.row .title {
+  font-size: var(--abox-text-body);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row .meta {
+  color: var(--look-muted);
+  font-size: var(--abox-text-meta);
+  overflow-wrap: anywhere;
+}
+/* the side slots: margins, not padding, so a .status badge that is the slot keeps its own padding */
+.row > .status,
+.row > .value,
+.row > .actions {
+  grid-column: main;
+  justify-self: start;
+  margin-top: 6px;
+}
+.row > .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.row > .detail {
+  grid-column: main / -1;
+  min-width: 0;
+  padding-top: 8px;
+}
+.row > .detail:empty {
+  display: none;
+}
+/* a command to run on the box and its Copy button (abox.ui.command): the text is the copy, and selectable whole */
+.command {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin: 0 0 8px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--look-line);
+  border-radius: var(--abox-radius-panel);
+  background: var(--look-raised);
+}
+.command > code {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  font-size: var(--abox-text-meta);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.command > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+/* a badge inside a line of text keeps the line's height */
+.meta .status,
+p .status {
+  height: 20px;
+  vertical-align: middle;
+}
+@media (min-width: 640px) {
+  .list {
+    grid-template-columns: [lead] auto [main] minmax(0, 1fr) [status] auto [value] auto [actions] auto;
+  }
+  .row > .status {
+    grid-column: status;
+    margin: 0 0 0 16px;
+  }
+  .row > .value {
+    grid-column: value;
+    justify-self: end;
+    margin: 0 0 0 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .row > .actions {
+    grid-column: actions;
+    justify-content: flex-end;
+    justify-self: end;
+    margin: 0 0 0 16px;
+  }
+}
+
+/* label and value pairs: one label column per list */
+.dl {
+  display: grid;
+  grid-template-columns: [label] fit-content(40%) [value] minmax(0, 1fr);
+  margin: 0;
+  border: 1px solid var(--look-line);
+  border-radius: var(--abox-radius-panel);
+  background: var(--look-surface);
+}
+.dl > div {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  column-gap: 16px;
+  align-items: baseline;
+  min-height: var(--abox-row);
+  padding: 8px 12px;
+}
+.dl > div + div {
+  border-top: 1px solid var(--look-line);
+}
+.dl dt {
+  color: var(--look-muted);
+  font-size: var(--abox-text-meta);
+}
+.dl dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* a state: its icon and its word (<span class="status ok"><span class="icon" data-icon="ok"></span>active</span>) */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  max-width: 100%;
+  padding: 0 8px;
+  border: 1px solid var(--look-line);
+  border-radius: var(--abox-radius);
+  background: var(--look-raised);
+  color: var(--look-muted);
+  font-size: var(--abox-text-label);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.status > .icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: 0;
+}
+.status.ok {
+  color: var(--look-ok);
+  border-color: color-mix(in oklab, var(--look-ok) 30%, transparent);
+  background: color-mix(in oklab, var(--look-ok) 10%, transparent);
+}
+.status.warn,
+.status.paused {
+  color: var(--look-warn);
+  border-color: color-mix(in oklab, var(--look-warn) 30%, transparent);
+  background: color-mix(in oklab, var(--look-warn) 10%, transparent);
+}
+.status.error {
+  color: var(--look-error);
+  border-color: color-mix(in oklab, var(--look-error) 30%, transparent);
+  background: color-mix(in oklab, var(--look-error) 10%, transparent);
+}
+.status.info,
+.status.running {
+  color: var(--look-ink);
+  border-color: color-mix(in oklab, var(--look-ink) 30%, transparent);
+  background: color-mix(in oklab, var(--look-ink) 10%, transparent);
+}
+
+/* buttons at the UI's heights: .button (36), .button.sm (32), .button.xs (28); an icon-only one: .button.icon */
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--abox-control-sm);
+}
+button.lg,
+.button.lg {
+  min-height: var(--abox-control);
+  padding: 0 14px;
+}
+button.xs,
+.button.xs {
+  min-height: var(--abox-control-xs);
+  padding: 0 10px;
+}
+button.icon,
+.button.icon {
+  width: var(--abox-control-sm);
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--look-muted);
+}
+button.icon:hover {
+  background: var(--look-raised);
+  color: var(--look-ink);
+}
+
+/* nothing to show yet */
+.empty {
+  border: 1px dashed var(--look-line);
+  border-radius: var(--abox-radius-panel);
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--look-muted);
+  font-size: var(--abox-text-meta);
+}

@@ -1,0 +1,64 @@
+# args: history --json
+# exit: 0
+--- stdout
+[
+  {
+    "run_id": "s1",
+    "started": "2020-11-01T10:00:00.000Z",
+    "source": "github",
+    "thread": "o/a#1",
+    "repo": "o/a",
+    "kind": "run",
+    "trigger": null,
+    "outcome": "delivered",
+    "reason": null,
+    "change": null,
+    "duration_s": 60,
+    "cost_usd": null,
+    "review_rounds": null,
+    "last_review_verdict": null,
+    "review_limit": null,
+    "models": [
+      "o/m"
+    ]
+  },
+  {
+    "run_id": "s2",
+    "started": "2020-11-01T11:00:00.000Z",
+    "source": "github",
+    "thread": "o/b#2",
+    "repo": "o/b",
+    "kind": "run",
+    "trigger": null,
+    "outcome": "delivered",
+    "reason": null,
+    "change": null,
+    "duration_s": 60,
+    "cost_usd": null,
+    "review_rounds": null,
+    "last_review_verdict": null,
+    "review_limit": null,
+    "models": [
+      "p/q"
+    ]
+  },
+  {
+    "run_id": "s3",
+    "started": "2020-11-01T12:00:00.000Z",
+    "source": "github",
+    "thread": "o/c#3",
+    "repo": "o/c",
+    "kind": "run",
+    "trigger": null,
+    "outcome": "delivered",
+    "reason": null,
+    "change": null,
+    "duration_s": 60,
+    "cost_usd": null,
+    "review_rounds": null,
+    "last_review_verdict": null,
+    "review_limit": null,
+    "models": []
+  }
+]
+--- stderr

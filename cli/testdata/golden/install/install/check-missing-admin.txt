@@ -1,0 +1,29 @@
+# as install/help
+# args: --admin-user nobody2 --check
+# exit: 1
+--- stdout
+  [ok]   privileges — root
+  [fail] admin account — nobody2 does not exist
+  [ok]   distribution — debian 12
+  [ok]   architecture — <UNAME>
+  [ok]   abox binary — <REPO>/dist/abox-testhooks_<VERSION>_linux_<ARCH>
+  [ok]   systemd — systemd 255 (255.4-1ubuntu8)
+  [ok]   apt — apt-get present
+  [ok]   commands — host and credential tools present
+  [ok]   runtime tools — curl, git, rsync and nftables already present
+  [ok]   firewall — the kernel has nf_tables
+  [plan] OpenCode — will install v2.4.1
+  [plan] instance manifest — will create <ROOT>/etc/abox/instance.json
+  [plan] service account — will create abox with marker abox-service-account
+  [plan] agents account — will create abox-agent with marker abox-agent-account
+  [plan] dev account — will create abox-dev with marker abox-dev-account
+  [plan] web account — will create abox-web with marker abox-web-account
+  [plan] deployed config — will create <ROOT>/etc/abox/config.json from the admin source
+  [ok]   disk space — <DISK>
+  [ok]   code-host login — no code-host login in the service account's home
+
+preflight: 11 ok, 7 planned, 0 warning(s), 1 failure(s)
+--- stderr
+abox: the preflight failed. Fix the failures above and run the install again
+--- calls
+systemctl --version

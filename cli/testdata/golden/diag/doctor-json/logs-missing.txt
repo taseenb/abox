@@ -1,0 +1,18 @@
+# as doctor-json/healthy
+# args: doctor --json
+# exit: 1
+--- stdout: changed
+-.ok = 46
+-.warn = 9
++.ok = 44
++.warn = 10
+-.fail = 1
++.fail = 2
+-.checks[3].status = "ok"
++.checks[3].status = "fail"
+-.checks[3].detail = "every recorded object exists"
++.checks[3].detail = "missing: <ROOT>/var/log/abox"
+-.checks[54].status = "ok"
++.checks[54].status = "warn"
+-.checks[54].detail = "<ROOT>/var/log/abox (0 file(s))"
++.checks[54].detail = "<ROOT>/var/log/abox missing"

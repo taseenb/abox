@@ -1,0 +1,9 @@
+{
+  "id": "outside-hello",
+  "version": "2.0.0",
+  "name": "Outside hello",
+  "description": "An example extension from outside abox: a greeting in its configuration file, and a data folder.",
+  "icon": "icon.png",
+  "files": [{"source": "files/greeting.conf", "target": "/etc/abox/ext/outside-hello/greeting.conf", "mode": "0644"}],
+  "data": {"dirs": ["/var/lib/outside-hello"]}
+}

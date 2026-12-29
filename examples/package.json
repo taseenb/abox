@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "abox extension examples: each folder is one extension, to copy whole. This file only tells the repository type checker (runner/tsconfig.json) that the examples are ES modules, as the box Node reads them.",
+  "type": "module"
+}

@@ -1,0 +1,38 @@
+{
+  "dir": "/var/log/abox",
+  "files": [
+    {
+      "name": "doctor-20261120T005139Z.log",
+      "kind": "doctor",
+      "size": 4592,
+      "time": "2026-11-20T00:51:40Z",
+      "latest": true
+    },
+    {
+      "name": "admin.jsonl",
+      "kind": "audit",
+      "size": 182044,
+      "time": "2026-11-20T00:49:12Z"
+    },
+    {
+      "name": "upgrade-20261120T004512Z.log",
+      "kind": "upgrade",
+      "size": 15969,
+      "time": "2026-11-20T00:46:03Z",
+      "latest": true
+    },
+    {
+      "name": "install-20261119T221004Z.log",
+      "kind": "install",
+      "size": 2406,
+      "time": "2026-11-19T22:10:30Z"
+    },
+    {
+      "name": "notes.txt",
+      "kind": "other",
+      "size": 12,
+      "time": "2026-11-01T09:00:00Z"
+    }
+  ],
+  "total": 350
+}

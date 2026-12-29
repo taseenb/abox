@@ -1,0 +1,3 @@
+{"data":[
+{"id":"openai/gpt-oss-120b","modelID":"openai/gpt-oss-120b","providerID":"groq","type":"chat","name":"GPT OSS 120B","package":"@opencode/ai/providers/groq","settings":{"baseURL":"https://api.groq.com/openai/v1"},"capabilities":{"tools":true},"cost":[{"input":0.15,"output":0.6,"cache":{"read":0,"write":0}}],"status":"active","enabled":true,"limit":{"context":131072,"output":32768},"variants":[{"id":"low"},{"id":"medium"},{"id":"high"}]}
+],"location":{"directory":"/home/tester"}}

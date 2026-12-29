@@ -1,0 +1,14 @@
+#!/bin/sh
+# Claude Code's sign-in (provides["agent-harness@1"].auth; `abox claude login|status|logout`), run by abox as the agents
+# in a session of its own. `claude` must not read the agents' ~/.claude/settings.json
+# (the agents can write it: a planted hook or apiKeyHelper would run with the admin's terminal attached). So it gets an
+# empty config folder of its own (CLAUDE_CONFIG_DIR, removed after), while its credentials file stays in ~/.claude,
+# where the service reads it (CLAUDE_SECURESTORAGE_CONFIG_DIR: the pinned 0.3.331 binary keeps .credentials.json in
+# that folder, apart from the config one). The managed tier (/etc/claude-code) is root's and still applies.
+set -eu
+umask 077
+store="$HOME/.claude"
+mkdir -p "$store"
+cfg=$(mktemp -d "${TMPDIR:-/tmp}/abox-claude-auth.XXXXXX")
+trap 'rm -rf "$cfg"' EXIT INT TERM HUP
+CLAUDE_SECURESTORAGE_CONFIG_DIR="$store" CLAUDE_CONFIG_DIR="$cfg" /opt/abox/claude-code/bin/claude auth "$@"

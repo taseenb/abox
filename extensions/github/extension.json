@@ -1,0 +1,356 @@
+{
+  "id": "github",
+  "version": "1.11.0",
+  "name": "GitHub",
+  "description": "GitHub as the box's trigger source and repo host (trigger@1, repo-host@1), served by its own service: /abox mentions in issues and pull requests become work, replies and labels go back, and pull requests and git's credentials come from it.",
+  "icon": "icon.png",
+  "options": {
+    "auth": {
+      "type": "string",
+      "enum": [
+        "app",
+        "token"
+      ],
+      "default": "app",
+      "description": "How it authenticates to GitHub: app (a GitHub App's key, recommended) or token (a classic or fine-grained token)."
+    }
+  },
+  "credentials": {
+    "github_token": {
+      "supplied": true,
+      "set_by": "set_token",
+      "when": {
+        "auth": "token"
+      }
+    },
+    "github_app_key": {
+      "supplied": true,
+      "set_by": "set_app",
+      "when": {
+        "auth": "app"
+      }
+    }
+  },
+  "services": {
+    "github": {
+      "network": true,
+      "run": [
+        "{{node}}",
+        "{{ext.dir}}/src/server.ts",
+        "{{provides.trigger@1}}",
+        "{{provides.repo-host@1}}"
+      ],
+      "env": {
+        "GITHUB_AUTH": "{{options.auth}}"
+      },
+      "credentials": [
+        "github_token",
+        "github_app_key"
+      ]
+    }
+  },
+  "provides": {
+    "trigger@1": {
+      "service": "github",
+      "revision": 2
+    },
+    "repo-host@1": {
+      "service": "github",
+      "revision": 4
+    }
+  },
+  "web": {
+    "ops": [
+      "auth.status",
+      "repos.list",
+      "repos.host",
+      "github.status",
+      "github.test",
+      "github.set_token",
+      "github.set_app",
+      "github.use",
+      "github.app_begin",
+      "github.app_status"
+    ]
+  },
+  "ops": {
+    "status": {
+      "summary": "Show the mode, each credential's sealed state and who the box acts as on GitHub",
+      "credentials": [
+        "github_token",
+        "github_app_key"
+      ],
+      "network": true,
+      "timeout_s": 60
+    },
+    "test": {
+      "summary": "Test the credential of the GitHub mode in use (or the one `which` names) against GitHub",
+      "credentials": [
+        "github_token",
+        "github_app_key"
+      ],
+      "network": true,
+      "timeout_s": 60,
+      "args": {
+        "which": {
+          "type": "string",
+          "description": "token or app (both when absent).",
+          "enum": [
+            "token",
+            "app"
+          ]
+        }
+      }
+    },
+    "set_token": {
+      "summary": "Test a token and seal it, switching to it when asked",
+      "write": true,
+      "sensitive": true,
+      "network": true,
+      "timeout_s": 60,
+      "args": {
+        "token": {
+          "type": "secret",
+          "description": "The token: a classic token with the repo scope, or a fine-grained one.",
+          "max_len": 512,
+          "pattern": "^[^ \\t\\r\\n]+$"
+        },
+        "use": {
+          "type": "boolean",
+          "description": "Switch the box to the token (auth token)."
+        }
+      },
+      "seals": [
+        "github_token"
+      ],
+      "sets": [
+        "auth"
+      ]
+    },
+    "set_app": {
+      "summary": "Test a GitHub App's key and seal it, switching to the App",
+      "write": true,
+      "sensitive": true,
+      "network": true,
+      "timeout_s": 60,
+      "args": {
+        "app_id": {
+          "type": "string",
+          "description": "The App's numeric App ID (GitHub > Settings > Developer settings > GitHub Apps > the App > General, \"App ID\"), not its name.",
+          "pattern": "^[1-9][0-9]{0,11}$"
+        },
+        "key": {
+          "type": "secret",
+          "description": "The App's private key (PEM)."
+        }
+      },
+      "seals": [
+        "github_app_key"
+      ],
+      "sets": [
+        "auth"
+      ]
+    },
+    "use": {
+      "summary": "Test the App's key or the token with GitHub, then switch to it",
+      "write": true,
+      "sensitive": true,
+      "network": true,
+      "timeout_s": 60,
+      "credentials": [
+        "github_token",
+        "github_app_key"
+      ],
+      "args": {
+        "mode": {
+          "type": "string",
+          "description": "app or token.",
+          "enum": [
+            "app",
+            "token"
+          ]
+        }
+      },
+      "sets": [
+        "auth"
+      ]
+    },
+    "app_begin": {
+      "summary": "Create a GitHub App for the box on GitHub's form",
+      "write": true,
+      "sensitive": true,
+      "network": true,
+      "timeout_s": 60,
+      "credentials": [
+        "github_app_key"
+      ],
+      "args": {
+        "name": {
+          "type": "string",
+          "description": "The App's name (abox-HOST when absent).",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,33}$"
+        },
+        "org": {
+          "type": "string",
+          "description": "The organisation that owns the App (the signed-in account when absent).",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+        },
+        "owner": {
+          "type": "string",
+          "description": "The account the box's repositories belong to: an App of another owner is refused.",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+        },
+        "workflows": {
+          "type": "boolean",
+          "description": "Ask for the workflows permission too."
+        }
+      },
+      "handoff": {
+        "callback": "app_convert",
+        "origins": [
+          "https://github.com"
+        ]
+      }
+    },
+    "app_convert": {
+      "summary": "Seal the key of the App GitHub created and switch to it",
+      "callback": true,
+      "network": true,
+      "credentials": [
+        "github_app_key"
+      ],
+      "timeout_s": 60,
+      "seals": [
+        "github_app_key"
+      ],
+      "sets": [
+        "auth"
+      ]
+    },
+    "app_status": {
+      "summary": "List the App's installations and the repositories they reach",
+      "credentials": [
+        "github_app_key"
+      ],
+      "network": true,
+      "timeout_s": 120
+    },
+    "app_help": {
+      "summary": "Show where GitHub shows an App's ID and key, and the permissions the box needs of it",
+      "timeout_s": 10
+    },
+    "app_reach": {
+      "summary": "Show where the App is installed and what it reaches, with its install link while it reaches no repository",
+      "credentials": [
+        "github_app_key"
+      ],
+      "network": true,
+      "timeout_s": 120
+    },
+    "token_help": {
+      "summary": "Show GitHub's pages that make a token for the box",
+      "timeout_s": 10
+    },
+    "whoami": {
+      "summary": "Show the person who set the box up: the App's owner when it is a person",
+      "credentials": [
+        "github_app_key"
+      ],
+      "network": true,
+      "timeout_s": 30
+    }
+  },
+  "commands": {
+    "word": "github",
+    "summary": "show the box's GitHub connection and repository access",
+    "default": "repos.host",
+    "verbs": {
+      "setup": {
+        "summary": "connect the box to GitHub (asks for an App or a token)",
+        "setup": true
+      },
+      "app": {
+        "summary": "test an App's key, seal it and switch to it",
+        "op": "set_app",
+        "files": {
+          "key": "key"
+        }
+      },
+      "token": {
+        "summary": "test a token, seal it and switch to it",
+        "op": "set_token",
+        "args": {
+          "use": true
+        },
+        "files": {
+          "token": "token-file"
+        }
+      }
+    }
+  },
+  "setup": {
+    "title": "Connect the box to GitHub",
+    "question": "Connect the box to GitHub now?",
+    "choose": "How should the box sign in to GitHub?",
+    "choices": [
+      {
+        "label": "A new GitHub App (recommended)",
+        "detail": "Made on GitHub's page in your browser, through the box's web UI; its key goes to the box only.",
+        "steps": [
+          {
+            "handoff": "app_begin",
+            "ask": [
+              "owner",
+              "org",
+              "workflows"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "A GitHub App you have",
+        "detail": "Its App ID, and its private key's .pem file on this machine.",
+        "steps": [
+          {
+            "show": "app_help"
+          },
+          {
+            "op": "set_app",
+            "ask": [
+              "app_id",
+              "key"
+            ],
+            "files": {
+              "key": "key"
+            },
+            "retry": true
+          },
+          {
+            "show": "app_reach"
+          }
+        ]
+      },
+      {
+        "label": "A token",
+        "detail": "A classic token with the repo scope, or a fine-grained one.",
+        "steps": [
+          {
+            "show": "token_help"
+          },
+          {
+            "op": "set_token",
+            "ask": [
+              "token"
+            ],
+            "args": {
+              "use": true
+            },
+            "retry": true
+          }
+        ]
+      }
+    ],
+    "then": "repos.host",
+    "person": "whoami"
+  }
+}

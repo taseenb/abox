@@ -1,0 +1,19 @@
+[Unit]
+Description=abox admin helper (socket)
+Documentation=file://__ABOX_TREE__/README.md
+
+# The admin helper: the web server asks it for the box's write operations, one request per connection, each answered by
+# one abox-admin@.service as root. Only the web account's group may connect (the socket's group and mode), and the
+# helper answers abox-web.service alone (the caller's unit, read from the socket). MaxConnections: 4 operations and 4
+# streams.
+[Socket]
+ListenStream=/run/abox-admin/socket
+SocketUser=root
+SocketGroup=__ABOX_WEB_GROUP__
+SocketMode=0660
+DirectoryMode=0755
+Accept=yes
+MaxConnections=8
+
+[Install]
+WantedBy=sockets.target

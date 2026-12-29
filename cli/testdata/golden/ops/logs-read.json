@@ -1,0 +1,14 @@
+{
+  "name": "upgrade-20261120T004512Z.log",
+  "kind": "upgrade",
+  "size": 15969,
+  "time": "2026-11-20T00:46:03Z",
+  "latest": true,
+  "lines": [
+    "abox: upgrading 0.9.4 -\u003e 0.10.0",
+    "abox: the token in force: ghp_[MASKED]",
+    "abox: config sync: Restarted: abox-agentd.service",
+    "abox: upgraded to 0.10.0"
+  ],
+  "more": true
+}

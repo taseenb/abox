@@ -1,0 +1,6 @@
+{"messages":[
+{"id":"msg_triage1","kind":"synthetic","text":"What the memory holds on this repository.","source":"memory","time":{"created":1793724439315,"completed":null}},
+{"id":"msg_triage2","kind":"user","text":"You are triaging a GitHub issue for the repository `acme/web`.\n\nDecide whether this issue can be tur…","time":{"created":1793724439320,"completed":null}},
+{"id":"msg_triage3","kind":"assistant","text":"{\n  \"actionable\": true,\n  \"confidence\": 0.82,\n  \"summary\": \"Case-insensitively find every file in th…","time":{"created":1793724439364,"completed":1793724448422},"model":"deepseek/deepseek-flash","agent":"triage","finish":"stop","tokens":{"input":2605,"output":258,"reasoning":1116,"cache_read":2688,"cache_write":0},"cost":0.0012232140000000002},
+{"id":"msg_triage4","kind":"idle","time":{"created":1793724448436,"completed":null},"outcome":"succeeded"}
+]}

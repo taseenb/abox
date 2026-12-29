@@ -1,0 +1,5 @@
+# args: repos remove o/none
+# exit: 1
+--- stdout
+--- stderr
+abox: o/none is not configured

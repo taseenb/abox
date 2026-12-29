@@ -1,0 +1,59 @@
+## NM1: with no model a mention gets one static reply, starts nothing, and the daemon stays up
+L control "" o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/comments 201 {"body":"No model is configured, so nothing was started. The person who runs abox sets one with `sudo abox model set default PROVIDER/MODEL` and adds its API key with `sudo abox provider login PROVIDER`. Then comment `/abox` again.\n\n<sub>abox · refused</sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## NM2: a model the server cannot use gets the variant reply on the same static path
+L control "" o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/comments 201 {"body":"The model `deepseek/deepseek-flash` cannot be used right now (its API key is missing or was rejected), so nothing was started. The person who runs abox fixes it with `sudo abox provider login deepseek`, or picks another model with `sudo abox model set default PROVIDER/MODEL`. Then comment `/abox` again.\n\n<sub>abox · refused</sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## NM3: the reply is for trusted authors only, and a model set later makes the next mention work
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/comments 201 {"body":"@mallory is not on this box's people list. An admin can add you.\n\n<sub>abox · refused</sub>"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## NM5: /abox status works on a box with no model, and says so without the server's message
+L control "" o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/comments 201 {"body":"Idle. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · status</sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## NM6: /abox status with a model the server cannot use says so, and leaks nothing of the server's message
+same as: NM5: /abox status works on a box with no model, and says so without the server's message
+
+## NM7: a run in flight when the model goes away is blocked cleanly, not left to crash at delivery
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L blocked <run-1> o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"abox cannot continue: no usable model, so this run was stopped. Once a model is configured (sudo abox model set default PROVIDER/MODEL), comment `/abox` to try again. An admin can see the steps: `abox history <run-1>`. Reply once it is fixed.\n\n<sub>abox · blocked · $0.0010 · run <run-1></sub>"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:blocked"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":{"outcome":"blocked","thread":"o/r#1"},"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## NM4: --dry-run says a mention that would start work is refused while the box has no model
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S null

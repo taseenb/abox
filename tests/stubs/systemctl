@@ -1,0 +1,123 @@
+#!/bin/sh
+# Test stub: record the call and pretend every unit operation succeeds. Enablement and activity are tracked under the
+# sandbox root so a retired unit stays disabled/inactive.
+printf 'systemctl %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+
+# systemd's own answer: abox reads the version (PrivatePIDs= needs 257) and refuses a box whose version it cannot read
+case " $* " in
+  *" --version "*) printf 'systemd 255 (255.4-1ubuntu8)\n+PAM +AUDIT +SELINUX\n'; exit 0 ;;
+esac
+
+state_dir=${SYSTEMCTL_STATE_DIR:-${ABOX_ROOT:-/tmp}/var/lib/abox-test-systemd}
+mkdir -p "$state_dir/disabled" "$state_dir/inactive" "$state_dir/static" 2>/dev/null || true
+
+unit=""
+for arg in "$@"; do
+  case "$arg" in
+    -*) ;;
+    *) unit=$arg ;;
+  esac
+done
+
+case " $* " in
+  *" disable "*)
+    if [ -n "$unit" ]; then
+      : > "$state_dir/disabled/$unit"
+      : > "$state_dir/inactive/$unit"
+    fi
+    ;;
+  *" enable "*)
+    [ -n "$unit" ] && rm -f "$state_dir/disabled/$unit"
+    case " $* " in
+      *" --now "*) [ -n "$unit" ] && rm -f "$state_dir/inactive/$unit" ;;
+    esac
+    ;;
+  *" stop "*)
+    [ -n "$unit" ] && : > "$state_dir/inactive/$unit"
+    ;;
+  *" start "*|*" restart "*|*" reload-or-restart "*)
+    [ -n "$unit" ] && rm -f "$state_dir/inactive/$unit"
+    [ "$unit" = abox-web.service ] && rm -f "$state_dir/inactive/abox-web.socket"
+    ;;
+esac
+
+case " $* " in
+  *" show "*[Rr]esult*)
+    printf '%s\n' "${SYSTEMCTL_RESULT:-success}"
+    ;;
+esac
+
+case " $* " in
+  *" show "*ActiveState*Listen*)
+    if [ -n "$unit" ] && [ -e "$state_dir/inactive/$unit" ]; then echo ActiveState=inactive; else echo ActiveState=active; fi
+    units="${ABOX_ROOT:-}/etc/systemd/system"
+    listens=""
+    for f in "$units/$unit" "$units/$unit.d"/*.conf; do
+      [ -f "$f" ] || continue
+      while IFS= read -r line; do
+        case "$line" in
+          ListenStream=) listens="" ;;
+          ListenStream=*) listens="$listens ${line#ListenStream=}" ;;
+        esac
+      done < "$f"
+    done
+    for l in $listens; do echo "Listen=$l (Stream)"; done
+    exit 0
+    ;;
+esac
+
+case " $* " in
+  *" show "*ActiveState*UnitFileState*)
+    # a block per unit, in the order asked, as is-active and is-enabled below would answer it
+    first=1
+    for arg in "$@"; do
+      case "$arg" in -* | show | ActiveState | UnitFileState) continue ;; esac
+      [ "$first" = 1 ] || echo
+      first=0
+      if [ -e "$state_dir/inactive/$arg" ]; then echo ActiveState=inactive; else echo ActiveState=active; fi
+      if [ -e "$state_dir/static/$arg" ]; then echo UnitFileState=static
+      elif [ -e "$state_dir/disabled/$arg" ]; then echo UnitFileState=disabled
+      else echo UnitFileState=enabled; fi
+    done
+    exit 0
+    ;;
+esac
+
+case " $* " in
+  *" is-enabled "*)
+    # A static unit has no [Install] section: systemd cannot enable it, yet systemd 259 still exits 0. Mirror that.
+    if [ -n "$unit" ] && [ -e "$state_dir/static/$unit" ]; then
+      case " $* " in
+        *" --quiet "*) exit 0 ;;
+        *) echo static; exit 0 ;;
+      esac
+    fi
+    if [ -n "$unit" ] && [ -e "$state_dir/disabled/$unit" ]; then
+      case " $* " in
+        *" --quiet "*) exit 1 ;;
+        *) echo disabled; exit 1 ;;
+      esac
+    fi
+    case " $* " in
+      *" --quiet "*) exit 0 ;;
+      *) echo enabled; exit 0 ;;
+    esac
+    ;;
+  *" is-active "*)
+    if [ -n "$unit" ] && [ -e "$state_dir/inactive/$unit" ]; then
+      case " $* " in
+        *" --quiet "*) exit 3 ;;
+        *) echo inactive; exit 3 ;;
+      esac
+    fi
+    case " $* " in
+      *" --quiet "*)
+        # `user@<uid>.service` is never running in the sandbox: account removal waits for it; a real host service
+        # must not be consulted.
+        case " $* " in *" user@"*) exit 1 ;; esac
+        ;;
+      *) echo active ;;
+    esac
+    ;;
+esac
+exit 0

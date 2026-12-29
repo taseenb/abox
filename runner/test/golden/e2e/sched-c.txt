@@ -1,0 +1,134 @@
+## SCHED5: when the first run's changes cannot be read, the second waits
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L tests <run-1> o/r#1
+L delivery <run-1> o/r#1
+L run_finished <run-1> o/r#1
+L run_started <run-2> o/r#2
+L triage_started <run-2> o/r#2
+L control <run-2> o/r#2
+L triage_verdict <run-2> o/r#2
+L scheduled <run-2> o/r#2
+L build_waiting <run-2> o/r#2
+L scheduled <run-2> o/r#2
+L build_started <run-2> o/r#2
+L tests <run-2> o/r#2
+L delivery <run-2> o/r#2
+L run_finished <run-2> o/r#2
+W labels of o/r
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #1\n\nImplemented feature.txt and ran the tests.\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `touch \"$FAKE_GH_DIR/held-$ABOX_SLOT\"; while [ ! -f \"$FAKE_GH_DIR/release-$ABOX_SLOT\" ]; do sleep 0.05; done; test -f feature.txt && echo \"$ABOX_SLOT\" > \"$FAKE_GH_DIR/tested-slot-$ABOX_SLOT\"` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0020\n  - triage (deepseek/deepseek-flash): $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-1>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-1-add-a-feature","title":"Add a feature"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Draft PR [#101](https://github.com/o/r/pull/101) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #101 · $0.0020 · run <run-1></sub>\n\n<!-- abox-delivery:<run-1> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · started · $0.00 · run <run-2></sub>"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #2\n\nImplemented feature.txt and ran the tests.\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `touch \"$FAKE_GH_DIR/held-$ABOX_SLOT\"; while [ ! -f \"$FAKE_GH_DIR/release-$ABOX_SLOT\" ]; do sleep 0.05; done; test -f feature.txt && echo \"$ABOX_SLOT\" > \"$FAKE_GH_DIR/tested-slot-$ABOX_SLOT\"` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0020\n  - triage (deepseek/deepseek-flash): $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-2>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-2-add-a-second-feature","title":"Add a second feature"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Draft PR [#102](https://github.com/o/r/pull/102) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #102 · $0.0020 · run <run-2></sub>\n\n<!-- abox-delivery:<run-2> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+P refs/heads/agent/issue-1-add-a-feature 32e07d46ae9e20d025828f9ef2118877ec1d3d8b agent: Add a feature (#1)
+P refs/heads/agent/issue-2-add-a-second-feature 32e07d46ae9e20d025828f9ef2118877ec1d3d8b agent: Add a second feature (#2)
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":{"outcome":"delivered","thread":"o/r#2"},"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## SCHED6: /abox stop ends a waiting run; the first run goes on
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L tests <run-1> o/r#1
+L delivery <run-1> o/r#1
+L run_finished <run-1> o/r#1
+L run_started <run-2> o/r#2
+L triage_started <run-2> o/r#2
+L control <run-2> o/r#2
+L triage_verdict <run-2> o/r#2
+L scheduled <run-2> o/r#2
+L build_waiting <run-2> o/r#2
+L cancelled <run-2> o/r#2
+L control "" o/r#2
+W labels of o/r
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #1\n\nImplemented feature.txt and ran the tests.\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `test -f feature.txt && touch \"$FAKE_GH_DIR/test-ran\"` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0020\n  - triage (deepseek/deepseek-flash): $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-1>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-1-add-a-feature","title":"Add a feature"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Draft PR [#101](https://github.com/o/r/pull/101) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #101 · $0.0020 · run <run-1></sub>\n\n<!-- abox-delivery:<run-1> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · started · $0.00 · run <run-2></sub>"}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+W DELETE /repos/o/r/issues/2/labels/agent%3Areview 204
+W POST /repos/o/r/issues/2/comments 201 {"body":"@alice Stopped. `/abox retry` runs it again, `/abox` starts over.\n\n<sub>abox · reply · $0.0010 · run <run-2></sub>"}
+P refs/heads/agent/issue-1-add-a-feature 32e07d46ae9e20d025828f9ef2118877ec1d3d8b agent: Add a feature (#1)
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":{"outcome":"delivered","thread":"o/r#1"},"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## SCHED7: a third request while one runs and one waits is queued, and starts after the waiting one
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L tests <run-1> o/r#1
+L delivery <run-1> o/r#1
+L run_finished <run-1> o/r#1
+L run_started <run-2> o/r#2
+L triage_started <run-2> o/r#2
+L control <run-2> o/r#2
+L triage_verdict <run-2> o/r#2
+L scheduled <run-2> o/r#2
+L build_waiting <run-2> o/r#2
+L scheduled <run-2> o/r#2
+L build_started <run-2> o/r#2
+L tests <run-2> o/r#2
+L delivery <run-2> o/r#2
+L run_finished <run-2> o/r#2
+L control "" o/r#3
+L run_started <run-3> o/r#3
+L triage_started <run-3> o/r#3
+L control <run-3> o/r#3
+L triage_verdict <run-3> o/r#3
+L scheduled <run-3> o/r#3
+L build_started <run-3> o/r#3
+L tests <run-3> o/r#3
+L delivery <run-3> o/r#3
+L run_finished <run-3> o/r#3
+W labels of o/r
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #1\n\nImplemented feature.txt and ran the tests.\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `test -f feature.txt && touch \"$FAKE_GH_DIR/test-ran\"` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0020\n  - triage (deepseek/deepseek-flash): $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-1>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-1-add-a-feature","title":"Add a feature"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Draft PR [#101](https://github.com/o/r/pull/101) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #101 · $0.0020 · run <run-1></sub>\n\n<!-- abox-delivery:<run-1> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · started · $0.00 · run <run-2></sub>"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #2\n\nImplemented feature.txt and ran the tests.\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `test -f feature.txt && touch \"$FAKE_GH_DIR/test-ran\"` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0020\n  - triage (deepseek/deepseek-flash): $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-2>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-2-add-a-second-feature","title":"Add a second feature"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Draft PR [#102](https://github.com/o/r/pull/102) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #102 · $0.0020 · run <run-2></sub>\n\n<!-- abox-delivery:<run-2> -->"}
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/3/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/3/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/3/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#3'` or `abox web --open /tasks/github%3Ao%2Fr%233`\n\n<sub>abox · started · $0.00 · run <run-3></sub>"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #3\n\nImplemented feature.txt and ran the tests.\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `test -f feature.txt && touch \"$FAKE_GH_DIR/test-ran\"` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0020\n  - triage (deepseek/deepseek-flash): $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-3>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-3-add-a-third-feature","title":"Add a third feature"}
+W POST /repos/o/r/issues/3/comments 201 {"body":"Draft PR [#103](https://github.com/o/r/pull/103) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #103 · $0.0020 · run <run-3></sub>\n\n<!-- abox-delivery:<run-3> -->"}
+W POST /repos/o/r/issues/3/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/3/labels/agent%3Aworking 204
+P refs/heads/agent/issue-1-add-a-feature 32e07d46ae9e20d025828f9ef2118877ec1d3d8b agent: Add a feature (#1)
+P refs/heads/agent/issue-2-add-a-second-feature 32e07d46ae9e20d025828f9ef2118877ec1d3d8b agent: Add a second feature (#2)
+P refs/heads/agent/issue-3-add-a-third-feature 32e07d46ae9e20d025828f9ef2118877ec1d3d8b agent: Add a third feature (#3)
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":{"outcome":"delivered","thread":"o/r#3"},"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}

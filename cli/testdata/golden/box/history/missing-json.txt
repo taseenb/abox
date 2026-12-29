@@ -1,0 +1,5 @@
+# args: history --json
+# exit: 0
+--- stdout
+[]
+--- stderr

@@ -1,0 +1,84 @@
+## S3: /abox stop interrupts the run, cancels the task and never opens a PR
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L cancelled <run-1> o/r#1
+L control "" o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W DELETE /repos/o/r/issues/1/labels/agent%3Areview 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"@alice Stopped. The work is kept for a retry. `/abox retry` continues it, `/abox` starts over.\n\n<sub>abox · reply · $0.0020 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":{"outcome":"cancelled","thread":"o/r#1"},"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## G6: /abox stop during the build keeps its work; after a push to the base branch, /abox retry continues it on the kept branch
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L cancelled <run-1> o/r#1
+L control "" o/r#1
+L run_started <run-2> o/r#1
+L triage_started <run-2> o/r#1
+L control <run-2> o/r#1
+L triage_verdict <run-2> o/r#1
+L build_started <run-2> o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W DELETE /repos/o/r/issues/1/labels/agent%3Areview 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"@alice Stopped. The work is kept for a retry. `/abox retry` continues it, `/abox` starts over.\n\n<sub>abox · reply · $0.0020 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"@alice Trying again.\n\n<sub>abox · reply · $0.0020 · run <run-2></sub>"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+P refs/heads/main 1d4c3d6f78d97007f82350f7bf27591c406a5333 later
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[{"phase":"triaging","slot":0,"thread":"o/r#1"}],"sources":{"github":{"state":"ok"}},"state":"running"}
+
+## /abox status never names a run in another repository
+L run_started <run-1> o/s#3
+L triage_started <run-1> o/s#3
+L control <run-1> o/s#3
+L triage_verdict <run-1> o/s#3
+L build_started <run-1> o/s#3
+L control "" o/r#1
+W labels of o/r
+W labels of o/s
+W POST /repos/o/s/issues/3/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/s/issues/3/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/s#3'` or `abox web --open /tasks/github%3Ao%2Fs%233`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/s/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Idle. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · status</sub>"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[{"phase":"building","slot":0,"thread":"o/s#3"}],"sources":{"github":{"state":"ok"}},"state":"running"}
+
+## S11: a steer and a stop in the same poll: the steer is settled, the run stops, nothing restarts
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L cancelled <run-1> o/r#1
+L control "" o/r#1
+L interpret "" o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W DELETE /repos/o/r/issues/1/labels/agent%3Areview 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"@alice Stopped. The work is kept for a retry. `/abox retry` continues it, `/abox` starts over.\n\n<sub>abox · reply · $0.0020 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}

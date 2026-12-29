@@ -1,0 +1,14 @@
+{
+__SCHEMA__  "format": 1,
+  "id": "__ID__",
+  "version": "0.1.0",
+__ABOX__  "name": "__NAME__",
+  "description": "What __ID__ gives the box and its agents, in one sentence.",
+  "icon": "icon.png",
+  "ops": {
+    "hello": {
+      "summary": "Say hello",
+      "args": { "name": { "type": "string", "description": "Who to greet (world when absent)." } }
+    }
+  }__TOP__
+}

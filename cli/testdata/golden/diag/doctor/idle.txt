@@ -1,0 +1,8 @@
+# as doctor/healthy
+# args: doctor
+# exit: 0
+--- stdout: changed
+-  [ok]   agentd — on standby (<ROOT>/etc/abox/STANDBY; the service stays up)
++  [ok]   agentd — idle (last cycle <N>s ago)
+-  [ok]   standby — the box is on standby (<ROOT>/etc/abox/STANDBY)
++  [ok]   standby — the box is not on standby

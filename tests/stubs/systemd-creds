@@ -1,0 +1,26 @@
+#!/bin/sh
+# Test stub for systemd-creds. It never stores a real secret: decrypt returns a fixed fake value per credential name,
+# and encrypt writes a marker file (SYSTEMD_CREDS_SEALED=TAG adds TAG: a key sealed again whose ciphertext differs, as
+# the real encrypt's always does).
+case " $* " in
+  *" has-tpm2 "*)
+    [ "${SYSTEMD_CREDS_TPM2:-0}" = "1" ] && exit 0
+    exit 1
+    ;;
+  *" decrypt "*)
+    case " $* " in
+      *"--name=github_token "*) printf 'fake-gh-token' ;;
+      *"--name=provider_"*) printf 'fake-provider-key' ;;
+      *) printf '%s' "${SYSTEMD_CREDS_VALUE:-testpassword}" ;;
+    esac
+    ;;
+  *" encrypt "*)
+    cat >/dev/null
+    dest=""
+    for arg in "$@"; do dest=$arg; done
+    if [ -n "$dest" ] && [ "$dest" != "-" ]; then
+      printf 'sealed-by-the-test-stub%s\n' "${SYSTEMD_CREDS_SEALED:+ $SYSTEMD_CREDS_SEALED}" > "$dest"
+    fi
+    ;;
+esac
+exit 0

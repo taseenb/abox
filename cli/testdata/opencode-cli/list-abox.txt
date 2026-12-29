@@ -1,0 +1,13 @@
+$ abox opencode files list
+exit 0
+config sync: false
+editor: []
+questions: []
+--- stdout
+KIND    NAME                 ORIGIN     STATE
+agent   builder              abox       -
+agent   lead                 abox       -
+plugin  abox-repo-env        abox       -
+plugin  hindsight-opencode2  hindsight  -
+none of yours yet. Run abox opencode files new agent|command|plugin NAME to add one. Yours are kept in <ROOT>/home/tester/.abox/opencode
+--- stderr

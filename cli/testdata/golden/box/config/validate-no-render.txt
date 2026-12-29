@@ -1,0 +1,5 @@
+# args: config validate --no-render
+# exit: 0
+--- stdout
+✓ Valid · <ROOT>/home/tester/.abox/config.json (schema 4)
+--- stderr

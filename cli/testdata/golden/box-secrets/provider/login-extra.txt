@@ -1,0 +1,5 @@
+# args: provider login azure --secret-file <ROOT>/secret/providers.env
+# exit: 1
+--- stdout
+--- stderr
+abox: provider azure needs more than an API key (Enter Azure Resource Name). It works with one key only when providers.azure.env is set

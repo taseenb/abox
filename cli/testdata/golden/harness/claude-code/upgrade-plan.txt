@@ -1,0 +1,13 @@
+# args: upgrade --source <WORK>/release-1 --dry-run
+# exit: 0
+--- stdout
+✓ Preflight · 19 ok
+upgrade plan
+  from:        abox <VERSION> (<ROOT>/opt/abox)
+  to:          abox 0.0.1-golden (<WORK>/release-1)
+  snapshot:    <ROOT>/var/lib/abox/upgrades/<UTC-stamp>/{etc,tree,units,data,ext}
+  rollback:    automatic: the tree, the configuration, the units and the data of the extensions that the upgrade changed
+  doctor:      runs as the installer's last step
+--- stderr
+--- calls
+systemctl --version

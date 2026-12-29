@@ -1,0 +1,383 @@
+@import "tailwindcss" source("."); /* the classes in src/ only, in any checkout */
+/* the brand: the tokens of both themes, the fonts (Vite emits them as the site's own files), the
+   parts' and the figures' classes */
+@import "@brand/css/tokens.css";
+@import "@brand/css/fonts.css";
+@import "@brand/css/parts.css";
+@import "@brand/atlas/atlas.css";
+
+/* the tokens as Tailwind's theme: the variables switch with the theme, so no class names a theme */
+@theme inline {
+  --color-bg: var(--look-bg);
+  --color-surface: var(--look-surface);
+  --color-raised: var(--look-raised);
+  --color-line: var(--look-line);
+  --color-edge: var(--look-edge);
+  --color-ink: var(--look-ink);
+  --color-muted: var(--look-muted);
+  --font-display: var(--brand-font-display);
+  --font-sans: var(--brand-font-ui);
+  --font-mono: var(--brand-font-mono);
+  --radius-control: var(--brand-radius-control);
+  --radius-panel: var(--brand-radius-panel);
+  --radius-frame: var(--brand-radius-frame);
+}
+/* the three widths: narrow up to 767 px, medium from 768, wide from 1200 */
+@theme {
+  --breakpoint-lg: 75rem;
+}
+
+/* the content's width: the screen less 20 px each side, then 720 px, then 1120 px */
+/* a run of code in a sentence: one short name, as the page has many */
+@utility code-run {
+  @apply rounded-control bg-raised px-1.5 py-0.5 text-[0.9em] text-ink;
+}
+
+@utility wrap {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    max-width: calc(720px + 40px);
+  }
+  @media (width >= 75rem) {
+    max-width: calc(1120px + 40px);
+  }
+}
+
+@layer base {
+  html {
+    background: var(--look-bg);
+    color: var(--look-ink);
+    font-family: var(--brand-font-ui);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--brand-font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  /* the display face is monospaced: the larger the type, the tighter it is set */
+  h1 {
+    letter-spacing: -0.045em;
+  }
+  h2 {
+    letter-spacing: -0.03em;
+  }
+  code,
+  pre,
+  kbd {
+    font-family: var(--brand-font-mono);
+    font-variant-ligatures: none;
+  }
+  /* a link is the ink, so its underline says that it is one */
+  a {
+    color: var(--look-ink);
+    text-decoration: underline 1px var(--look-edge);
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--look-focus);
+    outline-offset: 2px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* a comment in a command block */
+.abox-code i {
+  color: var(--color-muted);
+  font-style: normal;
+}
+
+/* a command block (parts/blocks.tsx, Code): once site.js shows its copy button, the code starts under it, so the
+   button never covers a line */
+.abox-code > [data-copy] {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.abox-code > [data-copy]:hover {
+  color: var(--color-ink);
+}
+
+.abox-code:has(> [data-copy]:not([hidden])) pre {
+  padding-top: 2.75rem;
+}
+
+/* the harness that the reader chose (parts/harness.tsx): its switches, small tabs in the corner of a command block, on the
+   copy button's line, and what is one harness's */
+.abox-pick {
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  display: flex;
+  gap: 0.875rem;
+}
+
+[data-harness] .abox-code:has(> .abox-pick) pre {
+  padding-top: 2.75rem;
+}
+
+.abox-pick label {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.abox-pick label:hover,
+.abox-pick label:has(:checked) {
+  color: var(--color-ink);
+}
+
+.abox-pick label:has(:checked) {
+  border-color: var(--color-ink);
+}
+
+.abox-pick label:has(:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.abox-pick input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root:not([data-harness]) .abox-pick,
+[data-harness="claude-code"] [data-for]:not([data-for="claude-code"]),
+[data-harness="opencode"] [data-for]:not([data-for="opencode"]) {
+  display: none;
+}
+
+/* rows of cells (parts/blocks.tsx, Compare): a table from 768 px; below, each row a card and each cell under its
+   column's name, from its data-label (a class, not a style attribute: the page's policy allows none) */
+@media (width < 48rem) {
+  .abox-compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .abox-compare,
+  .abox-compare tbody,
+  .abox-compare tr,
+  .abox-compare th,
+  .abox-compare td {
+    display: block;
+  }
+  .abox-compare tr {
+    margin-bottom: 12px;
+    border: 1px solid var(--look-line);
+    border-radius: var(--brand-radius-panel);
+    padding: 4px 0;
+  }
+  .abox-compare td[data-label]:not([data-label=""])::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--brand-font-mono);
+    font-size: 12px;
+    color: var(--look-muted);
+  }
+}
+
+/* the figures (parts/figure.tsx): a still for each width of the page, whose height is its own at every width. The player
+   (enhance/figures.ts) takes its place at the same size: atlas.css */
+.abox-still {
+  position: relative;
+}
+.atlas-on > .abox-still {
+  visibility: hidden;
+}
+.abox-still > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.abox-still > svg {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+/* the captions of a still, as the player's plates */
+.abox-still .p {
+  fill: color-mix(in srgb, var(--look-bg) 90%, transparent);
+  stroke: color-mix(in srgb, var(--look-ink) 20%, transparent);
+}
+.abox-still .n {
+  fill: none;
+  stroke: color-mix(in srgb, var(--look-ink) 40%, transparent);
+}
+.abox-still text {
+  font: 500 11px var(--brand-font-mono);
+  white-space: pre;
+}
+.abox-still .z8 {
+  font-size: 8px;
+}
+.abox-still .z10 {
+  font-size: 10px;
+}
+.abox-still .z13 {
+  font-size: 13px;
+}
+.abox-still .h {
+  fill: var(--look-ink);
+  color: var(--look-ink);
+}
+.abox-still .s {
+  fill: color-mix(in srgb, var(--look-ink) 66%, transparent);
+  color: color-mix(in srgb, var(--look-ink) 66%, transparent);
+}
+/* a task's card, the ground of its type, and the ground of a word with no border */
+.abox-still .k {
+  fill: var(--look-bg);
+  stroke: color-mix(in srgb, var(--look-ink) 60%, transparent);
+}
+.abox-still .c {
+  fill: color-mix(in srgb, var(--look-ink) 20%, transparent);
+}
+.abox-still .q {
+  fill: color-mix(in srgb, var(--look-bg) 94%, transparent);
+}
+/* one width's still */
+.abox-still:not(.abox-at-narrow) {
+  display: none;
+}
+@media (width >= 48rem) {
+  .abox-still.abox-at-medium {
+    display: block;
+  }
+  .abox-at-narrow {
+    display: none;
+  }
+}
+@media (width >= 75rem) {
+  .abox-still.abox-at-wide {
+    display: block;
+  }
+  .abox-still.abox-at-medium {
+    display: none;
+  }
+}
+/* one theme's drawing, chosen as tokens.css chooses the theme */
+.abox-in-dark,
+:root[data-theme="dark"] .abox-in-light {
+  display: none;
+}
+:root[data-theme="dark"] .abox-in-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .abox-in-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .abox-in-dark {
+    display: block;
+  }
+}
+
+/* points, each ruled on its left (parts/text.tsx, Points) */
+.abox-points > li {
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-line);
+}
+
+.abox-points > li > strong {
+  font-weight: 600;
+}
+
+/* numbered steps, a run's (parts/blocks.tsx, Steps) or a session's: the number in its ring, which a script makes a button for a run */
+.abox-numbered > li {
+  display: flex;
+  gap: 1rem;
+}
+
+.abox-numbered > li > :first-child {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 50%;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* the steps of "Autonomous run" once the figure plays: the step that plays is in the ink and the others are muted; on a
+   phone, where the figure is not beside them, only its number is */
+.abox-steps-on > li {
+  cursor: pointer;
+}
+.abox-steps-on > li > button {
+  cursor: pointer;
+}
+.abox-steps-on > :not([aria-current]):hover > button {
+  border-color: var(--look-ink);
+  color: var(--look-ink);
+}
+.abox-steps-on > [aria-current] > button {
+  border-color: var(--look-ink);
+  background: var(--look-ink);
+  color: var(--look-bg);
+}
+@media (width >= 48rem) {
+  .abox-steps-on > :not([aria-current]) :is(p, code, strong, .abox-role) {
+    color: var(--look-muted);
+  }
+}
+
+/* the page's own motion, opacity and transform only: a section's rise as it comes into
+   view (a scroll-driven animation, where the browser has one; elsewhere the section stands still) */
+@keyframes abox-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@supports (animation-timeline: view()) {
+  .abox-rise {
+    animation: abox-rise ease-out both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 15%;
+  }
+}
+
+/* whatever moves stops when the reader asks: the page shows its final state */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

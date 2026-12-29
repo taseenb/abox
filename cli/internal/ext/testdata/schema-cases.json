@@ -1,0 +1,118 @@
+{
+  "bad-env-name": {
+    "why": "schema-case is not a variable name",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}, "agents": {"env": {"schema-case": "x"}}}
+  },
+  "bad-generate": {
+    "why": "generate must be \"hex32\"",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}, "credentials": {"schema_case_key": {"generate": "random"}}}
+  },
+  "bad-id": {
+    "why": "id \"Schema_Case\" must be",
+    "manifest": {"id": "Schema_Case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}}
+  },
+  "bad-mode": {
+    "why": "lets anyone write",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0666", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}}
+  },
+  "bad-option-name": {
+    "why": "\"Greeting\" is not an option name",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}, "Greeting": {"type": "string", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}}
+  },
+  "bad-option-type": {
+    "why": "type \"integer\" must be",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "integer", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}}
+  },
+  "bad-version": {
+    "why": "is not MAJOR.MINOR.PATCH",
+    "manifest": {"id": "schema-case", "version": "1.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}}
+  },
+  "conflict-no-why": {
+    "why": "packages.conflicts[0]: why is empty",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "A conflict without its reason.", "packages": {"apt": ["schema-case-tool"], "conflicts": [{"package": "schema-case-old", "why": ""}]}}
+  },
+  "credential-two-kinds": {
+    "why": "credentials.schema_case_token: set generate or supplied, not both",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "A credential both generated and supplied.", "credentials": {"schema_case_token": {"generate": "hex32", "supplied": true}}}
+  },
+  "data-dir-private": {
+    "why": "data.dirs: \"/var/lib/private/schema-case\" is in systemd's /var/lib/private",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "A data folder in systemd's /var/lib/private, where every extension's own services keep their state.", "services": {"schema-case": {"run": ["/usr/bin/true"]}}, "data": {"dirs": ["/var/lib/private/schema-case"]}}
+  },
+  "download-one-arch": {
+    "why": "url and sha256 name exactly amd64 and arm64",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"url": {"amd64": "https://example.org/x-amd64"}, "sha256": {"amd64": "0000000000000000000000000000000000000000000000000000000000000000"}, "target": "/opt/abox/tools/schema-case/x", "mode": "0755"}], "data": {"dirs": ["/var/lib/schema-case"]}}
+  },
+  "fraction-timeout": {
+    "why": "a timeout must be a whole number of seconds, not 5.5",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}, "checks": [{"command": ["{{ext.dir}}/hooks/up"], "timeout": 5.5}]}
+  },
+  "http-download": {
+    "why": "url.amd64 must be an https URL",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"url": {"amd64": "http://example.org/x-amd64", "arm64": "https://example.org/x-arm64"}, "sha256": {"amd64": "0000000000000000000000000000000000000000000000000000000000000000", "arm64": "1111111111111111111111111111111111111111111111111111111111111111"}, "target": "/opt/abox/tools/schema-case/x", "mode": "0755"}], "data": {"dirs": ["/var/lib/schema-case"]}}
+  },
+  "model-bad-api": {
+    "why": "models.llm.apis: \"Azure!\" is not an API's name",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"llm": {"type": "object", "description": "The model.", "required": ["provider", "model"], "properties": {"provider": {"type": "string", "format": "provider-id", "description": "The provider."}, "model": {"type": "string", "description": "The model."}}}}, "models": {"llm": {"option": "llm", "apis": ["Azure!"]}}}
+  },
+  "no-name": {
+    "why": "name is empty",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}}
+  },
+  "null-agents": {
+    "why": "agents: null is not allowed. Leave the key out",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}, "agents": null}
+  },
+  "package-removal": {
+    "why": "packages.apt: \"openssh-server-\" is not a package name",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}, "packages": {"apt": ["openssh-server-"]}}
+  },
+  "packaged-unit-name": {
+    "why": "packages.units: \"docker\" is not a unit's name",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "A packaged unit without its suffix.", "packages": {"apt": ["docker-ce"], "units": ["docker"]}}
+  },
+  "plugin-http-url": {
+    "why": "harness.opencode.plugins[0].url must be an https URL",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}, "harness": {"opencode": {"plugins": [{"name": "schema-case", "url": "http://registry.npmjs.org/schema-case/-/schema-case-1.0.0.tgz", "sha256": "f19adafb07d6ccd12e4530718bbb8b05725c838fd9fe0852b4e567c67f374211", "dir": "~/.schema-case/runtime", "entry": "index.js"}]}}}
+  },
+  "provides-bad-name": {
+    "why": "provides: contract name \"memory\" is not NAME@MAJOR",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "A provided contract without its major version.", "services": {"schema-case": {"run": ["/usr/bin/true"]}}, "provides": {"memory": {"service": "schema-case"}}}
+  },
+  "provides-no-service": {
+    "why": "provides.trigger@1.service is empty",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "A provided contract no service serves.", "services": {"schema-case": {"run": ["/usr/bin/true"]}}, "provides": {"trigger@1": {}}}
+  },
+  "provides-revision-0": {
+    "why": "provides.trigger@1.revision 0 must be 1-999",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "A provided contract whose revision is 0.", "services": {"schema-case": {"run": ["/usr/bin/true"]}}, "provides": {"trigger@1": {"service": "schema-case", "revision": 0}}}
+  },
+  "repo-not-https": {
+    "why": "packages.apt_repository.url must be an https URL",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "A repository over http.", "packages": {"apt": ["schema-case-tool"], "apt_repository": {"url": "http://example.org/{{os.id}}", "key": "https://example.org/{{os.id}}/gpg", "key_sha256": "abababababababababababababababababababababababababababababababab", "suite": "{{os.codename}}", "components": ["stable"]}}}
+  },
+  "service-bad-as": {
+    "why": "services.schema-case.as \"nobody\" must be own, root or agents",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "A service as an account abox has not.", "services": {"schema-case": {"run": ["/usr/bin/true"], "as": "nobody"}}}
+  },
+  "service-bad-name": {
+    "why": "services: \"Web\" is not a service name",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "A service whose name is not one.", "services": {"Web": {"run": ["/usr/bin/true"]}}}
+  },
+  "setuid-mode": {
+    "why": "four octal digits, 0 first",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "4755", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}}
+  },
+  "target-outside": {
+    "why": "\"/usr/local/bin/schema-case\" is not under",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/usr/local/bin/schema-case", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}}
+  },
+  "unknown-key": {
+    "why": "homepage: unknown key",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "One change from a valid manifest.", "options": {"greeting": {"type": "string", "default": "hello", "description": "A word."}}, "files": [{"source": "files/conf.tmpl", "target": "/etc/abox/ext/schema-case/schema-case.conf", "mode": "0644", "render": true}], "data": {"dirs": ["/var/lib/schema-case"]}, "homepage": "https://example.org"}
+  },
+  "unknown-key-in-a-list": {
+    "why": "checks[0].unit: unknown key",
+    "manifest": {"id": "schema-case", "version": "1.0.0", "name": "Schema case", "description": "A check with a key that is not in the schema.", "checks": [{"unit": "docker.service"}]}
+  }
+}

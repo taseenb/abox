@@ -1,0 +1,16 @@
+# args: history p1
+# exit: 0
+--- stdout
+run p1  o/r#1 (shop)  run  delivered
+  started:  2020-11-02T10:00:00.000Z  duration 6m30s  cost $0.42  PR #7
+  harness:  opencode
+  models:   deepseek/deepseek-flash, deepseek/deepseek-pro
+  project:  shop, repositories o/r, o/site
+
+STAGES
+2020-11-02T10:00:00.000Z  run_started
+2020-11-02T10:00:02.000Z  triage_started
+2020-11-02T10:01:00.000Z  build_started
+2020-11-02T10:06:00.000Z  delivery        PR #7
+2020-11-02T10:06:30.000Z  run_finished    delivered PR #7
+--- stderr

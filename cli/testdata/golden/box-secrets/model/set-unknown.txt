@@ -1,0 +1,5 @@
+# args: model set default deepseek/nope
+# exit: 1
+--- stdout
+--- stderr
+abox: model nope was not found for provider deepseek (some of its models: flash)

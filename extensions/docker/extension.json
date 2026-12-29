@@ -1,0 +1,60 @@
+{
+  "id": "docker",
+  "version": "1.3.0",
+  "name": "Docker",
+  "description": "The root Docker engine the box's services run on, and rootless Docker for the agents' own containers.",
+  "icon": "icon.png",
+  "packages": {
+    "apt": [
+      "docker-ce",
+      "docker-ce-cli",
+      "containerd.io",
+      "docker-buildx-plugin",
+      "docker-compose-plugin",
+      "docker-ce-rootless-extras",
+      "uidmap",
+      "slirp4netns"
+    ],
+    "apt_repository": {
+      "url": "https://download.docker.com/linux/{{os.id}}",
+      "key": "https://download.docker.com/linux/{{os.id}}/gpg",
+      "key_sha256": "1500c1f56fa9e26b9b8f42452a553675796ade0807cdce11975eb98170b3a570",
+      "suite": "{{os.codename}}",
+      "components": ["stable"],
+      "distros": ["ubuntu", "debian"]
+    },
+    "conflicts": [
+      {
+        "package": "docker.io",
+        "why": "the distribution's Docker has no rootless Docker for the agents. Remove docker.io, then run sudo abox config sync again. abox then installs Docker CE, which includes rootless Docker, from Docker's own apt repository (download.docker.com)"
+      }
+    ],
+    "units": ["docker.service"]
+  },
+  "files": [
+    {
+      "target": "~/.config/docker/daemon.json",
+      "mode": "0644",
+      "content": {
+        "ip": "127.0.0.1",
+        "default-network-opts": { "bridge": { "com.docker.network.bridge.host_binding_ipv4": "127.0.0.1" } }
+      }
+    }
+  ],
+  "services": {
+    "docker": {
+      "as": "agents",
+      "type": "notify",
+      "run": ["/usr/bin/dockerd-rootless.sh"],
+      "restart": "always",
+      "delegate": true
+    }
+  },
+  "data": { "dirs": ["/var/lib/docker", "/var/lib/containerd", "~/.local/share/docker"] },
+  "agents": {
+    "env": { "DOCKER_HOST": "unix:///run/user/{{agents.uid}}/docker.sock" },
+    "dirs": [".config/docker", ".local/share/docker"],
+    "subids": true,
+    "person": false
+  }
+}

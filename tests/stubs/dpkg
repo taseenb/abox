@@ -1,0 +1,5 @@
+#!/bin/sh
+case "${1:-}" in
+  --print-architecture) echo amd64 ;;
+  *) exit 0 ;;
+esac

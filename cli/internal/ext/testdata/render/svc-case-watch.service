@@ -1,0 +1,22 @@
+# Written by abox from extension svc-case's manifest (services.watch): edit the manifest.
+[Unit]
+Description=svc-case: watch
+After=dbus.socket
+Wants=dbus.socket
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=notify
+NotifyAccess=all
+ExecStart=/usr/bin/dockerd-rootless.sh
+Restart=always
+RestartSec=2
+KillMode=mixed
+SyslogIdentifier=svc-case-watch
+UMask=0077
+Environment="XDG_RUNTIME_DIR=/run/user/1001"
+Delegate=yes
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,14 @@
+# as doctor-json/healthy
+# args: doctor --json
+# exit: 1
+--- stdout: changed
+-.ok = 46
+-.warn = 9
++.ok = 45
++.warn = 10
+-.checks[50].status = "ok"
++.checks[50].status = "warn"
+-.checks[50].detail = "on standby (<ROOT>/etc/abox/STANDBY; the service stays up)"
++.checks[50].detail = "last run blocked: tests ?]0;pwned?failed ?2J"
+-.checks[55].detail = "the box is on standby (<ROOT>/etc/abox/STANDBY)"
++.checks[55].detail = "the box is not on standby"

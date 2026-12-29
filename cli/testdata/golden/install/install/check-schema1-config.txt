@@ -1,0 +1,71 @@
+# as install/fresh
+# args: --admin-user tester --check
+# exit: 1
+--- stdout
+  [ok]   privileges — root
+  [ok]   admin account — tester, home <ROOT>/home/tester
+  [ok]   distribution — debian 12
+  [ok]   architecture — <UNAME>
+  [ok]   abox binary — <REPO>/dist/abox-testhooks_<VERSION>_linux_<ARCH>
+  [ok]   systemd — systemd 255 (255.4-1ubuntu8)
+  [ok]   apt — apt-get present
+  [ok]   commands — host and credential tools present
+  [ok]   runtime tools — curl, git, rsync and nftables already present
+  [ok]   firewall — the kernel has nf_tables
+  [ok]   OpenCode — v2.4.1 in <ROOT>/opt/abox/opencode
+  [ok]   instance manifest — <ROOT>/etc/abox/instance.json (install <UUID>)
+  [ok]   service account — abox (recorded, marker verified)
+  [ok]   agents account — abox-agent (recorded, marker verified)
+  [ok]   dev account — abox-dev (recorded, marker verified)
+  [ok]   web account — abox-web (recorded, marker verified)
+  [fail] deployed config — <ROOT>/etc/abox/config.json fails schema 4 validation: schema_version: must be 4
+  [ok]   disk space — <DISK>
+  [ok]   code-host login — no code-host login in the service account's home
+
+preflight: 18 ok, 0 planned, 0 warning(s), 1 failure(s)
+--- stderr
+abox: the preflight failed. Fix the failures above and run the install again
+--- calls
+systemctl --version
+--- etc/abox/config.json
+{
+  "schema_version": 1,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "github": {
+      "auth": "token"
+    }
+  }
+}

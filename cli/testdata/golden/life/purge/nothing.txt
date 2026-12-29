@@ -1,0 +1,33 @@
+# as uninstall/yes
+# args: purge-retained
+# exit: 0
+--- stdout
+Nothing to purge: <ROOT>/var/lib/abox/retained.json does not exist.
+--- stderr
+--- calls
+--- tree: changed
+-etc/credstore.encrypted/abox-github-token.cred f 600
+-etc/credstore.encrypted/abox-hindsight-db-password.cred f 600
+-var/backups/abox d 755
+-var/backups/abox/hindsight d 755
+-var/backups/abox/opencode d 755
+-var/backups/hindsight d 700
+-var/lib/abox d 755
+-var/lib/abox/extension-cache d 700
+-var/lib/abox/gateway-binary.sha256 f 644
+-var/lib/abox/gateway-secret.sha256 f 600
+-var/lib/abox/retained.json f 644
+-var/lib/abox/skills d 755
+-var/lib/abox/skills/store d 755
+-var/lib/hindsight d 700
+-var/lib/hindsight/hf-cache d 700
+-var/lib/hindsight/postgres d 700
+-var/log/abox d 750
+-var/log/abox/doctor-<STAMP>.log f 640
+-var/log/abox/doctor-<STAMP>.log f 640
+-var/log/abox/install-<STAMP>.log f 640
+-var/log/abox/install-<STAMP>.log f 640
+-var/log/abox/latest-doctor.log l 777
+-var/log/abox/latest.log l 777
+--- var/lib/abox/retained.json
+(absent)

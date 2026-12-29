@@ -1,0 +1,18 @@
+[Unit]
+Description=abox agentd — run-state@1, the box's runs, read-only (contracts/run-state@1)
+Documentation=file://__ABOX_TREE__/contracts/run-state@1/README.md
+# agentd's own: its unit wants it, and stopping or restarting agentd stops or restarts it, so a connection never
+# starts agentd behind the admin's back; nothing enables it
+PartOf=abox-agentd.service
+
+[Socket]
+# the core's socket of the contract: root's and its group's, which only a consuming extension's service joins
+# (consumes); systemd hands it to agentd, which is in no such group
+ListenStream=/run/abox-svc/run-state-1/core.sock
+SocketUser=root
+SocketGroup=abox-run-state-1
+SocketMode=0660
+DirectoryMode=0750
+FileDescriptorName=run-state-1
+Service=abox-agentd.service
+RemoveOnStop=yes

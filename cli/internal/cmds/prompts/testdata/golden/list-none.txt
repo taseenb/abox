@@ -1,0 +1,9 @@
+NAME            STATE    DESCRIPTION
+run/triage      default  the triage run's task: read the issue, answer with a JSON verdict
+run/build       default  the build run's task for the lead: implement the issue on its branch
+run/correct     default  the correction run's task for the lead: act on the maintainers' feedback on a change
+agent/lead      default  the lead agent: plans, delegates to builders, asks for reviews
+agent/builder   default  the builder agent: implements one part of the plan
+agent/reviewer  default  the reviewer agent: reviews the change before it is delivered
+agent/triage    default  the triage agent: reads an issue, never runs or edits anything
+You have no prompts of your own in <ROOT>/home/tester/.abox/prompts. Run sudo abox prompts edit NAME to start one from abox's default

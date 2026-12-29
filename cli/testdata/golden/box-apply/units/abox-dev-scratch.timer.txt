@@ -1,0 +1,13 @@
+[Unit]
+Description=abox daily scratch cleanup (old files in the person's work/project.*/scratch folders)
+Documentation=file://<ROOT>/opt/abox/README.md
+
+# Installed with the person's account and removed with it by uninstall.
+# It starts abox-dev-scratch.service once a day, within an hour of midnight, and after a boot when a day was missed.
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

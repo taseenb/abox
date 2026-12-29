@@ -1,0 +1,8 @@
+# args: config sync --yes
+# exit: 1
+--- stdout
+✗ The configuration was not applied
+--- stderr
+<ROOT>/home/tester/.abox/config.json: schema 4 validation failed
+  opencode: unknown key
+abox: config validation failed, so nothing was deployed

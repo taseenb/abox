@@ -1,0 +1,27 @@
+[Unit]
+Description=abox firewall (the extensions, the agents and the sessions stay off the local network)
+Documentation=file://<ROOT>/opt/abox/README.md
+DefaultDependencies=no
+RequiresMountsFor=<ROOT>/opt/abox
+After=nftables.service
+Before=network-pre.target sysinit.target shutdown.target
+Wants=network-pre.target
+Conflicts=shutdown.target
+PartOf=nftables.service
+ReloadPropagatedFrom=nftables.service
+
+# Loaded before any ordinary service, and again when nftables.service reloads or restarts (it flushes every table).
+# Its stop deletes the table. held: the ids of the held accounts, by number, as no name may be known this early.
+# The rules close the web UI's ports on a computer to the held accounts' programs, so the kernel never gives one of them
+# to a program that asks for any free port. What the admin reserved stays.
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -D "held={ 1001-1003 }" -f <ROOT>/opt/abox/config/firewall.nft
+ExecStart=-/bin/sh -c 'f=/proc/sys/net/ipv4/ip_local_reserved_ports; own=$$(cat "$$f"); echo "$${own:+$$own,}49390-49399" > "$$f"'
+ExecReload=/usr/sbin/nft -D "held={ 1001-1003 }" -f <ROOT>/opt/abox/config/firewall.nft
+ExecReload=-/bin/sh -c 'f=/proc/sys/net/ipv4/ip_local_reserved_ports; own=$$(cat "$$f"); echo "$${own:+$$own,}49390-49399" > "$$f"'
+ExecStop=-/usr/sbin/nft delete table inet abox
+
+[Install]
+WantedBy=sysinit.target

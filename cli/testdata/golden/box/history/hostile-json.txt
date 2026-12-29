@@ -1,0 +1,44 @@
+# args: history --json
+# exit: 0
+--- stdout
+[
+  {
+    "run_id": "h1",
+    "started": "2020-11-01T10:00:00.000Z",
+    "source": "github",
+    "thread": "o/a#1",
+    "repo": "o/a",
+    "kind": "run",
+    "trigger": "x?]0;pwned?y?z",
+    "outcome": "blocked",
+    "reason": "tests failed: ?[31mred?[0m and a reason that goes on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on an",
+    "change": null,
+    "duration_s": 5,
+    "cost_usd": 0.01,
+    "review_rounds": null,
+    "last_review_verdict": null,
+    "review_limit": null,
+    "models": []
+  },
+  {
+    "run_id": "h3",
+    "started": "2020-11-01T11:00:00.000Z",
+    "source": "github",
+    "thread": "o/e?[2Jvil#3",
+    "repo": "o/e?[2Jvil",
+    "kind": "run",
+    "trigger": null,
+    "outcome": "deli?vered",
+    "reason": null,
+    "change": null,
+    "duration_s": 1,
+    "cost_usd": null,
+    "review_rounds": null,
+    "last_review_verdict": null,
+    "review_limit": null,
+    "models": [
+      "m/?x"
+    ]
+  }
+]
+--- stderr

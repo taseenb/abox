@@ -1,0 +1,16 @@
+{
+  "schema_version": 4,
+  "admin_user": "admin",
+  "repos": [],
+  "people": [],
+  "bindings": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {}
+}

@@ -1,0 +1,22 @@
+# args: status
+# exit: 0
+--- stdout
+BOX  box1 (this machine) · abox <VERSION>
+  Harness     OpenCode · key: deepseek
+  Agents      ● working: delivering o/r#8
+  Runs        1 running
+  Spend       unlimited · deepseek/deepseek-flash has no price
+  Models      default   deepseek/deepseek-flash
+              small     deepseek/deepseek-flash
+              abox      = default
+              triage    = default
+              lead      = default
+              builder   = default
+              reviewer  = default
+              explorer  = default
+  Extensions  OpenCode · Docker · GitHub · Memory
+  Config      ~/.abox/config.json (valid)
+
+! GitHub rejected the token: sudo abox auth set github_token
+More detail: sudo abox status -v · checks: sudo abox doctor
+--- stderr

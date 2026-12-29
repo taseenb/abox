@@ -1,0 +1,11 @@
+#!/bin/sh
+# Test stub for ufw: records calls, reports no pre-existing route rules.
+printf 'ufw %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+case " $* " in
+  *" status "*) echo "Status: active" ;;
+  *" show added "*)
+    [ -n "${UFW_ADDED:-}" ] && printf '%s\n' "$UFW_ADDED"
+    [ -n "${UFW_EXISTING_RULE:-}" ] && echo "ufw route allow ${UFW_EXISTING_RULE}"
+    ;;
+esac
+exit 0

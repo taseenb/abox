@@ -1,0 +1,160 @@
+{
+  "pid": 4242,
+  "updated_at": "2026-11-27T10:00:00.000Z",
+  "state": "running",
+  "heartbeat": "2026-11-27T10:00:00.000Z",
+  "last_poll_at": "2026-11-27T10:00:00.000Z",
+  "server": {
+    "url": "http://127.0.0.1:4096",
+    "version": "1.2.3",
+    "pid": 77
+  },
+  "runs": [
+    {
+      "run_id": "r-1",
+      "source": "events-a",
+      "thread": "o/r#1",
+      "repo": "o/r",
+      "project": "shop",
+      "repos": [
+        "o/r",
+        "o/s"
+      ],
+      "title": "Fix the thing",
+      "type": "bug",
+      "phase": "waiting",
+      "plan": true,
+      "slot": 1,
+      "waiting": {
+        "reason": "another run in o/r",
+        "since": "2026-11-27T10:00:00.000Z",
+        "blocker": 2
+      },
+      "session_id": "ses_1",
+      "session": 2,
+      "harness": "opencode",
+      "change": "o/r#2",
+      "started_at": "2026-11-27T10:00:00.000Z",
+      "last_progress_at": "2026-11-27T10:00:00.000Z",
+      "last_activity_at": "2026-11-27T10:00:00.000Z",
+      "cost_usd": 0.125,
+      "cost_unpriced": true,
+      "review_rounds": 1,
+      "last_review_verdict": "approve",
+      "step": "verifying",
+      "agents": [
+        {
+          "session": "ses_1",
+          "number": 2,
+          "agent": "build",
+          "parent": "ses_0",
+          "model": "p/m",
+          "state": "active",
+          "started_at": "2026-11-27T10:00:00.000Z",
+          "cost_usd": 0.1
+        }
+      ],
+      "agents_more": 3
+    }
+  ],
+  "queue": [
+    {
+      "source": "events-a",
+      "thread": "o/r#3",
+      "repo": "o/r",
+      "queued_at": "2026-11-27T10:00:00.000Z",
+      "project": "shop"
+    }
+  ],
+  "queue_len": 1,
+  "capacity": {
+    "slots": 2,
+    "computed": 3,
+    "limited_by": "memory",
+    "override": 2,
+    "problem": "no memory figure",
+    "headroom_refusal": {
+      "reason": "disk",
+      "at": "2026-11-27T10:00:00.000Z"
+    }
+  },
+  "last_outcome": {
+    "run_id": "r-0",
+    "source": "events-a",
+    "thread": "o/r#0",
+    "repo": "o/r",
+    "outcome": "change",
+    "at": "2026-11-27T10:00:00.000Z",
+    "reason": "done",
+    "project": "shop"
+  },
+  "models": {
+    "triage": "p/a",
+    "lead": "p/b",
+    "builder": "p/c",
+    "reviewer": "p/d",
+    "explorer": "p/e"
+  },
+  "model_problem": "no-model",
+  "models_unchecked": true,
+  "budget_run_usd": 2,
+  "spend_today_usd": 1.5,
+  "spend_day": "2026-11-27",
+  "budget_day_usd": 15,
+  "reserved_usd": 0.5,
+  "unpriced_models": [
+    "p/c"
+  ],
+  "error": "the credential was refused",
+  "host_away": true,
+  "rate_limited_until": "2026-11-27T10:00:00.000Z",
+  "sources": {
+    "events-a": {
+      "state": "error",
+      "error": "sudo abox ext status events-a",
+      "auth": "app",
+      "login": "bot",
+      "repos": {
+        "o/x": "not-installed"
+      },
+      "words": {
+        "thread": "ticket",
+        "threads": "tickets"
+      }
+    }
+  },
+  "repo_host": {
+    "name": "host-a",
+    "auth": "app",
+    "state": "rate-limited",
+    "words": {
+      "change": "patch",
+      "changes": "patches",
+      "short": "patch"
+    }
+  },
+  "rate_limit_attempts": 2,
+  "rate_limit_scope": "core",
+  "trail_errors": 1,
+  "restart_owed": [
+    "abox-opencode.service"
+  ],
+  "reload": {
+    "at": "2026-11-27T10:00:00.000Z",
+    "digest": "abc",
+    "error": "reload refused: bad"
+  },
+  "waiting": "repo-host@1",
+  "warnings": [
+    "no event source is bound"
+  ],
+  "refusals": [
+    {
+      "at": "2026-11-27T10:00:00.000Z",
+      "person": "github:Bob",
+      "name": "bob",
+      "thread": "o/r#4",
+      "repo": "o/r"
+    }
+  ]
+}

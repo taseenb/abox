@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "page-op",
+  "version": "0.1.0",
+  "abox": ">=0.44.0",
+  "name": "Page and op",
+  "description": "A page on the page kit: it reads the box (ext.status) and asks the extension's own write op with a form.",
+  "icon": "icon.png",
+  "options": {
+    "note": {
+      "type": "string",
+      "default": "",
+      "description": "The note the page keeps: its op note sets it."
+    }
+  },
+  "ops": {
+    "note": {
+      "summary": "Keep a note: set the option note to the text",
+      "write": true,
+      "sets": ["note"],
+      "args": {
+        "text": { "type": "string", "description": "The note's text.", "max_len": 200 }
+      }
+    }
+  },
+  "web": { "ops": ["ext.status", "page-op.note"] }
+}

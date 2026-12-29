@@ -1,0 +1,222 @@
+# args: doctor --json
+# exit: 1
+--- stdout
+{
+  "ok": 32,
+  "warn": 5,
+  "plan": 0,
+  "fail": 4,
+  "checks": [
+    {
+      "status": "ok",
+      "name": "distribution",
+      "detail": "debian 12"
+    },
+    {
+      "status": "ok",
+      "name": "architecture",
+      "detail": "<ARCH>"
+    },
+    {
+      "status": "fail",
+      "name": "instance manifest",
+      "detail": "<ROOT>/etc/abox/instance.json is not valid abox/instance@1"
+    },
+    {
+      "status": "ok",
+      "name": "manifest drift",
+      "detail": "every recorded object exists"
+    },
+    {
+      "status": "fail",
+      "name": "service account",
+      "detail": "instance manifest has no account"
+    },
+    {
+      "status": "fail",
+      "name": "manifest",
+      "detail": "drift detected. Run sudo abox doctor --fix"
+    },
+    {
+      "status": "ok",
+      "name": "tool tree",
+      "detail": "<ROOT>/opt/abox"
+    },
+    {
+      "status": "ok",
+      "name": "abox binary",
+      "detail": "abox <VERSION>"
+    },
+    {
+      "status": "ok",
+      "name": "cli",
+      "detail": "<ROOT>/usr/local/bin/abox"
+    },
+    {
+      "status": "ok",
+      "name": "admin config",
+      "detail": "<ROOT>/home/tester/.abox/config.json"
+    },
+    {
+      "status": "ok",
+      "name": "deployed config",
+      "detail": "<ROOT>/etc/abox/config.json"
+    },
+    {
+      "status": "ok",
+      "name": "telemetry",
+      "detail": "telemetry is disabled; abox-opencode.service holds its manifest's settings"
+    },
+    {
+      "status": "ok",
+      "name": "github credential",
+      "detail": "sealed; classic token accepted (login abox-test-bot)"
+    },
+    {
+      "status": "ok",
+      "name": "token reach",
+      "detail": "the token can push only to configured repositories"
+    },
+    {
+      "status": "ok",
+      "name": "provider deepseek",
+      "detail": "key sealed (provider_deepseek)"
+    },
+    {
+      "status": "warn",
+      "name": "model price",
+      "detail": "no price for deepseek/deepseek-flash: its cost shows as $0 and no cost limit applies to it. Set providers.<id>.models.<m>.cost to give it one"
+    },
+    {
+      "status": "ok",
+      "name": "server credential",
+      "detail": "opencode_server_password sealed"
+    },
+    {
+      "status": "warn",
+      "name": "credential sealing",
+      "detail": "the key mode is not recorded. Seal a credential again with sudo abox auth set, or reinstall"
+    },
+    {
+      "status": "ok",
+      "name": "code-host login",
+      "detail": "no code-host login in the service account's home"
+    },
+    {
+      "status": "ok",
+      "name": "OpenCode",
+      "detail": "2.4.1 pinned in <ROOT>/opt/abox/opencode",
+      "harness": "opencode"
+    },
+    {
+      "status": "ok",
+      "name": "OpenCode",
+      "detail": "2.4.1 pinned in <ROOT>/opt/abox/opencode/client",
+      "harness": "opencode"
+    },
+    {
+      "status": "ok",
+      "name": "OpenCode config",
+      "detail": "<ROOT>/etc/abox/opencode (its checks pass)",
+      "harness": "opencode"
+    },
+    {
+      "status": "warn",
+      "name": "OpenCode drift",
+      "detail": "the managed config differs from the deployed config. Run sudo abox config sync",
+      "harness": "opencode"
+    },
+    {
+      "status": "ok",
+      "name": "skills store",
+      "detail": "<ROOT>/var/lib/abox/skills/store"
+    },
+    {
+      "status": "ok",
+      "name": "repositories",
+      "detail": "none are configured, so the daemon stays paused"
+    },
+    {
+      "status": "warn",
+      "name": "people",
+      "detail": "the people list is empty, so nobody can start a run. Run sudo abox people add NAME github:LOGIN to add someone"
+    },
+    {
+      "status": "ok",
+      "name": "packaged units",
+      "detail": "not installed (no extension needs one)"
+    },
+    {
+      "status": "ok",
+      "name": "unit files",
+      "detail": "installed (server, daemon, web)"
+    },
+    {
+      "status": "ok",
+      "name": "units enabled",
+      "detail": "survive reboot"
+    },
+    {
+      "status": "fail",
+      "name": "units active",
+      "detail": "not active: abox-opencode.service"
+    },
+    {
+      "status": "ok",
+      "name": "workspace helper",
+      "detail": "test mode"
+    },
+    {
+      "status": "ok",
+      "name": "admin helper",
+      "detail": "test mode"
+    },
+    {
+      "status": "warn",
+      "name": "backup",
+      "detail": "no archive in <ROOT>/var/backups/abox yet. Run sudo abox backup to take one"
+    },
+    {
+      "status": "ok",
+      "name": "OpenCode server",
+      "detail": "unit installed, live probe skipped (test mode)",
+      "harness": "opencode"
+    },
+    {
+      "status": "ok",
+      "name": "web grants",
+      "detail": "<ROOT>/etc/abox/web/grants is closed to others"
+    },
+    {
+      "status": "ok",
+      "name": "web UI",
+      "detail": "unit installed, live probe skipped (test mode)"
+    },
+    {
+      "status": "ok",
+      "name": "trails",
+      "detail": "0 MB of trails (cap 1024 MB), index 0 MB (derived, rebuildable)"
+    },
+    {
+      "status": "ok",
+      "name": "agentd",
+      "detail": "on standby (<ROOT>/etc/abox/STANDBY; the service stays up)"
+    },
+    {
+      "status": "ok",
+      "name": "firewall",
+      "detail": "the extensions, the agents and the sessions stay off the local network"
+    },
+    {
+      "status": "ok",
+      "name": "logs",
+      "detail": "<ROOT>/var/log/abox (0 file(s))"
+    },
+    {
+      "status": "ok",
+      "name": "standby",
+      "detail": "the box is on standby (<ROOT>/etc/abox/STANDBY)"
+    }
+  ]
+}
+--- stderr

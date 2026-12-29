@@ -1,0 +1,5 @@
+# args: provider test deepseek
+# exit: 0
+--- stdout
+✓ deepseek's key works
+--- stderr

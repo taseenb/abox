@@ -1,0 +1,30 @@
+{
+  "id": "mise",
+  "version": "1.1.0",
+  "name": "mise",
+  "description": "Language runtimes for the agents, chosen by each repository's own files (mise.toml, .tool-versions, .nvmrc, .python-version) and installed before the agent starts.",
+  "icon": "icon.png",
+  "files": [
+    {
+      "url": {
+        "amd64": "https://github.com/jdx/mise/releases/download/v2026.10.25/mise-v2026.10.25-linux-x64-musl",
+        "arm64": "https://github.com/jdx/mise/releases/download/v2026.10.25/mise-v2026.10.25-linux-arm64-musl"
+      },
+      "sha256": {
+        "amd64": "9ab24871281d46383d13a1ad4334fd7a707be033f08d5005c928a2db8601f34b",
+        "arm64": "561db7a5003f2c4fd89c20244d320099857ecff0d19e9438bfaa856156dec797"
+      }
+    }
+  ],
+  "data": { "dirs": ["~/.local/share/mise"] },
+  "agents": {
+    "path": ["~/.local/share/mise/shims"],
+    "env": {
+      "MISE_TRUSTED_CONFIG_PATHS": "{{agents.home}}/workspace:{{agents.home}}/work",
+      "MISE_IDIOMATIC_VERSION_FILE_ENABLE_TOOLS": "node,python,ruby,go,java,bun",
+      "MISE_HIDE_UPDATE_WARNING": "1"
+    },
+    "dirs": [".config/mise"]
+  },
+  "repo": { "prepare": ["mise install"] }
+}

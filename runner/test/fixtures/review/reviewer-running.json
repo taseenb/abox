@@ -1,0 +1,5 @@
+{"sessions":[{"id":"ses_lead","agent":"lead","parent":null},{"id":"ses_builder","agent":"builder","parent":"ses_lead"},{"id":"ses_reviewer","agent":"reviewer","parent":"ses_lead"}],
+"lead":[
+{"id":"msg_1","kind":"assistant","text":"I found the task context (issue #41): add `CONTRIBUTING.md` with exactly three sections (Setup, Test…","tools":[{"id":"call_1","name":"subagent","input":{"agent":"builder","description":"Add CONTRIBUTING.md and README link","prompt":"Work in the repository at /home/abox/workspace/acme__web (current branch agent/issue-41-0-3-1-captur…"},"output":"<subagent sessionID=\"ses_builder\" state=\"completed\">\nDone. Changes are uncommitted in the working tree.\n\n**Files …\n</subagent>","child":"ses_builder"}]},
+{"id":"msg_2","kind":"assistant","tools":[{"id":"call_2","name":"subagent","status":"running","input":{"agent":"reviewer","description":"Review CONTRIBUTING change","prompt":"Review the uncommitted working-tree diff in /home/abox/workspace/acme__web (branch agent/issue-41-0-…"}}]}
+]}

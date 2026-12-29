@@ -1,0 +1,6 @@
+[
+{"id":"ses_triage","agent":"triage","parent":null,"model":"deepseek/deepseek-flash"},
+{"id":"ses_lead","agent":"lead","parent":null,"model":"deepseek/deepseek-flash"},
+{"id":"ses_builder","agent":"builder","parent":"ses_lead","model":"deepseek/flash"},
+{"id":"ses_reviewer","agent":"reviewer","parent":"ses_lead","model":"deepseek/deepseek-flash"}
+]

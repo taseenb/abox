@@ -1,0 +1,84 @@
+{
+  "plan": {
+    "source": "/home/charlie/.abox/config.json",
+    "base_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "valid": true,
+    "problems": [],
+    "deployed": "/etc/abox/config.json",
+    "state": "identical",
+    "diff": [],
+    "repos": {
+      "added": [],
+      "removed": []
+    },
+    "projects": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "prompts": {
+      "source": "/home/charlie/.abox/prompts",
+      "present": true,
+      "changes": [
+        {
+          "op": "~",
+          "name": "run/correct",
+          "diff": [
+            "--- /etc/abox/prompts/run/correct.md",
+            "+++ /home/charlie/.abox/prompts/run/correct.md",
+            "@@ -4,3 +4,4 @@",
+            " ",
+            " The maintainers said:",
+            " {{FEEDBACK}}",
+            "+Be brief."
+          ],
+          "more": 0
+        },
+        {
+          "op": "~",
+          "name": "agent/builder",
+          "base_only": true,
+          "diff": [],
+          "more": 0
+        }
+      ],
+      "warnings": [
+        "run/build: the agent will no longer see the run's test commands: {{TESTS}}"
+      ]
+    },
+    "harness": {
+      "id": "opencode",
+      "state": "unchanged",
+      "dir": "/etc/abox/opencode",
+      "lines": [],
+      "diff": [],
+      "more": 0,
+      "problems": []
+    },
+    "units": [
+      {
+        "unit": "abox-opencode.service",
+        "action": "owed",
+        "why": [
+          "opencode.jsonc"
+        ],
+        "runs": 2
+      },
+      {
+        "unit": "abox-agentd.service",
+        "action": "reload",
+        "why": [
+          "limits.max_parallel_runs"
+        ]
+      },
+      {
+        "unit": "abox-web.service",
+        "action": "none",
+        "why": []
+      }
+    ],
+    "extensions": []
+  },
+  "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+}

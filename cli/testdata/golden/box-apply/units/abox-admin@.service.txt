@@ -1,0 +1,24 @@
+[Unit]
+Description=abox admin helper (one request)
+Documentation=file://<ROOT>/opt/abox/README.md
+
+# One request per instance: an operation from the CLI's fixed catalog (pause, resume, stop, retry...), as root. Its
+# narrowness is the catalog, not a sandbox: it never runs a command line built from text, takes a path from a request,
+# returns a sealed value or reads a second request. It reads the caller's /proc/PID/cgroup, so the process table stays
+# visible to it.
+[Service]
+Type=simple
+ExecStart=<ROOT>/opt/abox/bin/abox admin serve
+SyslogIdentifier=admin-helper
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+# Only a backstop above the longest operation's own timeout (repos.add, 26 minutes), so the operation's own end is
+# audited.
+RuntimeMaxSec=1800
+# apt and git run here (ext.add, repos.add): twice the largest measured peak, in 128 MiB steps. The doctor checks this
+# line (box.AdminMemoryMax); a larger apt package raises it with a drop-in.
+MemoryMax=640M
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes

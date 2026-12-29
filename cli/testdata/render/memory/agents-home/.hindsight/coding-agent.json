@@ -1,0 +1,14 @@
+{
+  "serverMode": "self-hosted",
+  "apiUrl": "http://127.0.0.1:8888",
+  "optInOnly": true,
+  "optInPaths": [
+    "<ROOT>/home/abox-agent/workspace/o__r"
+  ],
+  "autoUpdate": false,
+  "harnesses": {
+    "opencode": {
+      "disabled": false
+    }
+  }
+}

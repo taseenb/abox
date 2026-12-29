@@ -1,0 +1,5 @@
+# args: provider test
+# exit: 0
+--- stdout
+! no model is configured, so there is no provider key to test. Run sudo abox model set default <provider/model> to set one
+--- stderr

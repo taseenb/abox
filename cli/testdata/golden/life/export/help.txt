@@ -1,0 +1,18 @@
+# as uninstall/help
+# args: export --help
+# exit: 0
+--- stdout
+usage: abox export [options]
+
+export the configuration without its secrets
+
+Writes abox-export.json (mode 0600) into a folder on the box: your config.json and the instance
+manifest, with the secrets' names but never their values.
+
+examples:
+  sudo abox export --dir /root/abox-export
+
+options:
+  --dir DIR      write abox-export.json into DIR
+  -v, --verbose  print more detail (files, checks, restarts)
+  -h, --help     show this help

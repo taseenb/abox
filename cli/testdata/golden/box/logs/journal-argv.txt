@@ -1,0 +1,1 @@
+journalctl -u abox-opencode.service -u abox-agentd.service -u abox-web.service -n 7 --no-pager

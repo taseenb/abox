@@ -1,0 +1,6 @@
+# args: CREDENTIALS_DIRECTORY=<CREDS> cred-probe llm --credential provider_deepseek --base-url https://api.deepseek.com --model deepseek-flash
+# exit: 0
+--- stdout
+llm: WARNING model deepseek-flash: the provider refused a test request for lack of balance (HTTP 429: Insufficient balance for key ***). Runs on this model are blocked until the account has credit.
+llm: ok (deepseek-flash)
+--- stderr

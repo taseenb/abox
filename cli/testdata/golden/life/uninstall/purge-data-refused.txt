@@ -1,0 +1,15 @@
+# as uninstall/help
+# args: uninstall --purge-data
+# exit: 1
+--- stdout
+Uninstall plan
+  remove  the accounts abox, abox-agent, abox-dev and abox-web, with their homes
+  remove  the extensions docker, github, hindsight and opencode
+  remove  the tool tree <ROOT>/opt/abox, the configuration <ROOT>/etc/abox and abox's 25 units
+  remove  the credentials abox sealed, but those kept with an extension's data
+  remove  the extensions' data and their credentials
+  keep    the logs <ROOT>/var/log/abox
+  keep    the admin's configuration <ROOT>/home/tester/.abox
+  keep    the packages abox installed: apt-transport-https, ca-certificates, curl, git, gnupg, libatomic1, nftables and rsync
+--- stderr
+abox: --purge-data deletes the extensions' data, the backups and the upgrade snapshots. Run the command again with --yes to confirm

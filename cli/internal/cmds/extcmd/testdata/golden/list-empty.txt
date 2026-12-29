@@ -1,0 +1,9 @@
+ID           VERSION  STATE      ORIGIN   RISK             PROVIDES               NAME
+claude-code  1.8.0    available  abox     elevated         agent-harness@1        Claude
+docker       1.3.0    available  abox     root-equivalent  -                      Docker
+github       1.11.0   available  abox     elevated         repo-host@1,trigger@1  GitHub
+hindsight    2.3.0    available  abox     root-equivalent  memory@1               Memory (requires docker)
+mise         1.1.0    available  abox     elevated         -                      mise
+opencode     1.10.0   available  abox     elevated         agent-harness@1        OpenCode
+
+Run sudo abox ext add ID to add one.

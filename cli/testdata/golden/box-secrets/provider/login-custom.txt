@@ -1,0 +1,6 @@
+# args: provider login myprov --secret-file <ROOT>/secret/providers.env
+# exit: 0
+--- stdout
+✓ myprov's key sealed, not tested
+! no model uses myprov yet. Run sudo abox model set default <provider/model> to set one
+--- stderr

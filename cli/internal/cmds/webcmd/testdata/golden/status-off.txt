@@ -1,0 +1,8 @@
+abox web: prod
+
+  Tunnel      none open
+  Open one    abox -b prod web
+
+  Unit:       abox-web.service   inactive   disabled
+  Listening:  nothing answers on prod's 127.0.0.1:50000
+  Choice:     off (abox -b prod web enable)

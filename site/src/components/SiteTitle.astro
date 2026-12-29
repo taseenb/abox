@@ -1,0 +1,8 @@
+---
+// The logo goes to abox's website, the site's other part ("/", which `abox docs` sends back here), and "Docs" beside it to
+// the docs' home.
+import Default from "@astrojs/starlight/components/SiteTitle.astro";
+import { BASE } from "../base.mjs";
+Astro.locals.starlightRoute.siteTitleHref = "/";
+---
+<div class="abox-title"><Default /><a href={`${BASE}/`}>Docs</a></div>

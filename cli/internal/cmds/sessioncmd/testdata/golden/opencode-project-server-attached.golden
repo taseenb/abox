@@ -1,0 +1,131 @@
+# the verb's result: <nil>
+
+## command 1
+systemctl
+  show
+  --timestamp=unix
+  -p ActiveState
+  -p ActiveEnterTimestamp
+  abox-dev-opencode.service
+unit environment (sorted):
+process environment (sorted):
+
+## command 2
+systemctl
+  list-units
+  --type=service
+  --state=active
+  --plain
+  --no-legend
+  abox-dev-session-opencode-*.service
+unit environment (sorted):
+process environment (sorted):
+
+## command 3
+systemctl
+  show
+  --timestamp=unix
+  -p ActiveState
+  -p ActiveEnterTimestamp
+  abox-dev-opencode-idle.timer
+unit environment (sorted):
+process environment (sorted):
+
+## command 4
+getent
+  passwd
+  abox-web
+unit environment (sorted):
+process environment (sorted):
+
+## command 5
+getent
+  group
+  abox-web
+unit environment (sorted):
+process environment (sorted):
+
+## command 6
+systemd-run
+  --unit=abox-dev-session-opencode-<SUFFIX>.service
+  --pty
+  --quiet
+  --collect
+  --uid=abox-dev
+  --gid=abox-dev
+  --working-directory=<ROOT>/home/abox-dev/work/project.shop
+  -p ProtectSystem=strict
+  -p ProtectHome=read-only
+  -p ReadWritePaths=<ROOT>/home/abox-dev
+  -p InaccessiblePaths=-/home/abox-agent
+  -p InaccessiblePaths=-/home/abox
+  -p NoNewPrivileges=yes
+  -p PrivateTmp=yes
+  -p PrivateDevices=yes
+  -p ProtectKernelTunables=yes
+  -p ProtectKernelModules=yes
+  -p ProtectControlGroups=yes
+  -p ProtectProc=invisible
+  -p RestrictSUIDSGID=yes
+  -p RestrictRealtime=yes
+  -p LockPersonality=yes
+  -p RestrictNamespaces=yes
+  -p SystemCallArchitectures=native
+  -p CapabilityBoundingSet=
+  -p AmbientCapabilities=
+  -p RemoveIPC=yes
+  -p RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+  -p TemporaryFileSystem=<ROOT>/run/credentials:ro
+  -p BindReadOnlyPaths=-<ROOT>/run/credentials/abox-dev-session-opencode-<SUFFIX>.service
+  -p ExecStopPost=+/bin/rm -f <ROOT>/run/abox-sessions/abox-dev-session-opencode-<SUFFIX>.service.json
+  -p LoadCredential=opencode_server_password:<ROOT>/run/abox/dev-opencode/password
+  -E HOME=<ROOT>/home/abox-dev
+  -E USER=abox-dev
+  -E PATH=/usr/bin:/bin
+  -E ABOX_EXAMPLE=on
+  -E ABOX_TREE=<ROOT>/opt/abox
+  -E ABOX_DEV_SERVER_URL=http://127.0.0.1:49384
+  -E OPENCODE_DISABLE_AUTOUPDATE=1
+  -E TERM=xterm-256color
+  -E LANG=C.UTF-8
+  --
+  <ROOT>/opt/abox/extensions/opencode/bin/opencode-tui-wrapper
+  <ROOT>/home/abox-dev/work/project.shop
+unit environment (sorted):
+  ABOX_DEV_SERVER_URL=http://127.0.0.1:49384
+  ABOX_EXAMPLE=on
+  ABOX_TREE=<ROOT>/opt/abox
+  HOME=<ROOT>/home/abox-dev
+  LANG=C.UTF-8
+  OPENCODE_DISABLE_AUTOUPDATE=1
+  PATH=/usr/bin:/bin
+  TERM=xterm-256color
+  USER=abox-dev
+process environment (sorted):
+
+## command 7
+id
+  -un
+unit environment (sorted):
+process environment (sorted):
+
+## the port check (dial)
+  127.0.0.1:49384
+
+## the port check (owners)
+  127.0.0.1:49384
+
+## the server's stats requests
+  GET http://127.0.0.1:49384/api/experimental/session/stats?from=%3CFROM%3A+the+TUI%27s+start+in+ms%3E&to=%3CTO%3A+its+end+in+ms%2C+plus+1%3E&tools=none (basic auth opencode:<PASSWORD>)
+
+## the server's warnings
+  the OpenCode server keeps its earlier configuration while another session is attached to it. Open a session again when no other is open to use the new one
+
+## the files
+  drwx------ <ROOT>/run/abox/dev-opencode
+  -rw------- <ROOT>/run/abox/dev-opencode/attached "1794312000\n"
+  -rw------- <ROOT>/run/abox/dev-opencode/password <PASSWORD> (64 bytes, hex true)
+
+## printed
+  This session cost $1.50.
+  Continue with abox opencode shop -c

@@ -1,0 +1,11 @@
+# args: history
+# exit: 0
+--- stdout
+TIME (UTC)        REPO#ISSUE                      TRIGGER         OUTCOME             PR      DURATION  COST      REVIEW            HARNESS       MODELS
+2020-11-01 10:00  o/a#3                           alice           delivered           #34     4m12s     $0.31     2/changes_requested  -             deepseek/deepseek-flash,deepseek/deepseek-pro,deepseek/flash
+2020-11-01 11:00  o/b#8                           bob             blocked             -       9s        $0.05     -                 opencode      -
+2020-11-01 12:00  o/a#3                           alice           fix: released       -       30s       -         -                 claude-code   -
+2020-11-01 13:00  o/c#12                          carol           no_changes          -       1h02m     $0.0040   -                 -             -
+2020-11-01 15:00  o/z#1                           -               delivered           -       0s        -         -                 -             -
+2020-11-01 15:00  o/a#4                           -               finished            #6      1s        $12.50    -                 -             -
+--- stderr

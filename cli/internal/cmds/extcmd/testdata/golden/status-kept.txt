@@ -1,0 +1,6 @@
+docker 1.0.0: installed
+  the agents' unit docker.service: unknown. Run sudo abox ext status to see it
+  left on the box: ~/.config/docker, the subordinate ids of abox-agent (a removal leaves them)
+hindsight 1.0.0: removed. Run sudo abox ext purge hindsight to delete what it keeps
+  kept: data /var/lib/hindsight, image docker.io/pgvector/pgvector:pg18, credential hindsight_db
+  left on the box: /var/log/hindsight (a purge leaves them)

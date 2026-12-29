@@ -1,0 +1,7 @@
+# args: config sync --yes
+# exit: 0
+--- stdout
+✓ Applied · nothing to restart
+config: <ROOT>/two/home/tester/.abox and the box are in sync
+--- stderr
+abox: warning: no model is configured, so nothing will start work. Set one with sudo abox model set default <provider/model>

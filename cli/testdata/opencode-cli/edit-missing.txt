@@ -1,0 +1,8 @@
+$ abox opencode files edit command nope
+exit 1
+config sync: false
+editor: []
+questions: []
+--- stdout
+--- stderr
+abox: you have no command nope. Run abox opencode files new command nope to add it

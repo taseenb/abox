@@ -1,0 +1,24 @@
+# args: provider login anthropic --secret-file <WORK>/keys/providers.env --no-test
+# exit: 0
+--- stdout
+✓ anthropic's key sealed, not tested
+✓ Applied · agentd restarted
+--- stderr
+--- calls
+systemctl daemon-reload
+systemctl enable abox-firewall.service
+systemctl reload-or-restart abox-firewall.service
+systemctl --version
+systemctl daemon-reload
+systemctl enable abox-claude-code-agent-harness-1.socket
+systemctl start abox-claude-code-agent-harness-1.socket
+systemctl is-active --quiet abox-claude-code.service
+systemctl daemon-reload
+systemctl enable --now abox-workspace.socket
+systemctl daemon-reload
+systemctl enable --now abox-backup.timer
+systemctl enable --now abox-restart-owed.path
+systemctl is-active --quiet abox-claude-code.service
+systemctl daemon-reload
+systemctl enable abox-agentd.service
+systemctl restart abox-agentd.service

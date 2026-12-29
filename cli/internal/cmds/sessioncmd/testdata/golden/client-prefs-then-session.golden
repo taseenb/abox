@@ -1,0 +1,208 @@
+
+## command 1
+git
+  config
+  --get
+  user.name
+unit environment (sorted):
+process environment (sorted):
+
+## command 2
+git
+  config
+  --get
+  user.email
+unit environment (sorted):
+process environment (sorted):
+
+## command 3
+ssh
+  -o
+  ConnectTimeout=15
+  -o
+  ServerAliveInterval=15
+  -o
+  ServerAliveCountMax=3
+  -o
+  ControlMaster=auto
+  -o
+  ControlPersist=60
+  -o
+  ControlPath=<RUNTIME>/<MUX>
+  -T
+  --
+  admin@box.example.com
+  sh -c 'command -v sudo >/dev/null 2>&1 || exit 96; if ! sudo -n true 2>/dev/null; then l=$(LC_ALL=C sudo -n -ll abox "$@" 2>/dev/null </dev/null) || exit 97; if printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:.*!authenticate'\''; then :; elif printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:\|^Sudoers entry'\''; then exit 97; else printf '\''%s\n--abox-sudo-listing--\n'\'' "$l"; LC_ALL=C sudo -n -ll 2>/dev/null </dev/null; exit 98; fi; fi' sh admin op session.prefs
+unit environment (sorted):
+process environment (sorted):
+
+## command 4
+ssh
+  -o
+  ConnectTimeout=15
+  -o
+  ServerAliveInterval=15
+  -o
+  ServerAliveCountMax=3
+  -o
+  ControlMaster=auto
+  -o
+  ControlPersist=60
+  -o
+  ControlPath=<RUNTIME>/<MUX>
+  -T
+  --
+  admin@box.example.com
+  sh -c 'command -v sudo >/dev/null 2>&1 || exit 96; if ! sudo -n true 2>/dev/null; then l=$(LC_ALL=C sudo -n -ll abox "$@" 2>/dev/null </dev/null) || exit 97; if printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:.*!authenticate'\''; then :; elif printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:\|^Sudoers entry'\''; then exit 97; else exit 98; fi; fi; exec sudo -n abox "$@"' sh admin op session.prefs
+unit environment (sorted):
+process environment (sorted):
+
+## command 5
+ssh
+  -o
+  ConnectTimeout=15
+  -o
+  ServerAliveInterval=15
+  -o
+  ServerAliveCountMax=3
+  -o
+  ControlMaster=auto
+  -o
+  ControlPersist=60
+  -o
+  ControlPath=<RUNTIME>/<MUX>
+  -T
+  --
+  admin@box.example.com
+  sh -c 'command -v sudo >/dev/null 2>&1 || exit 96; if ! sudo -n true 2>/dev/null; then l=$(LC_ALL=C sudo -n -ll abox "$@" 2>/dev/null </dev/null) || exit 97; if printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:.*!authenticate'\''; then :; elif printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:\|^Sudoers entry'\''; then exit 97; else printf '\''%s\n--abox-sudo-listing--\n'\'' "$l"; LC_ALL=C sudo -n -ll 2>/dev/null </dev/null; exit 98; fi; fi' sh --client-box=prod session open acme/web --harness opencode -- -c
+unit environment (sorted):
+process environment (sorted):
+
+## command 6
+ssh
+  -o
+  ConnectTimeout=15
+  -o
+  ServerAliveInterval=15
+  -o
+  ServerAliveCountMax=3
+  -o
+  ControlMaster=auto
+  -o
+  ControlPersist=60
+  -o
+  ControlPath=<RUNTIME>/<MUX>
+  -o
+  LogLevel=ERROR
+  -t
+  --
+  admin@box.example.com
+  sudo abox --client-box=prod session open acme/web --harness opencode -- -c
+unit environment (sorted):
+process environment (sorted):
+
+## command 7
+git
+  config
+  --get
+  user.name
+unit environment (sorted):
+process environment (sorted):
+
+## command 8
+git
+  config
+  --get
+  user.email
+unit environment (sorted):
+process environment (sorted):
+
+## command 9
+ssh
+  -o
+  ConnectTimeout=15
+  -o
+  ServerAliveInterval=15
+  -o
+  ServerAliveCountMax=3
+  -o
+  ControlMaster=auto
+  -o
+  ControlPersist=60
+  -o
+  ControlPath=<RUNTIME>/<MUX>
+  -T
+  --
+  admin@box.example.com
+  sh -c 'command -v sudo >/dev/null 2>&1 || exit 96; if ! sudo -n true 2>/dev/null; then l=$(LC_ALL=C sudo -n -ll abox "$@" 2>/dev/null </dev/null) || exit 97; if printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:.*!authenticate'\''; then :; elif printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:\|^Sudoers entry'\''; then exit 97; else printf '\''%s\n--abox-sudo-listing--\n'\'' "$l"; LC_ALL=C sudo -n -ll 2>/dev/null </dev/null; exit 98; fi; fi' sh admin op session.prefs
+unit environment (sorted):
+process environment (sorted):
+
+## command 10
+ssh
+  -o
+  ConnectTimeout=15
+  -o
+  ServerAliveInterval=15
+  -o
+  ServerAliveCountMax=3
+  -o
+  ControlMaster=auto
+  -o
+  ControlPersist=60
+  -o
+  ControlPath=<RUNTIME>/<MUX>
+  -T
+  --
+  admin@box.example.com
+  sh -c 'command -v sudo >/dev/null 2>&1 || exit 96; if ! sudo -n true 2>/dev/null; then l=$(LC_ALL=C sudo -n -ll abox "$@" 2>/dev/null </dev/null) || exit 97; if printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:.*!authenticate'\''; then :; elif printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:\|^Sudoers entry'\''; then exit 97; else exit 98; fi; fi; exec sudo -n abox "$@"' sh admin op session.prefs
+unit environment (sorted):
+process environment (sorted):
+
+## command 11
+ssh
+  -o
+  ConnectTimeout=15
+  -o
+  ServerAliveInterval=15
+  -o
+  ServerAliveCountMax=3
+  -o
+  ControlMaster=auto
+  -o
+  ControlPersist=60
+  -o
+  ControlPath=<RUNTIME>/<MUX>
+  -T
+  --
+  admin@box.example.com
+  sh -c 'command -v sudo >/dev/null 2>&1 || exit 96; if ! sudo -n true 2>/dev/null; then l=$(LC_ALL=C sudo -n -ll abox "$@" 2>/dev/null </dev/null) || exit 97; if printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:.*!authenticate'\''; then :; elif printf '\''%s\n'\'' "$l" | grep -q '\''^[[:space:]]*Options:\|^Sudoers entry'\''; then exit 97; else printf '\''%s\n--abox-sudo-listing--\n'\'' "$l"; LC_ALL=C sudo -n -ll 2>/dev/null </dev/null; exit 98; fi; fi' sh --client-box=prod session open shop --harness claude-code
+unit environment (sorted):
+process environment (sorted):
+
+## command 12
+ssh
+  -o
+  ConnectTimeout=15
+  -o
+  ServerAliveInterval=15
+  -o
+  ServerAliveCountMax=3
+  -o
+  ControlMaster=auto
+  -o
+  ControlPersist=60
+  -o
+  ControlPath=<RUNTIME>/<MUX>
+  -o
+  LogLevel=ERROR
+  -t
+  --
+  admin@box.example.com
+  sudo abox --client-box=prod session open shop --harness claude-code
+unit environment (sorted):
+process environment (sorted):
+
+## session.prefs's standard input
+  {"git_name":"Ada Lovelace","git_email":"ada@example.com","files":{".config/opencode/tui.json":"eyJ0aGVtZSI6InRva3lvbmlnaHQifQ=="}}
+  {"git_name":"Ada Lovelace","git_email":"ada@example.com"}

@@ -1,0 +1,77 @@
+## /etc/abox/opencode-admin
+agents/
+agents/docs-writer.md -r--r--r--
+commands/
+commands/deploy.md -r--r--r--
+opencode.jsonc -r--r--r--
+plugins/
+plugins/notify.js -r--r--r--
+## /etc/abox/opencode
+AGENTS.md -r--r--r--
+agents/
+agents/ask.md -r--r--r--
+agents/builder.md -r--r--r--
+agents/docs-writer.md -r--r--r--
+agents/explorer.md -r--r--r--
+agents/lead.md -r--r--r--
+agents/reviewer.md -r--r--r--
+agents/triage.md -r--r--r--
+ask/
+ask/agents/
+ask/agents/ask.md -r--r--r--
+ask/opencode.jsonc -r--r--r--
+commands/
+commands/deploy.md -r--r--r--
+plugins/
+plugins/abox-repo-env.js -r--r--r--
+plugins/notify.js -r--r--r--
+session/
+session/AGENTS.md -r--r--r--
+session/agents/
+session/agents/docs-writer.md -r--r--r--
+session/commands/
+session/commands/deploy.md -r--r--r--
+session/opencode.jsonc -r--r--r--
+session/plugins/
+session/plugins/abox-repo-env.js -r--r--r--
+session/plugins/notify.js -r--r--r--
+## opencode.jsonc (instructions, skills, plugins, mcp)
+{
+  "instructions": [
+    "<ROOT>/etc/abox/opencode/AGENTS.md",
+    "<ROOT>/etc/abox/opencode-admin/agents/docs-writer.md",
+    "https://example.com/style.md"
+  ],
+  "skills": [
+    "<ROOT>/home/abox-agent/.agents/skills"
+  ],
+  "plugins": [
+    "<ROOT>/home/abox-agent/.hindsight/coding-agents"
+  ],
+  "mcp": {
+    "servers": {
+      "abox": {
+        "type": "local",
+        "command": [
+          "/usr/bin/env",
+          "-u",
+          "DEEPSEEK_API_KEY",
+          "<ROOT>/opt/abox/node/current/bin/node",
+          "<ROOT>/home/abox-agent/.abox/mcp/abox/abox-mcp.ts"
+        ]
+      },
+      "files": {
+        "type": "local",
+        "command": [
+          "npx",
+          "files-mcp"
+        ]
+      }
+    },
+    "timeout": {
+      "startup": 60000,
+      "catalog": 60000,
+      "execution": 600000
+    }
+  }
+}

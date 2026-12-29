@@ -1,0 +1,17 @@
+$ abox opencode files list
+exit 0
+config sync: false
+editor: []
+questions: []
+--- stdout
+KIND     NAME                 ORIGIN     STATE
+agent    builder              abox       -
+agent    lead                 abox       -
+agent    docs                 you        applied
+command  review               you        not applied (new)
+command  ship                 you        not applied (changed)
+mcp      docs                 you        not applied (new)
+plugin   abox-repo-env        abox       -
+plugin   hindsight-opencode2  hindsight  -
+plugin   old                  you        not applied (removed)
+--- stderr

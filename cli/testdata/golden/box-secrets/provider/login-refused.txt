@@ -1,0 +1,9 @@
+# args: provider login deepseek --secret-file <ROOT>/secret/providers.env
+# exit: 1
+--- stdout
+✗ deepseek's key failed its test
+--- stderr
+abox: warning: the new provider_deepseek failed its test, so the previous credential is still active
+abox: the new key for provider deepseek failed its test. The previous key is still active
+Details:
+llm: provider returned HTTP none

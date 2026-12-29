@@ -1,0 +1,5 @@
+# args: web
+# exit: 1
+--- stdout
+--- stderr
+abox: the web UI is turned off. Run sudo abox web enable

@@ -1,0 +1,17 @@
+abox
+Copyright 2026 taseenb
+
+Licensed under the Apache License, Version 2.0 (LICENSE).
+
+abox carries the work of others, each under its own licence:
+
+- The Go modules built into the abox binary: cli/THIRD_PARTY_LICENSES.txt.
+- The packages and fonts in the built web UI, which a release holds: web/dist/THIRD_PARTY_LICENSES.txt. The template it began from: web/THIRD_PARTY.md.
+- The fonts Geist and Geist Mono, SIL Open Font License 1.1: the texts are beside the fonts, in brand/fonts/ and, in
+  a release, in cli/internal/cmds/webcmd/allpage/.
+- The secret scan's rules, derived from Titus, Nosey Parker and Kingfisher, Apache License 2.0: cli/internal/secret/rules.LICENSE
+  and rules.NOTICE.
+- The Public Suffix List, Mozilla Public License 2.0: cli/internal/box/public_suffix_list.dat, unmodified, with its notice at the top.
+- A test's copy of a function of @vectorize-io/hindsight-coding-agents, MIT (its text is in THIRD_PARTY_ART.txt):
+  project-banks.ts in runner/test/, extensions/claude-code/test/ and extensions/opencode/test/.
+- The marks of GitHub, OpenCode, mise and Hindsight, and the icons from Octicons, Lucide and Feather: THIRD_PARTY_ART.txt.

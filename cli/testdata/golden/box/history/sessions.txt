@@ -1,0 +1,8 @@
+# args: history
+# exit: 0
+--- stdout
+TIME (UTC)        REPO#ISSUE                      TRIGGER         OUTCOME             PR      DURATION  COST      REVIEW            HARNESS       MODELS
+2020-11-01 10:00  o/a#1                           -               delivered           -       1m00s     -         -                 -             o/m
+2020-11-01 11:00  o/b#2                           -               delivered           -       1m00s     -         -                 -             p/q
+2020-11-01 12:00  o/c#3                           -               delivered           -       1m00s     -         -                 -             -
+--- stderr

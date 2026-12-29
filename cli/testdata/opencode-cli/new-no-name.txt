@@ -1,0 +1,9 @@
+$ abox opencode files new agent
+exit 2
+config sync: false
+editor: []
+questions: []
+--- stdout
+--- stderr
+abox: opencode files new takes agent|command|plugin NAME
+usage: abox harness files [options] [list|new|edit|remove] [KIND] [NAME]

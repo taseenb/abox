@@ -1,0 +1,20 @@
+## a dry run writes nothing: a live daemon's status.json survives it
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"runs":[{"phase":"building","thread":"o/r#1"}],"state":"running"}
+
+## D1: --dry-run --thread N shows what a bare mention would do and writes nothing
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S null
+
+## D2: --dry-run lists the mentions that are waiting, with what each would do, and changes nothing
+same as: D1: --dry-run --thread N shows what a bare mention would do and writes nothing
+
+## D4: --dry-run says a mention that would start work is refused once the daily budget is spent
+same as: D1: --dry-run --thread N shows what a bare mention would do and writes nothing
+
+## D3: --dry-run for a repo the daemon has not seen says the first poll starts from now
+same as: D1: --dry-run --thread N shows what a bare mention would do and writes nothing
+
+## D5: --dry-run --thread takes a thread id of any shape: the source's context names it, agentd adds no shape
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":"--thread takes a thread id as its source names it (owner/name#7), got \"o/r#1\nx\"","state":"error"}

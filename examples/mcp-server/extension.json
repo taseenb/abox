@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "mcp-server",
+  "version": "0.1.0",
+  "abox": ">=0.44.0",
+  "name": "MCP server",
+  "description": "An MCP server (stdio) for the agents, in plain Node: one tool, greet. Each harness places it in its own configuration.",
+  "icon": "icon.png",
+  "options": {
+    "greeting": {
+      "type": "string",
+      "format": "non-empty",
+      "default": "Hello",
+      "description": "What the tool greet says before the name."
+    }
+  },
+  "agents": {
+    "mcp_servers": {
+      "mcp-server": {
+        "run": "mcp/server.ts",
+        "env": { "GREETING": "{{options.greeting}}" }
+      }
+    }
+  }
+}

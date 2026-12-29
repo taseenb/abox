@@ -1,0 +1,2 @@
+| `tsconfig.json`, `package.json`, `abox-ext.d.ts` | for checking the TypeScript's types on your machine (`abox-ext.d.ts`: `abox ext types --for . --out abox-ext.d.ts`, again after a change to `extension.json`); the box never runs npm |
+| `extension.schema.json` | the manifest's JSON Schema (`abox ext schema`), so an editor checks it as you type |

@@ -1,0 +1,26 @@
+#!/bin/sh
+# The workspace helper's entry point: the ExecStart of abox-workspace@.service, one instance per connection on
+# abox-workspace.socket, as the agents' account. No credential reaches it.
+set -eu
+
+ABOX_TREE="${ABOX_TREE:-/opt/abox}"
+TSX="${TSX_BIN:-$ABOX_TREE/runner/node_modules/.bin/tsx}"
+ENTRY="${ABOX_WORKSPACE_ENTRY:-$ABOX_TREE/runner/src/workspaced.ts}"
+
+PATH="$ABOX_TREE/node/current/bin:$PATH"
+export PATH
+
+# Defence in depth for a manual run (the unit sets these too)
+DO_NOT_TRACK=1
+DISABLE_TELEMETRY=1
+DISABLE_ERROR_REPORTING=1
+OTEL_SDK_DISABLED=true
+OPENCODE_DISABLE_AUTOUPDATE=1
+OPENCODE_DISABLE_MODELS_FETCH=1
+OPENCODE_DISABLE_PROJECT_CONFIG=1
+export DO_NOT_TRACK DISABLE_TELEMETRY DISABLE_ERROR_REPORTING OTEL_SDK_DISABLED
+export OPENCODE_DISABLE_AUTOUPDATE OPENCODE_DISABLE_MODELS_FETCH OPENCODE_DISABLE_PROJECT_CONFIG
+
+[ -x "$TSX" ] || { echo "missing tsx at $TSX" >&2; exit 1; }
+
+exec "$TSX" "$ENTRY"

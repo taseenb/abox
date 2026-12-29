@@ -1,0 +1,92 @@
+#!/bin/sh
+# Test stub for the GitHub CLI; it never prints a token.
+printf 'gh %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+
+if [ "${1:-}" = "--version" ]; then
+  echo "gh version 2.63.2 (test)"
+  exit 0
+fi
+
+# Real gh has no "gh" subcommand: a duplicated "gh" must fail here instead of being masked by the loose " repo clone "
+# match below.
+if [ "${1:-}" = "gh" ]; then
+  echo 'unknown command "gh" for "gh"' >&2
+  exit 1
+fi
+
+case " $* " in
+  *" api -i user "*)
+    if [ "${GH_UNAUTHORIZED:-0}" = "1" ]; then
+      reject=1
+      if [ "${GH_UNAUTHORIZED_ONCE:-0}" = "1" ] && [ -n "${TEST_LOG:-}" ]; then
+        marker="$TEST_LOG.gh-rejected"
+        if [ -e "$marker" ]; then
+          reject=0
+        else
+          : > "$marker"
+        fi
+      fi
+      if [ "$reject" = "1" ]; then
+        echo "gh: Bad credentials (HTTP 401)" >&2
+        exit 1
+      fi
+    fi
+    printf 'HTTP/2.0 200 OK\n'
+    printf 'X-Oauth-Scopes: %s\n' "${GH_SCOPES:-read:org, repo, workflow}"
+    [ -z "${GH_TOKEN_EXPIRES:-}" ] || printf 'Github-Authentication-Token-Expiration: %s\n' "$GH_TOKEN_EXPIRES"
+    printf 'Content-Type: application/json\n\n'
+    printf '{"login":"%s"}\n' "${GH_LOGIN:-abox-test-bot}"
+    ;;
+  *" api user/repos?"*)
+    [ "${GH_USER_REPOS_FAIL:-0}" = "1" ] && { echo "gh: Resource not accessible by personal access token (HTTP 403)" >&2; exit 1; }
+    printf '%s\n' "${GH_USER_REPOS:-}"
+    ;;
+  *" api user --jq .login "*)
+    printf '%s\n' "${GH_LOGIN:-abox-test-bot}"
+    ;;
+  *" api repos/"*" --jq .owner.login "*)
+    printf '%s\n' "${GH_REPO_OWNER:-some-other-owner}"
+    ;;
+  *" api repos/"*"--jq .default_branch"*)
+    if [ "${GH_REPO_404:-0}" = "1" ]; then
+      printf '[{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/repos#get-a-repository","status":"404"}]\n'
+      echo "gh: Not Found (HTTP 404)" >&2
+      exit 1
+    fi
+    echo "${GH_DEFAULT_BRANCH:-main}"
+    ;;
+  *" api repos/"*)
+    printf '{"full_name":"o/r","default_branch":"%s","private":false}\n' "${GH_DEFAULT_BRANCH:-main}"
+    ;;
+  *" repo clone "*)
+    dest=""
+    prev=""
+    for arg in "$@"; do
+      if [ "$prev" = "clone" ]; then
+        slug=$arg
+      elif [ "$arg" = "--" ]; then
+        break
+      elif [ -n "${slug:-}" ]; then
+        dest=$arg
+        break
+      fi
+      prev=$arg
+    done
+    [ -n "$dest" ] || { echo "gh repo clone: no destination (args: $*)" >&2; exit 2; }
+    case " $* " in
+      *" --bare "*) mkdir -p "$dest" && printf 'ref: refs/heads/main\n' > "$dest/HEAD" ;;
+      *) mkdir -p "$dest/.git" ;;
+    esac
+    ;;
+  *" issue list "*)
+    printf '%s\n' "${GH_ISSUES:-[]}"
+    ;;
+  *" label list "*)
+    printf '%s\n' "${GH_LABELS:-[]}"
+    ;;
+  *" auth status "*)
+    echo "Logged in to github.com account ${GH_LOGIN:-abox-test-bot}"
+    ;;
+  *) exit 0 ;;
+esac
+exit 0

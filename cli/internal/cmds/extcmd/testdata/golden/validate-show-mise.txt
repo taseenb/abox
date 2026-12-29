@@ -1,0 +1,29 @@
+ok mise 1.1.0 <DIGEST>
+note: whether its id is one of abox's own extensions': checked when it is added
+== risk ========================================================
+elevated
+  a download: /opt/abox/tools/mise/cbfbfa0185c3/mise, pinned by its sha256 (elevated)
+== the consent that abox ext add shows, without a plan =========
+Outside extension mise 1.1.0: mise
+         Language runtimes for the agents, chosen by each repository's own files (mise.toml, .tool-versions, .nvmrc, .python-version) and installed before the agent starts.
+Source   folder ../../../../extensions/mise
+Tree     <DIGEST> (2 files, 15 KiB)
+Icon     icon.png (256 × 256, 14 KiB)
+Risk     elevated
+         a download: /opt/abox/tools/mise/cbfbfa0185c3/mise, pinned by its sha256
+As root  files: /opt/abox/tools/mise/cbfbfa0185c3/mise (downloaded, pinned by its sha256)
+         data: ~/.local/share/mise  (kept on remove; purge deletes it)
+Agents   PATH +/opt/abox/tools/mise/cbfbfa0185c3 +~/.local/share/mise/shims; variables MISE_HIDE_UPDATE_WARNING=1, MISE_IDIOMATIC_VERSION_FILE_ENABLE_TOOLS=node,python,ruby,go,java,bun, MISE_TRUSTED_CONFIG_PATHS={{agents.home}}/workspace:{{agents.home}}/work
+         folders: .config/mise
+         prepare in every repository: mise install
+This is code from outside abox. abox limits where it writes and what it can read; it cannot judge what it does.
+Inside its sandbox it can still read the rest of the system.
+== the page ====================================================
+none (no web/index.html, page.ts or page.js)
+== defaults: the box values this output assumes ================
+  the release tree /opt/abox (its Node, {{node}})
+  the extension's folder /var/lib/abox/extensions/mise/tree (an outside extension's, {{ext.dir}})
+  the agents' account: uid 1001, home /home/abox-agents
+  the credential store /etc/credstore.encrypted, every credential sealed
+  the options at their defaults
+  systemd 257 (PrivatePIDs=)

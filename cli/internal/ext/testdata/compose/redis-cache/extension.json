@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../../testdata/extension.schema.json",
+  "id": "redis-cache",
+  "version": "1.0.0",
+  "name": "Redis cache",
+  "description": "A Redis cache for the agents, on the box's loopback.",
+  "icon": "icon.png",
+  "options": {
+    "port": { "type": "number", "format": "port", "default": 6379, "description": "Redis's port on the box's loopback." }
+  },
+  "capabilities": {
+    "docker": {
+      "images": { "redis": "docker.io/library/redis:7.4-alpine@sha256:1bf3f2f3d2c7e4b1a6d2a5e4f3c2b1a0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4" }
+    }
+  },
+  "services": { "redis-cache": { "env": { "REDIS_PORT": "{{options.port}}" } } },
+  "data": { "owners": { "/var/lib/redis-cache/data": 999 } },
+  "agents": { "env": { "REDIS_URL": "redis://127.0.0.1:{{options.port}}" } }
+}

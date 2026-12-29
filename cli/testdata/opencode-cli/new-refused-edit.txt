@@ -1,0 +1,11 @@
+$ abox opencode files new agent review
+exit 0
+config sync: false
+editor: ["<ROOT>/home/tester/.abox/opencode/agents/review.md"]
+questions: ["Edit the file again or discard your changes? [E/d] "]
+--- stdout
+discarded: <ROOT>/home/tester/.abox/opencode/agents/review.md removed
+--- stderr
+<ROOT>/home/tester/.abox/opencode/agents/review.md: line 3: tools is refused: the managed permissions apply to every agent: a piece cannot change them
+--- file agents/review.md
+<missing>

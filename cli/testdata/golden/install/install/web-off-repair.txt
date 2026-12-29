@@ -1,0 +1,45 @@
+# as install/repair
+# args: --admin-user tester --credential github_token=<WORK>/github_token --option github.auth=token --credential provider_deepseek=<WORK>/provider_deepseek
+# exit: 0
+--- stdout
+✓ Preflight · 19 ok
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 8 warnings. See them with sudo abox doctor
+abox <VERSION> is installed in <ROOT>/opt/abox and runs as the service account abox. Open the web UI with sudo abox web.
+The box is on standby until you add a repository. Run sudo abox repos add, then sudo abox standby off
+log: <ROOT>/var/log/abox/install-<STAMP>.log
+--- calls: changed
+-systemctl enable abox-web.service
+-systemctl restart abox-web.service
+-systemctl show -p ActiveState -p Listen abox-web.socket
++systemctl disable --now abox-web.socket abox-web.service
+-systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket abox-agentd.service abox-web.service abox-workspace.socket abox-admin.socket
++systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket abox-agentd.service abox-workspace.socket abox-admin.socket
+--- tree: changed
+ var/lib/abox-test-systemd/disabled d 755
++var/lib/abox-test-systemd/disabled/abox-web.service f 644
+ var/lib/abox-test-systemd/inactive/abox-opencode.service f 644
++var/lib/abox-test-systemd/inactive/abox-web.service f 644
+--- etc/abox/instance.json: changed
+-.web.enabled = true
++.web.enabled = false
+-.extensions.github.manifest.ops.set_app.args.app_id.description = "The App's numeric App ID (GitHub \u003e Settings \u003e Developer settings \u003e GitHub Apps \u003e the App \u003e General, \"App ID\"), not its name."
++.extensions.github.manifest.ops.set_app.args.app_id.description = "The App's numeric App ID (GitHub > Settings > Developer settings > GitHub Apps > the App > General, \"App ID\"), not its name."
+--- var/log/abox/install-<STAMP>.log (2): changed
+-   the web UI is listening on 127.0.0.1:49381. Get a login link with sudo abox web
++   the web UI is installed but turned off. Turn it on with sudo abox web enable
+-  [ok]   web grants — <ROOT>/etc/abox/web/grants is closed to others
+-  [ok]   web UI — unit installed, live probe skipped (test mode)
+-  [ok]   trails — 0 MB of trails (cap 1024 MB), index 0 MB (derived, rebuildable)
++  [warn] web UI — turned off with abox web disable. Turn it on with sudo abox web enable
+-doctor: 42 ok, 0 planned, 7 warning(s), 0 failure(s)
++doctor: 39 ok, 0 planned, 8 warning(s), 0 failure(s)

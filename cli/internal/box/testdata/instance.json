@@ -1,0 +1,174 @@
+{
+  "schema": "abox/instance@1",
+  "schema_version": 1,
+  "install_id": "0f1e2d3c-4b5a-4968-8776-655443322110",
+  "created_at": "2026-11-23T10:00:00Z",
+  "updated_at": "2026-11-23T10:05:00Z",
+  "admin": {
+    "name": "admin",
+    "home": "/home/admin"
+  },
+  "account": {
+    "name": "abox",
+    "uid": 1001,
+    "group": "abox",
+    "home": "/home/abox",
+    "marker": "abox-service-account"
+  },
+  "agent_account": {
+    "name": "abox-agent",
+    "uid": 1002,
+    "group": "abox-agent",
+    "home": "/home/abox-agent",
+    "marker": "abox-agent-account"
+  },
+  "web_account": {
+    "name": "abox-web",
+    "uid": 999,
+    "group": "abox-web",
+    "home": "/nonexistent",
+    "marker": "abox-web-account"
+  },
+  "paths": [
+    {
+      "path": "/etc/abox",
+      "kind": "dir",
+      "provenance": "created"
+    }
+  ],
+  "files": [
+    {
+      "path": "/usr/local/bin/abox",
+      "kind": "link",
+      "target": "/opt/abox/bin/abox",
+      "provenance": "created"
+    },
+    {
+      "path": "/etc/abox/config.json",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    }
+  ],
+  "admin_files": [
+    {
+      "path": "/home/admin/.config/abox/config.json",
+      "kind": "file",
+      "provenance": "created"
+    }
+  ],
+  "units": [
+    "abox-agentd.service",
+    "abox-opencode.service"
+  ],
+  "secrets": {
+    "key": "tpm",
+    "items": [
+      {
+        "name": "github_token",
+        "file": "/etc/credstore.encrypted/github_token",
+        "provenance": "created"
+      }
+    ]
+  },
+  "web": {
+    "enabled": false
+  },
+  "service_reset": {
+    "mark": "1.3.0",
+    "at": "2026-11-23T10:04:00Z"
+  },
+  "packages": [
+    {
+      "name": "jq",
+      "provenance": "created"
+    }
+  ],
+  "apt_sources": [
+    {
+      "path": "/etc/apt/sources.list.d/docker.sources",
+      "provenance": "created"
+    }
+  ],
+  "repo_secrets": [
+    {
+      "repo": "octo/app",
+      "name": "NPM_TOKEN",
+      "class": "header",
+      "credential": "secret_0000000000000000",
+      "hosts": [
+        "registry.npmjs.org"
+      ],
+      "placeholder": "abox-placeholder-npm",
+      "created_at": "2026-11-23T10:02:00Z",
+      "updated_at": "2026-11-23T10:03:00Z"
+    }
+  ],
+  "defaults_added": [
+    "github"
+  ],
+  "upgrades": [
+    {
+      "at": "2026-11-23T10:05:00Z",
+      "from": "1.2.3",
+      "to": "1.3.0",
+      "snapshot": "/var/lib/abox/upgrades/1.2.3",
+      "status": "ok"
+    }
+  ],
+  "extensions": {
+    "hindsight": {
+      "v": 3,
+      "origin": "first-party",
+      "version": "1.3.0",
+      "options_hash": "sha256:00",
+      "status": "installed",
+      "digest": "sha256:11",
+      "manifest": {
+        "id": "hindsight",
+        "version": "1.3.0"
+      },
+      "previous": {
+        "id": "hindsight",
+        "version": "1.2.3"
+      },
+      "inputs": {
+        "abox-hindsight.service": "sha256:22"
+      },
+      "journal": [
+        {
+          "n": 7,
+          "kind": "plugin",
+          "key": "hindsight",
+          "data": {
+            "left": true,
+            "provenance": "created",
+            "keep_with_data": true,
+            "sha256": "33",
+            "dir": "/home/abox/.hindsight/plugin",
+            "enabled": true,
+            "path": [
+              "/home/abox/.hindsight/bin"
+            ],
+            "env": {
+              "DOCKER_HOST": "unix:///run/abox-docker/docker.sock"
+            }
+          },
+          "undo": "remove",
+          "gen": 2
+        }
+      ]
+    }
+  },
+  "journal_n": 9,
+  "core": {
+    "units": {
+      "abox-agentd.service": {
+        "inputs": {
+          "unit": "sha256:44"
+        },
+        "owed": "restart"
+      }
+    }
+  }
+}

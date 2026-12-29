@@ -1,0 +1,6 @@
+# args: config validate --file <OUT>/fixtures/config/broken.json
+# exit: 1
+--- stdout
+✗ Not valid · <ROOT>/fixtures/broken.json
+--- stderr
+<ROOT>/fixtures/broken.json: invalid JSON

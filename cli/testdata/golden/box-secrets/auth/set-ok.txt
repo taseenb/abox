@@ -1,0 +1,5 @@
+# args: auth set github_token --secret-file <ROOT>/secret/rotate.env
+# exit: 1
+--- stdout
+--- stderr
+abox: github_token is tested before it is sealed. Run sudo abox github token

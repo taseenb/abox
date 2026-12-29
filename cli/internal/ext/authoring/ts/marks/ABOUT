@@ -1,0 +1,3 @@
+The TypeScript is what Node runs as it is (it strips the types: no build step), so it uses erasable syntax only (no
+`enum`, `namespace` or parameter properties), imports Node's standard library (`node:fs`) and this folder's files by
+their `.ts` name, and nothing from npm.

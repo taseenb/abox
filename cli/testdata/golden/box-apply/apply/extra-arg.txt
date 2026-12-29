@@ -1,0 +1,6 @@
+# args: config sync <ROOT>/alt2.json
+# exit: 2
+--- stdout
+--- stderr
+abox: config sync takes no arguments, got "<ROOT>/alt2.json"
+usage: abox config sync [options]

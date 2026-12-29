@@ -1,0 +1,8 @@
+# args: repos list
+# exit: 0
+--- stdout
+REPO  PROJECT  BASE   ENABLED
+o/r   -        main   yes
+o/t   -        trunk  yes
+o/s   -        dev    yes
+--- stderr

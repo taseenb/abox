@@ -1,0 +1,51 @@
+# args: doctor
+# exit: 1
+--- stdout
+  [ok]   distribution — debian 12
+  [ok]   architecture — <ARCH>
+  [fail] instance manifest — <ROOT>/etc/abox/instance.json is not valid abox/instance@1
+  [ok]   manifest drift — every recorded object exists
+  [fail] service account — instance manifest has no account
+  [ok]   manifest — ownership and modes match
+  [ok]   tool tree — <ROOT>/opt/abox
+  [ok]   abox binary — abox <VERSION>
+  [ok]   cli — <ROOT>/usr/local/bin/abox
+  [ok]   admin config — <ROOT>/home/tester/.abox/config.json
+  [ok]   deployed config — <ROOT>/etc/abox/config.json
+  [ok]   telemetry — telemetry is disabled; abox-opencode.service holds its manifest's settings
+  [ok]   github credential — sealed; classic token accepted (login abox-test-bot)
+  [ok]   token reach — the token can push only to configured repositories
+  [ok]   provider deepseek — key sealed (provider_deepseek)
+  [warn] model price — no price for deepseek/deepseek-flash: its cost shows as $0 and no cost limit applies to it. Set providers.<id>.models.<m>.cost to give it one
+  [ok]   server credential — opencode_server_password sealed
+  [warn] credential sealing — the key mode is not recorded. Seal a credential again with sudo abox auth set, or reinstall
+  [ok]   code-host login — no code-host login in the service account's home
+  [ok]   OpenCode — 2.4.1 pinned in <ROOT>/opt/abox/opencode
+  [ok]   OpenCode — 2.4.1 pinned in <ROOT>/opt/abox/opencode/client
+  [ok]   OpenCode config — <ROOT>/etc/abox/opencode (its checks pass)
+  [warn] OpenCode drift — the managed config differs from the deployed config. Run sudo abox config sync
+  [ok]   skills store — <ROOT>/var/lib/abox/skills/store
+  [ok]   repositories — none are configured, so the daemon stays paused
+  [warn] people — the people list is empty, so nobody can start a run. Run sudo abox people add NAME github:LOGIN to add someone
+  [ok]   packaged units — not installed (no extension needs one)
+  [ok]   unit files — installed (server, daemon, web)
+  [ok]   units enabled — survive reboot
+  [fail] units active — not active: abox-opencode.service
+  [ok]   workspace helper — test mode
+  [ok]   admin helper — test mode
+  [warn] backup — no archive in <ROOT>/var/backups/abox yet. Run sudo abox backup to take one
+  [ok]   OpenCode server — unit installed, live probe skipped (test mode)
+  [ok]   web grants — <ROOT>/etc/abox/web/grants is closed to others
+  [ok]   web UI — unit installed, live probe skipped (test mode)
+  [ok]   trails — 0 MB of trails (cap 1024 MB), index 0 MB (derived, rebuildable)
+  [ok]   agentd — on standby (<ROOT>/etc/abox/STANDBY; the service stays up)
+  [ok]   firewall — the extensions, the agents and the sessions stay off the local network
+  [ok]   logs — <ROOT>/var/log/abox (2 file(s))
+  [ok]   standby — the box is on standby (<ROOT>/etc/abox/STANDBY)
+
+doctor: 33 ok, 0 planned, 5 warning(s), 3 failure(s)
+
+Run sudo abox doctor --fix to repair safe drift.
+This check's log:         <ROOT>/var/log/abox/doctor-<STAMP>.log
+Install logs:             <ROOT>/var/log/abox
+--- stderr

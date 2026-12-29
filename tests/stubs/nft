@@ -1,0 +1,9 @@
+#!/bin/sh
+# Test stub for nft: records the call; abox's table lists as the installed tree's file, else as the shipped one, with the
+# ids that the installed unit gives it.
+printf 'nft %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+rules=${ABOX_ROOT:-}/opt/abox/config/firewall.nft
+[ -n "${ABOX_ROOT:-}" ] && [ -f "$rules" ] || rules=$(dirname "$0")/../../config/firewall.nft
+[ "$*" = "list table inet abox" ] || exit 0
+held=$(sed -n 's/^ExecStart=.*"held=\([^"]*\)".*/\1/p' "${ABOX_ROOT:-}/etc/systemd/system/abox-firewall.service" 2>/dev/null)
+sed "s/\$held/${held:-\$held}/" "$rules"

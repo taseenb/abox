@@ -1,0 +1,4 @@
+#!/bin/sh
+# Development only. The one `systemctl show` answer the health page asks for, on a machine with no systemd (a laptop
+# running `npm run web:fixture`); dev/fixture.ts puts it first on PATH.
+printf 'ActiveState=active\nSubState=running\nActiveEnterTimestamp=Mon 2026-11-03 09:00:00 UTC\n'

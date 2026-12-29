@@ -1,0 +1,5 @@
+# args: provider logout myprov
+# exit: 1
+--- stdout
+--- stderr
+abox: provider myprov has no sealed key

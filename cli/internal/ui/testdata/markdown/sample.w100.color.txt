@@ -1,0 +1,35 @@
+[1mAdding[0m [1ma[0m [1mrepository[0m
+
+abox runs its agents on the repositories you list. Adding one takes [1mone[0m [1mcommand[0m on the box, and the
+agents pick it up at the next [2mconfig sync[0m, [3mwithout[0m a restart of anything [3melse[0m.
+
+[1mSteps[0m
+
+1. Add the repository with its base branch:
+
+     sudo abox repos add octo/hello --base main --test "npm test" --setup "npm ci" --timeout 60
+
+2. Check the box with [2mabox doctor[0m; a long line in a list item wraps under its text with a hanging
+   indent, as here.
+3. Comment [2m/abox[0m on an issue.
+
+• Bullets nest by indentation:
+  • a nested item, its text long enough to wrap onto a second line at sixty columns
+    • and a third level
+• Back at the first level, with the guide (https://example.test/guide) and a picture
+  (https://example.test/p.png).
+
+[1mNotes[0m
+
+│ [1mNote:[0m the box reads [2m~/.abox/config.json[0m; a quote wraps behind its bar like any paragraph.
+
+| Key | What |
+|---|---|
+| `limits.max_fix_loops` | review rounds |
+
+---
+
+Text as written: snake_case_name, 2 * 3 * 4, an unclosed **marker, *escaped*, a link to itself
+https://example.test.
+
+  	tab-indented code stays as it is, never wrapped, however long the line happens to be in this block

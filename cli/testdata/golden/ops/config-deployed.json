@@ -1,0 +1,20 @@
+{
+  "text": "{\n  \"schema_version\": 4,\n  \"admin_user\": \"charlie\",\n  \"repos\": [],\n  \"limits\": { \"max_fix_loops\": 2 }\n}\n",
+  "digest": "b8240d2ab3ce811bd1f927dfea99ac5c70a3bd7f48fc954c3cbf8a856ae0cdb0",
+  "file": "/etc/abox/config.json",
+  "mtime": "2026-11-17T09:00:00Z",
+  "state": "changed",
+  "diff": [
+    "--- /etc/abox/config.json",
+    "+++ /home/charlie/.abox/config.json",
+    "@@ -1,7 +1,7 @@",
+    " {",
+    "   \"admin_user\": \"charlie\",",
+    "   \"limits\": {",
+    "-    \"max_fix_loops\": 2",
+    "+    \"max_fix_loops\": 3",
+    "   },",
+    "   \"repos\": [],",
+    "   \"schema_version\": 4"
+  ]
+}

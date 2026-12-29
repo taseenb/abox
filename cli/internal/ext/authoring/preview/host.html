@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>__NAME__: preview</title>
+  <link rel="stylesheet" href="/kit/abox.css">
+  <style>
+    body { margin: 0; padding: 0.75rem; }
+    header { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; }
+    header p { margin: 0; flex: 1; }
+    iframe { display: block; width: 100%; height: calc(100vh - 5rem); border: 1px solid currentColor; border-radius: 0.5rem; }
+  </style>
+  <script src="/preview/host.js" defer></script>
+</head>
+<body>
+  <header>
+    <p><strong>__NAME__</strong>, previewed on this machine: its own ops run here, and the box's reads answer from --answers.</p>
+    <button type="button" id="theme" class="xs">Dark</button>
+  </header>
+  <iframe id="page" title="__NAME__" src="/x/__ID__/" sandbox="__SANDBOX__" referrerpolicy="__REFERRER__"></iframe>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# args: journal --unit harness -n 1
+# exit: 0
+--- stdout
+--- stderr
+--- calls
+journalctl -u abox-opencode.service -n 1 --no-pager

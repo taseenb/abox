@@ -1,0 +1,42 @@
+# args: config show --deployed
+# exit: 0
+--- stdout
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "nokey/m",
+        "small": "deepseek/deepseek-flash"
+      }
+    }
+  }
+}
+--- stderr
+abox: warning: the default model's provider nokey has no key, so nothing will start work. Seal one with sudo abox provider login nokey

@@ -1,0 +1,208 @@
+# the verb's result: <nil>
+
+## command 1
+systemctl
+  show
+  --timestamp=unix
+  -p ActiveState
+  -p ActiveEnterTimestamp
+  abox-dev-opencode.service
+unit environment (sorted):
+process environment (sorted):
+
+## command 2
+systemd-run
+  --unit=abox-dev-opencode.service
+  --uid=abox-dev
+  --gid=abox-dev
+  --collect
+  --quiet
+  -p ProtectSystem=strict
+  -p ProtectHome=read-only
+  -p ReadWritePaths=<ROOT>/home/abox-dev
+  -p InaccessiblePaths=-/home/abox-agent
+  -p InaccessiblePaths=-/home/abox
+  -p NoNewPrivileges=yes
+  -p PrivateTmp=yes
+  -p PrivateDevices=yes
+  -p ProtectKernelTunables=yes
+  -p ProtectKernelModules=yes
+  -p ProtectControlGroups=yes
+  -p ProtectProc=invisible
+  -p RestrictSUIDSGID=yes
+  -p RestrictRealtime=yes
+  -p LockPersonality=yes
+  -p RestrictNamespaces=yes
+  -p SystemCallArchitectures=native
+  -p CapabilityBoundingSet=
+  -p AmbientCapabilities=
+  -p RemoveIPC=yes
+  -p RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+  -p TemporaryFileSystem=<ROOT>/run/credentials:ro
+  -p BindReadOnlyPaths=-<ROOT>/run/credentials/abox-dev-opencode.service
+  -p WorkingDirectory=<ROOT>/home/abox-dev/work
+  -p LoadCredential=opencode_server_password:<ROOT>/run/abox/dev-opencode/password
+  -p LoadCredentialEncrypted=provider_anthropic:<ROOT>/etc/credstore.encrypted/abox-provider-anthropic.cred
+  -E HOME=<ROOT>/home/abox-dev
+  -E USER=abox-dev
+  -E PATH=/usr/bin:/bin
+  -E ABOX_EXAMPLE=on
+  -E ABOX_TREE=<ROOT>/opt/abox
+  -E ABOX_HARNESS_PORT=49384
+  -E ABOX_PROVIDER_ENV=<ROOT>/etc/abox/provider-env
+  -E OPENCODE_CONFIG_DIR=<ROOT>/etc/abox/opencode/session
+  -E OPENCODE_DB=<ROOT>/home/abox-dev/.local/share/abox/opencode/opencode.db
+  -E OPENCODE_DISABLE_PROJECT_CONFIG=1
+  -E OPENCODE_DISABLE_AUTOUPDATE=1
+  -E NO_COLOR=1
+  -E DO_NOT_TRACK=1
+  -E DISABLE_TELEMETRY=1
+  -E DISABLE_ERROR_REPORTING=1
+  -E OTEL_SDK_DISABLED=true
+  --
+  <ROOT>/opt/abox/extensions/opencode/bin/opencode-server-wrapper
+unit environment (sorted):
+  ABOX_EXAMPLE=on
+  ABOX_HARNESS_PORT=49384
+  ABOX_PROVIDER_ENV=<ROOT>/etc/abox/provider-env
+  ABOX_TREE=<ROOT>/opt/abox
+  DISABLE_ERROR_REPORTING=1
+  DISABLE_TELEMETRY=1
+  DO_NOT_TRACK=1
+  HOME=<ROOT>/home/abox-dev
+  NO_COLOR=1
+  OPENCODE_CONFIG_DIR=<ROOT>/etc/abox/opencode/session
+  OPENCODE_DB=<ROOT>/home/abox-dev/.local/share/abox/opencode/opencode.db
+  OPENCODE_DISABLE_AUTOUPDATE=1
+  OPENCODE_DISABLE_PROJECT_CONFIG=1
+  OTEL_SDK_DISABLED=true
+  PATH=/usr/bin:/bin
+  USER=abox-dev
+process environment (sorted):
+
+## command 3
+systemctl
+  show
+  --timestamp=unix
+  -p ActiveState
+  -p ActiveEnterTimestamp
+  abox-dev-opencode-idle.timer
+unit environment (sorted):
+process environment (sorted):
+
+## command 4
+systemd-run
+  --unit=abox-dev-opencode-idle
+  --on-active=5min
+  --on-unit-active=5min
+  --collect
+  --quiet
+  --description=abox: stop the person's opencode server once no session is open
+  --
+  <ROOT>/opt/abox/bin/abox
+  session
+  idle
+  --harness
+  opencode
+unit environment (sorted):
+process environment (sorted):
+
+## command 5
+getent
+  passwd
+  abox-web
+unit environment (sorted):
+process environment (sorted):
+
+## command 6
+getent
+  group
+  abox-web
+unit environment (sorted):
+process environment (sorted):
+
+## command 7
+systemd-run
+  --unit=abox-dev-session-opencode-<SUFFIX>.service
+  --pty
+  --quiet
+  --collect
+  --uid=abox-dev
+  --gid=abox-dev
+  --working-directory=<ROOT>/home/abox-dev/work/acme__docs
+  -p ProtectSystem=strict
+  -p ProtectHome=read-only
+  -p ReadWritePaths=<ROOT>/home/abox-dev
+  -p InaccessiblePaths=-/home/abox-agent
+  -p InaccessiblePaths=-/home/abox
+  -p NoNewPrivileges=yes
+  -p PrivateTmp=yes
+  -p PrivateDevices=yes
+  -p ProtectKernelTunables=yes
+  -p ProtectKernelModules=yes
+  -p ProtectControlGroups=yes
+  -p ProtectProc=invisible
+  -p RestrictSUIDSGID=yes
+  -p RestrictRealtime=yes
+  -p LockPersonality=yes
+  -p RestrictNamespaces=yes
+  -p SystemCallArchitectures=native
+  -p CapabilityBoundingSet=
+  -p AmbientCapabilities=
+  -p RemoveIPC=yes
+  -p RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+  -p TemporaryFileSystem=<ROOT>/run/credentials:ro
+  -p BindReadOnlyPaths=-<ROOT>/run/credentials/abox-dev-session-opencode-<SUFFIX>.service
+  -p ExecStopPost=+/bin/rm -f <ROOT>/run/abox-sessions/abox-dev-session-opencode-<SUFFIX>.service.json
+  -p LoadCredential=opencode_server_password:<ROOT>/run/abox/dev-opencode/password
+  -E HOME=<ROOT>/home/abox-dev
+  -E USER=abox-dev
+  -E PATH=/usr/bin:/bin
+  -E ABOX_EXAMPLE=on
+  -E ABOX_TREE=<ROOT>/opt/abox
+  -E ABOX_DEV_SERVER_URL=http://127.0.0.1:49384
+  -E OPENCODE_DISABLE_AUTOUPDATE=1
+  -E TERM=xterm-256color
+  -E LANG=C.UTF-8
+  --
+  <ROOT>/opt/abox/extensions/opencode/bin/opencode-tui-wrapper
+  -c
+  <ROOT>/home/abox-dev/work/acme__docs
+unit environment (sorted):
+  ABOX_DEV_SERVER_URL=http://127.0.0.1:49384
+  ABOX_EXAMPLE=on
+  ABOX_TREE=<ROOT>/opt/abox
+  HOME=<ROOT>/home/abox-dev
+  LANG=C.UTF-8
+  OPENCODE_DISABLE_AUTOUPDATE=1
+  PATH=/usr/bin:/bin
+  TERM=xterm-256color
+  USER=abox-dev
+process environment (sorted):
+
+## command 8
+id
+  -un
+unit environment (sorted):
+process environment (sorted):
+
+## the port check (dial)
+  127.0.0.1:49384
+
+## the port check (owners)
+  127.0.0.1:49384
+
+## the server's stats requests
+  GET http://127.0.0.1:49384/api/experimental/session/stats?from=%3CFROM%3A+the+TUI%27s+start+in+ms%3E&to=%3CTO%3A+its+end+in+ms%2C+plus+1%3E&tools=none (basic auth opencode:<PASSWORD>)
+
+## the server's warnings
+  (none)
+
+## the files
+  drwx------ <ROOT>/run/abox/dev-opencode
+  -rw------- <ROOT>/run/abox/dev-opencode/attached "1794312000\n"
+  -rw------- <ROOT>/run/abox/dev-opencode/password <PASSWORD> (64 bytes, hex true)
+
+## printed
+  This session cost $0.42.
+  Continue with abox opencode acme/docs -c

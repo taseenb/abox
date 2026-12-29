@@ -1,0 +1,36 @@
+# The only third-party Go modules cli/go.mod may require, one path per line. tests/go.test.sh fails on any module of the
+# graph not listed here: a new one is a reviewed decision (its reason here, `go mod verify`, `govulncheck ./...`).
+#
+# Hidden password prompt and terminal detection (the client's sudo prompt).
+golang.org/x/term
+# x/term's own dependency.
+golang.org/x/sys
+#
+# The questions, forms and the model picker on a terminal: Bubble Tea draws them, Lip Gloss styles them. Pinned at
+# versions at least two weeks old.
+charm.land/bubbletea/v2
+charm.land/lipgloss/v2
+# Their own modules: the terminal's colour profile, the cell renderer, ANSI parsing and widths, the terminal's modes.
+github.com/charmbracelet/colorprofile
+github.com/charmbracelet/ultraviolet
+github.com/charmbracelet/x/ansi
+github.com/charmbracelet/x/term
+github.com/charmbracelet/x/termios
+github.com/charmbracelet/x/windows
+# Text widths and grapheme clusters (wide characters, emoji) for the cell renderer.
+github.com/clipperhouse/displaywidth
+github.com/clipperhouse/stringish
+github.com/clipperhouse/uax29/v2
+github.com/mattn/go-runewidth
+github.com/rivo/uniseg
+# Colour conversion (Lip Gloss's blending), the terminfo database (colour detection), a cancellable input reader.
+github.com/lucasb-eyer/go-colorful
+github.com/xo/terminfo
+github.com/muesli/cancelreader
+# Bubble Tea's errgroup.
+golang.org/x/sync
+# In the module graph only for the Charm modules' own tests (not in the binary): golden files, diffs, a bitset, x/exp.
+github.com/charmbracelet/x/exp/golden
+github.com/aymanbagabas/go-udiff
+github.com/bits-and-blooms/bitset
+golang.org/x/exp

@@ -1,0 +1,78 @@
+## X1: issue 141's question: triage hands it to the explorer, which answers it with no slot held and no pull request
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L run_finished <run-1> o/r#1
+L explore_started <run-2> o/r#1
+L explore_finished <run-2> o/r#1 answered
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W DELETE /repos/o/r/issues/1/labels/agent%3Areview 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"The first line of hello.txt is `hello`.\n\n<sub>abox · answer · $0.0010 · run <run-2></sub>\n\n<!-- abox-answer:<run-2> -->"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## X2: a second question on the repository waits with its reply and is answered next
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L run_finished <run-1> o/r#1
+L explore_started <run-2> o/r#1
+L run_started <run-3> o/r#2
+L triage_started <run-3> o/r#2
+L control <run-3> o/r#2
+L triage_verdict <run-3> o/r#2
+L run_finished <run-3> o/r#2
+L explore_finished <run-2> o/r#1 answered
+L explore_started <run-4> o/r#2
+L explore_finished <run-4> o/r#2 answered
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W DELETE /repos/o/r/issues/1/labels/agent%3Areview 204
+W POST /repos/o/r/issues/2/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/2/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · started · $0.00 · run <run-3></sub>"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W DELETE /repos/o/r/issues/2/labels/agent%3Aworking 204
+W DELETE /repos/o/r/issues/2/labels/agent%3Areview 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"The first answer.\n\n<sub>abox · answer · $0.0010 · run <run-2></sub>\n\n<!-- abox-answer:<run-2> -->"}
+W POST /repos/o/r/issues/2/comments 201 {"body":"The second answer.\n\n<sub>abox · answer · $0.0010 · run <run-4></sub>\n\n<!-- abox-answer:<run-4> -->"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## X3: a follow-up question on the done issue with no prefix is answered; the close notice; `/abox …` reopens it
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L run_finished <run-1> o/r#1
+L explore_started <run-2> o/r#1
+L explore_finished <run-2> o/r#1 answered
+L interpret "" o/r#1
+L explore_started <run-3> o/r#1
+L explore_finished <run-3> o/r#1 answered
+L run_started <run-4> o/r#1
+L triage_started <run-4> o/r#1
+L control <run-4> o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W DELETE /repos/o/r/issues/1/labels/agent%3Areview 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"The first line is `hello`.\n\n<sub>abox · answer · $0.0010 · run <run-2></sub>\n\n<!-- abox-answer:<run-2> -->"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"The second line is `world`.\n\n<sub>abox · answer · $0.0010 · run <run-3></sub>\n\n<!-- abox-answer:<run-3> -->"}
+W PATCH /repos/o/r/issues/1 200 {"state":"open"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-4></sub>"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}

@@ -1,0 +1,6 @@
+# args: harness default claude-code --yes
+# exit: 1
+--- stdout
+--- stderr
+abox: claude-code is not installed. Run sudo abox ext add claude-code
+--- calls

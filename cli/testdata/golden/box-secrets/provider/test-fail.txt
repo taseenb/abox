@@ -1,0 +1,7 @@
+# args: provider test
+# exit: 1
+--- stdout
+✗ deepseek's key failed its test: provider returned HTTP none
+--- stderr
+Details:
+llm: provider returned HTTP none

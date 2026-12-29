@@ -1,0 +1,3 @@
+#!/bin/sh
+# Test stub for modprobe: every module is there (abox only asks).
+exit 0

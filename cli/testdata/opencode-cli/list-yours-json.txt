@@ -1,0 +1,8 @@
+$ abox opencode files list --json
+exit 0
+config sync: false
+editor: []
+questions: []
+--- stdout
+{"harness":"opencode","source":"<ROOT>/home/tester/.abox/opencode","deployed":"<ROOT>/etc/abox/opencode-admin","pieces":[{"kind":"agent","name":"builder","origin":"abox"},{"kind":"agent","name":"lead","origin":"abox"},{"kind":"agent","name":"docs","origin":"you","state":"not applied (new)"},{"kind":"mcp","name":"docs","origin":"you","state":"not applied (new)"},{"kind":"plugin","name":"abox-repo-env","origin":"abox"},{"kind":"plugin","name":"hindsight-opencode2","origin":"hindsight"}],"problems":[]}
+--- stderr

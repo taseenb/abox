@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+remove=0
+name=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -r|--remove) remove=1 ;;
+    -*) ;;
+    *) name=$1 ;;
+  esac
+  shift
+done
+[ -n "$name" ] || exit 2
+# USERDEL_FAIL=1: a just-retired user manager still owns the account and userdel refuses.
+if [ "${USERDEL_FAIL:-0}" = "1" ]; then
+  exit 1
+fi
+passwd="$ABOX_ROOT/etc/passwd"
+group="$ABOX_ROOT/etc/group"
+if [ "$remove" = "1" ]; then
+  home=$(awk -F: -v n="$name" '$1 == n { print $6; exit }' "$passwd")
+  if [ -n "$home" ] && [ -d "$home" ]; then
+    rm -rf -- "$home"
+  fi
+fi
+[ -f "$passwd" ] && { awk -F: -v n="$name" '$1 != n' "$passwd" > "$passwd.tmp" && mv "$passwd.tmp" "$passwd"; }
+[ -f "$group" ] && { awk -F: -v n="$name" '$1 != n' "$group" > "$group.tmp" && mv "$group.tmp" "$group"; }
+exit 0

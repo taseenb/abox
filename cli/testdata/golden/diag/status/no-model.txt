@@ -1,0 +1,23 @@
+# args: status
+# exit: 0
+--- stdout
+BOX  box1 (this machine) · abox <VERSION>
+  Harness     OpenCode
+  Agents      ● idle
+  Runs        0 running
+  Models      default   not set
+              small     = default
+              abox      = default
+              triage    = default
+              lead      = default
+              builder   = default
+              reviewer  = default
+              explorer  = default
+  Extensions  OpenCode · Docker · GitHub · Memory
+  Config      ~/.abox/config.json (valid)
+
+✗ No default model is set. Run sudo abox model set default <provider/model>
+Next: sudo abox doctor
+More detail: sudo abox status -v
+--- stderr
+abox: warning: no model is configured, so nothing will start work. Set one with sudo abox model set default <provider/model>

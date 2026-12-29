@@ -1,0 +1,5 @@
+# args: config sync --yes
+# exit: 1
+--- stdout
+--- stderr
+abox: config: <ROOT>/home/tester/.abox/config.json is not on this machine, so nothing was synced. Run abox config sync --prefer box to bring the box's copy

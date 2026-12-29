@@ -1,0 +1,74 @@
+{
+  "id": "acme",
+  "version": "1.0.0",
+  "name": "Acme",
+  "description": "A repository host with a guided setup of three choices, for extsetup's tests (never shipped).",
+  "icon": "icon.png",
+  "options": {
+    "auth": { "type": "string", "enum": ["app", "token"], "default": "app", "description": "How the box reaches Acme." }
+  },
+  "credentials": {
+    "acme_app_key": { "supplied": true, "set_by": "set_app", "when": { "auth": "app" } },
+    "acme_token": { "supplied": true, "set_by": "set_token", "when": { "auth": "token" } }
+  },
+  "ops": {
+    "status": { "summary": "Show the connection", "run": ["{{ext.dir}}/bin/op", "status"] },
+    "app_help": { "summary": "Say where the App's ID and key are", "run": ["{{ext.dir}}/bin/op", "app_help"] },
+    "app_reach": { "summary": "Say which repositories the App reaches", "run": ["{{ext.dir}}/bin/op", "app_reach"], "network": true },
+    "token_help": { "summary": "Say where a token is made", "run": ["{{ext.dir}}/bin/op", "token_help"] },
+    "app_begin": {
+      "summary": "Make an App in the browser",
+      "run": ["{{ext.dir}}/bin/op", "app_begin"],
+      "write": true,
+      "network": true,
+      "args": { "org": { "type": "string", "description": "The organization.", "pattern": "^[a-z0-9-]*$", "max_len": 39 } },
+      "handoff": { "callback": "app_done", "origins": ["https://acme.example"] }
+    },
+    "app_done": { "summary": "Finish the App", "run": ["{{ext.dir}}/bin/op", "app_done"], "callback": true, "seals": ["acme_app_key"] },
+    "set_app": {
+      "summary": "Test an App's key, seal it and switch to it",
+      "run": ["{{ext.dir}}/bin/op", "set_app"],
+      "write": true,
+      "network": true,
+      "args": {
+        "app_id": { "type": "string", "description": "The App's ID.", "pattern": "^[1-9][0-9]*$", "max_len": 12 },
+        "key": { "type": "secret", "description": "The App's private key.", "max_len": 4096 }
+      },
+      "seals": ["acme_app_key"],
+      "sets": ["auth"]
+    },
+    "set_token": {
+      "summary": "Test a token, seal it and switch to it",
+      "run": ["{{ext.dir}}/bin/op", "set_token"],
+      "write": true,
+      "network": true,
+      "args": {
+        "token": { "type": "secret", "description": "The token.", "pattern": "^[A-Za-z0-9_]+$", "max_len": 64 },
+        "use": { "type": "boolean", "description": "Switch to token mode." }
+      },
+      "seals": ["acme_token"],
+      "sets": ["auth"]
+    }
+  },
+  "commands": {
+    "word": "acme",
+    "summary": "Connect the box to Acme",
+    "default": "status",
+    "verbs": {
+      "app": { "summary": "Seal an App you have", "op": "set_app", "files": { "key": "key" } },
+      "token": { "summary": "Seal a token and use it", "op": "set_token", "args": { "use": true }, "files": { "token": "token-file" } },
+      "setup": { "summary": "Connect the box, step by step", "setup": true }
+    }
+  },
+  "setup": {
+    "title": "Connect Acme",
+    "question": "Connect the box to Acme now?",
+    "choose": "How should the box reach Acme?",
+    "choices": [
+      { "label": "A new Acme App", "detail": "Made in your browser, through the box's web UI.", "steps": [{ "handoff": "app_begin", "ask": ["org"] }] },
+      { "label": "An Acme App you have", "steps": [{ "show": "app_help" }, { "op": "set_app", "ask": ["app_id", "key"], "files": { "key": "key" } }, { "show": "app_reach" }] },
+      { "label": "A token", "steps": [{ "show": "token_help" }, { "op": "set_token", "ask": ["token"], "args": { "use": true }, "retry": true }] }
+    ],
+    "then": "status"
+  }
+}

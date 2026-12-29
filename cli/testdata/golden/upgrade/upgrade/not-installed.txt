@@ -1,0 +1,10 @@
+# as upgrade/help
+# args: upgrade --source <WORK>/release-1
+# exit: 1
+--- stdout
+--- stderr
+abox: abox is not installed here: <ROOT>/etc/abox/instance.json is missing. Run install.sh first
+--- tree: changed
+-etc/abox/instance.json f 644
+--- etc/abox/instance.json
+(absent)

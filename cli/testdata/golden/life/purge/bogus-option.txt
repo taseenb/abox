@@ -1,0 +1,8 @@
+# as uninstall/yes
+# args: purge-retained --bogus
+# exit: 2
+--- stdout
+--- stderr
+abox: unknown option: --bogus
+usage: abox purge-retained [options]
+--- calls

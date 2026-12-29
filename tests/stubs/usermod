@@ -1,0 +1,25 @@
+#!/bin/sh
+# Test stub: --add-subuids RANGE and --add-subgids RANGE (agents.subids) add the range to $ABOX_ROOT/etc/subuid and
+# subgid, as usermod does (and the call is logged); anything else succeeds and changes nothing.
+args=$*
+uids="" gids="" user=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --add-subuids) uids=$2; shift ;;
+    --add-subgids) gids=$2; shift ;;
+    -*) ;;
+    *) user=$1 ;;
+  esac
+  shift
+done
+add() { # add FILE FIRST-LAST
+  [ -n "$2" ] && [ -n "$user" ] && [ -n "${ABOX_ROOT:-}" ] || return 0
+  first=${2%-*}
+  last=${2#*-}
+  mkdir -p "$ABOX_ROOT/etc"
+  printf '%s:%s:%s\n' "$user" "$first" $((last - first + 1)) >> "$ABOX_ROOT/etc/$1"
+}
+[ -z "$uids$gids" ] || printf 'usermod %s\n' "$args" >> "${TEST_LOG:-/dev/null}"
+add subuid "$uids"
+add subgid "$gids"
+exit 0

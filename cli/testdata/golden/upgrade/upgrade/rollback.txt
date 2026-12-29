@@ -1,0 +1,214 @@
+# as upgrade/real
+# args: upgrade --source <WORK>/release-rollback
+# exit: 1
+--- stdout
+✓ Preflight · 19 ok, 2 planned
+✓ Snapshot · <ROOT>/var/lib/abox/upgrades/<STAMP>
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 10 warnings. See them with sudo abox doctor
+✗ Installing abox 0.0.1-golden failed
+✓ Rolled back to abox <VERSION>
+--- stderr
+abox: warning: test hook: simulating a post-install verification failure
+The upgrade failed. abox <VERSION> is back as it was. Snapshot: <ROOT>/var/lib/abox/upgrades/<STAMP>
+Details:
+   installing abox 0.0.1-golden from <WORK>/release-rollback
+✓ Preflight · 19 ok, 2 to do
+log: <ROOT>/var/log/abox/install-<STAMP>.log
+Full log: sudo abox logs (<ROOT>/var/log/abox/upgrade-<STAMP>.log)
+Next: sudo abox doctor
+--- calls: changed
+ systemctl show -p ActiveState -p Listen abox-web.socket
++dpkg-query -W -f=${Status}\t${Version}\n docker-ce
+ dpkg-query -W -f=${Package}\t${Status}\n docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras uidmap slirp4netns
++dpkg-query -W -f=${Status}\t${Version}\n docker-ce
++systemd-run --wait --pipe --collect --quiet --unit=abox-exports-hindsight_<PID>-1 --property=DynamicUser=yes --property=User=hindsight --property=KillMode=mixed --property=SyslogIdentifier=abox-exports-hindsight --property=UMask=0077 --property=NoNewPrivileges=yes --property=PrivateTmp=yes --property=PrivateDevices=yes --property=ProtectHome=yes --property=ProtectSystem=strict --property=ProtectKernelTunables=yes --property=ProtectKernelModules=yes --property=ProtectKernelLogs=yes --property=ProtectControlGroups=yes --property=ProtectClock=yes --property=ProtectHostname=yes --property=RestrictNamespaces=yes --property=RestrictSUIDSGID=yes --property=RestrictRealtime=yes --property=LockPersonality=yes --property=SystemCallArchitectures=native --property=SystemCallFilter=@system-service --property=SystemCallErrorNumber=EPERM --property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_NET_BIND_SERVICE --property=TemporaryFileSystem=<ROOT>/run:ro <ROOT>/etc/abox:ro <ROOT>/var/lib:ro <ROOT>/var/backups:ro <ROOT>/var/log/abox:ro --property=BindReadOnlyPaths=-<ROOT>/run/systemd/journal -<ROOT>/run/systemd/notify -<ROOT>/run/systemd/resolve -<ROOT>/run/systemd/userdb <ROOT>/opt/abox/extensions/hindsight -<ROOT>/etc/abox/ext/hindsight --property=BindPaths=-<ROOT>/var/lib/hindsight -<ROOT>/var/backups/hindsight -<ROOT>/var/lib/hindsight/hf-cache -<ROOT>/var/lib/hindsight/postgres -<ROOT>/run/docker.sock --property=InaccessiblePaths=-<ROOT>/etc/credstore.encrypted -<ROOT>/etc/credstore -<ROOT>/etc/shadow -<ROOT>/etc/gshadow -<ROOT>/etc/ssh -<ROOT>/etc/sudoers -<ROOT>/etc/sudoers.d -<ROOT>/home/abox -<ROOT>/home/abox-agent -<ROOT>/home/tester --property=PrivateNetwork=yes --property=RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 --property=RuntimeMaxSec=30 --setenv=PATH=/usr/sbin:/usr/bin:/sbin:/bin <ROOT>/opt/abox/node/current/bin/node --no-warnings --permission --allow-fs-read=<ROOT>/opt/abox/extensions/hindsight --input-type=module -e import { pathToFileURL } from "node:url";
++import { format } from "node:util";
++import { readFileSync } from "node:fs";
++const write = process.stdout.write.bind(process.stdout);
++const stringify = JSON.stringify;
++const keys = Object.keys;
++const freeze = Object.freeze;
++const mark = readFileSync(0, "utf8").trim();
++const answer = (v) => write(mark + " " + stringify(v) + "\n");
++for (const k of ["log", "info", "debug"]) console[k] = (...a) => void process.stderr.write(format(...a) + "\n");
++if (Number(process.versions.node.split(".")[0]) < 26) {
++  answer({ node: process.versions.node });
++} else {
++  const m = await import(pathToFileURL(process.argv[1]).href);
++  const names = (o) => freeze(o && typeof o === "object" ? keys(o).filter((k) => typeof o[k] === "function") : []);
++  const fn = (k) => freeze(typeof m[k] === "function" ? [k] : []);
++  answer({ exports: { op: names(m.ops), service: names(m.services), check: names(m.checks), backup: fn("backup"), restore: fn("restore") } });
++}
++ <ROOT>/opt/abox/extensions/hindsight/main.ts
++dpkg-query -W -f=${Package}\t${Status}\n golden-rollback
++dpkg-query -W -f=${Package}\t${Status}\n golden-rollback
++apt-get update -qq
++apt-get install -y -qq golden-rollback
++docker image inspect docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47
++docker image inspect ghcr.io/taseenb/abox-hindsight:1.2.3-slim-onnx@sha256:0c56468904ba4f414618237b884396a4e9fb188dfed33371e7c787ec9389fdf6
++docker network ls --quiet --filter label=com.docker.compose.project=abox-hindsight
++systemctl enable abox-hindsight.service
++systemctl restart abox-hindsight.service
+ nft list table inet abox
++systemctl stop abox-admin.socket
++systemctl stop abox-admin@*.service
++systemctl stop abox-agentd.service
++systemctl stop abox-agentd.service
++systemctl stop abox-agentd.socket
++systemctl stop abox-backup.service
++systemctl stop abox-backup.service
++systemctl stop abox-backup.timer
++systemctl stop abox-backup.timer
++systemctl stop abox-control.socket
++systemctl stop abox-dev-scratch.service
++systemctl stop abox-dev-scratch.service
++systemctl stop abox-dev-scratch.timer
++systemctl stop abox-dev-scratch.timer
++systemctl stop abox-gateway.service
++systemctl stop abox-gateway.socket
++systemctl stop abox-github-repo-host-1.socket
++systemctl stop abox-github-trigger-1.socket
++systemctl stop abox-github.service
++systemctl stop abox-hindsight.service
++systemctl stop abox-opencode-agent-harness-1.socket
++systemctl stop abox-opencode.service
++systemctl stop abox-opencode.service
++systemctl stop abox-restart-owed.path
++systemctl stop abox-restart-owed.service
++systemctl stop abox-web.service
++systemctl stop abox-web.service
++systemctl stop abox-web.socket
++systemctl stop abox-workspace.socket
++systemctl stop abox-workspace@*.service
++apt-get -s remove golden-rollback
++apt-get remove -y golden-rollback
+ systemctl daemon-reload
++systemctl enable abox-firewall.service
+-systemctl start abox-opencode.service
+-systemctl start abox-agentd.service
++systemctl enable abox-web.service
++systemctl enable abox-backup.timer
++systemctl enable abox-workspace.socket
++systemctl enable abox-admin.socket
++systemctl enable abox-gateway.socket
++systemctl enable abox-gateway.service
++systemctl enable abox-dev-scratch.timer
++systemctl enable abox-restart-owed.path
++systemctl enable abox-github-repo-host-1.socket
++systemctl enable abox-github-trigger-1.socket
++systemctl enable abox-github.service
++systemctl enable abox-hindsight.service
++systemctl enable abox-opencode-agent-harness-1.socket
++systemctl daemon-reload
++systemctl reset-failed abox-*
+-systemctl start abox-firewall.service
++systemctl reload-or-restart abox-firewall.service
++systemctl is-active --quiet abox-firewall.service
++systemctl enable abox-agentd.service
++systemctl start abox-agentd.service
++systemctl is-active --quiet abox-agentd.service
+ systemctl start abox-web.service
++systemctl is-active --quiet abox-web.service
+ systemctl start abox-backup.timer
++systemctl is-active --quiet abox-backup.timer
+ systemctl start abox-workspace.socket
++systemctl is-active --quiet abox-workspace.socket
+ systemctl start abox-admin.socket
++systemctl is-active --quiet abox-admin.socket
+ systemctl start abox-gateway.socket
++systemctl is-active --quiet abox-gateway.socket
+ systemctl start abox-gateway.service
++systemctl is-active --quiet abox-gateway.service
+ systemctl start abox-dev-scratch.timer
++systemctl is-active --quiet abox-dev-scratch.timer
+ systemctl start abox-restart-owed.path
++systemctl is-active --quiet abox-restart-owed.path
+ systemctl start abox-github-repo-host-1.socket
++systemctl is-active --quiet abox-github-repo-host-1.socket
+ systemctl start abox-github-trigger-1.socket
++systemctl is-active --quiet abox-github-trigger-1.socket
+ systemctl start abox-github.service
++systemctl is-active --quiet abox-github.service
+ systemctl start abox-hindsight.service
++systemctl is-active --quiet abox-hindsight.service
+-systemctl reset-failed abox-admin@*
++systemctl is-active --quiet abox-opencode-agent-harness-1.socket
+--- tree: changed
+-home/abox/.local/state/abox/state.json f 600
++home/abox/.local/state/abox/state.json f 644
+ var/lib/abox-test-systemd/inactive d 755
++var/lib/abox-test-systemd/inactive/abox-admin@*.service f 644
++var/lib/abox-test-systemd/inactive/abox-agentd.socket f 644
++var/lib/abox-test-systemd/inactive/abox-backup.service f 644
++var/lib/abox-test-systemd/inactive/abox-control.socket f 644
++var/lib/abox-test-systemd/inactive/abox-dev-scratch.service f 644
++var/lib/abox-test-systemd/inactive/abox-opencode.service f 644
++var/lib/abox-test-systemd/inactive/abox-restart-owed.service f 644
++var/lib/abox-test-systemd/inactive/abox-workspace@*.service f 644
+ var/lib/abox/upgrades/<STAMP>/admin-config.json f 600
++var/lib/abox/upgrades/<STAMP>/converge-started f 600
+-var/log/abox d 750
++var/log/abox d 755
+--- etc/abox/instance.json: changed
+-.upgrades[0].at = "<TIME>"
+-.upgrades[0].from = "<VERSION>"
+-.upgrades[0].to = "0.0.1-golden"
+-.upgrades[0].snapshot = "<ROOT>/var/lib/abox/upgrades/<STAMP>"
+-.upgrades[0].status = "ok"
+--- opt/abox/VERSION
+<VERSION>
+--- var/lib/abox/upgrades/<STAMP>/snapshot.json: changed
+-.source = "<WORK>/release-1"
++.source = "<WORK>/release-rollback"
+-.status = "ok"
++.status = "failed"
+ .finished_at = "<TIME>"
++.rollback = "ok"
+--- var/log/abox/upgrade-<STAMP>.log
+   log: <ROOT>/var/log/abox/upgrade-<STAMP>.log
+   upgrading abox <VERSION> -> 0.0.1-golden
+   snapshotting configuration, tool tree and units under <ROOT>/var/lib/abox/upgrades/<STAMP>
+   backing up extension hindsight's data
+hindsight: abox-hindsight-db is not running: nothing to back up
+   extension hindsight had no data to back up
+   backing up extension opencode's data
+no OpenCode database: nothing to back up
+   extension opencode had no data to back up
+✓ Snapshot · <ROOT>/var/lib/abox/upgrades/<STAMP>
+   installing abox 0.0.1-golden from <WORK>/release-rollback
+✓ Preflight · 19 ok, 2 to do
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 10 warnings. See them with sudo abox doctor
+log: <ROOT>/var/log/abox/install-<STAMP>.log
+abox: warning: test hook: simulating a post-install verification failure
+✗ Installing abox 0.0.1-golden failed
+   the upgrade failed. abox is rolling back to the snapshot
+   restoring the previous tool tree and configuration from <ROOT>/var/lib/abox/upgrades/<STAMP>
+   undoing what the failed upgrade added to extension hindsight: credential hindsight_golden, package golden-rollback
+✓ Rolled back to abox <VERSION>
+The upgrade failed. abox <VERSION> is back as it was. Snapshot: <ROOT>/var/lib/abox/upgrades/<STAMP>
+Details:
+   installing abox 0.0.1-golden from <WORK>/release-rollback
+✓ Preflight · 19 ok, 2 to do
+log: <ROOT>/var/log/abox/install-<STAMP>.log
+Full log: sudo abox logs (<ROOT>/var/log/abox/upgrade-<STAMP>.log)
+Next: sudo abox doctor

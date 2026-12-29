@@ -1,0 +1,254 @@
+# as apply/snap-unchanged
+## abox-opencode.service
+# Written by abox from extension opencode's manifest (services.opencode): edit the manifest.
+[Unit]
+Description=opencode: opencode
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/bin/mkdir "-p" "-m" "0755" "<ROOT>/two/run/opencode/contracts"
+ExecStart=<ROOT>/two/opt/abox/node/current/bin/node "<ROOT>/two/opt/abox/extensions/opencode/src/server.ts" "<ROOT>/two/run/opencode/contracts/agent-harness-1.sock"
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+Sockets=abox-opencode-agent-harness-1.socket
+KillMode=mixed
+SyslogIdentifier=abox-opencode
+UMask=0077
+Environment="DISABLE_ERROR_REPORTING=1"
+Environment="DISABLE_TELEMETRY=1"
+Environment="DO_NOT_TRACK=1"
+Environment="NO_COLOR=1"
+Environment="OPENCODE_CONFIG_DIR=/etc/abox/opencode"
+Environment="OPENCODE_DB=<ROOT>/two/home/abox-agent/.local/share/abox/opencode/opencode.db"
+Environment="OPENCODE_DISABLE_AUTOUPDATE=1"
+Environment="OPENCODE_DISABLE_PROJECT_CONFIG=1"
+Environment="OTEL_SDK_DISABLED=true"
+Environment="ABOX_PROVIDE_AGENT_HARNESS_1=<ROOT>/two/run/opencode/contracts/agent-harness-1.sock"
+User=abox-agent
+Group=abox-harness-opencode
+SupplementaryGroups=abox-agent
+WorkingDirectory=<ROOT>/two/home/abox-agent/workspace
+Environment="ABOX_TREE=<ROOT>/two/opt/abox"
+Environment="HOME=<ROOT>/two/home/abox-agent"
+Environment="XDG_RUNTIME_DIR=/run/user/1002"
+Environment="PATH=<ROOT>/two/opt/abox/opencode/bin:<ROOT>/two/opt/abox/bin:<ROOT>/two/opt/abox/node/current/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="ABOX_PROVIDER_ENV=<ROOT>/two/etc/abox/provider-env"
+Environment="ABOX_HARNESS_PORT=49380"
+RuntimeDirectory=opencode
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+LoadCredentialEncrypted=opencode_server_password:<ROOT>/two/etc/credstore.encrypted/abox-opencode-server-password.cred
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=<ROOT>/two/home/abox-agent
+InaccessiblePaths=-<ROOT>/two/home/abox
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RemoveIPC=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryMax=8G
+TasksMax=512
+CPUQuota=400%
+SocketBindDeny=ipv4:tcp:49381-49384
+SocketBindDeny=ipv6:tcp:49381-49384
+InaccessiblePaths=-<ROOT>/two/home/abox-dev
+InaccessiblePaths=-<ROOT>/two/home/abox-agent/.claude
+InaccessiblePaths=-<ROOT>/two/home/abox-agent/.claude.json
+InaccessiblePaths=-<ROOT>/two/home/abox-agent/.hindsight/claude-code
+InaccessiblePaths=-<ROOT>/two/home/abox-agent/.local/share/abox/claude-code
+InaccessiblePaths=-<ROOT>/two/run/claude-code
+TemporaryFileSystem=<ROOT>/two/run/credentials:ro
+BindReadOnlyPaths=-<ROOT>/two/run/credentials/abox-opencode.service
+BindReadOnlyPaths=-<ROOT>/two/var/lib/abox/skills/store:<ROOT>/two/home/abox-agent/.agents/skills
+## abox-agentd.service: changed
+-Documentation=file://<ROOT>/opt/abox/README.md
++Documentation=file://<ROOT>/two/opt/abox/README.md
+-WorkingDirectory=<ROOT>/home/abox/workspace
+-Environment=ABOX_TREE=<ROOT>/opt/abox
+-Environment=HOME=<ROOT>/home/abox
++WorkingDirectory=<ROOT>/two/home/abox/workspace
++Environment=ABOX_TREE=<ROOT>/two/opt/abox
++Environment=HOME=<ROOT>/two/home/abox
+-Environment=PATH=<ROOT>/opt/abox/bin:<ROOT>/opt/abox/node/current/bin:/usr/local/bin:/usr/bin:/bin
+-Environment=ABOX_AGENTD_CONFIG=<ROOT>/etc/abox/config.json
++Environment=PATH=<ROOT>/two/opt/abox/bin:<ROOT>/two/opt/abox/node/current/bin:/usr/local/bin:/usr/bin:/bin
++Environment=ABOX_AGENTD_CONFIG=<ROOT>/two/etc/abox/config.json
+-Environment=ABOX_AGENTD_STATE=<ROOT>/home/abox/.local/state/abox
+-Environment=ABOX_AGENTD_WORKSPACE=<ROOT>/home/abox-agent/workspace
+-Environment=ABOX_AGENTD_REPOS=<ROOT>/home/abox/repos
++Environment=ABOX_AGENTD_STATE=<ROOT>/two/home/abox/.local/state/abox
++Environment=ABOX_AGENTD_WORKSPACE=<ROOT>/two/home/abox-agent/workspace
++Environment=ABOX_AGENTD_REPOS=<ROOT>/two/home/abox/repos
+-Environment=ABOX_AGENTD_PROMPTS=<ROOT>/opt/abox/config/prompts
+-Environment=ABOX_AGENTD_PROMPT_OVERRIDES=<ROOT>/etc/abox/prompts/run
+-Environment=ABOX_AGENTD_STANDBY=<ROOT>/etc/abox/STANDBY
+-Environment=ABOX_AGENTD_RESTART_OWED=<ROOT>/etc/abox/restart-owed
++Environment=ABOX_AGENTD_PROMPTS=<ROOT>/two/opt/abox/config/prompts
++Environment=ABOX_AGENTD_PROMPT_OVERRIDES=<ROOT>/two/etc/abox/prompts/run
++Environment=ABOX_AGENTD_STANDBY=<ROOT>/two/etc/abox/STANDBY
++Environment=ABOX_AGENTD_RESTART_OWED=<ROOT>/two/etc/abox/restart-owed
+-ExecStart=<ROOT>/opt/abox/bin/agentd-wrapper
++ExecStart=<ROOT>/two/opt/abox/bin/agentd-wrapper
+-LoadCredentialEncrypted=provider_deepseek:<ROOT>/etc/credstore.encrypted/abox-provider-deepseek.cred
+ 
++
+-ReadWritePaths=<ROOT>/home/abox
+-InaccessiblePaths=-<ROOT>/home/abox-agent
++ReadWritePaths=<ROOT>/two/home/abox
++InaccessiblePaths=-<ROOT>/two/home/abox-agent
+-InaccessiblePaths=-<ROOT>/home/abox-dev
++InaccessiblePaths=-<ROOT>/two/home/abox-dev
+## opencode.jsonc: changed
+-    "<ROOT>/etc/abox/opencode/AGENTS.md"
++    "<ROOT>/two/etc/abox/opencode/AGENTS.md"
+-    "<ROOT>/home/abox-agent/.agents/skills"
++    "<ROOT>/two/home/abox-agent/.agents/skills"
+-  "model": "deepseek/deepseek-flash",
+-  "agents": {
+-    "title": {
+-      "model": "deepseek/deepseek-flash"
+-    },
+-    "builder": {
+-      "model": "deepseek/deepseek-flash"
+-    },
+-    "reviewer": {
+-      "model": "deepseek/deepseek-flash"
+-    }
+-  },
+-  "providers": {
+-    "deepseek": {
+-      "env": [
+-        "DEEPSEEK_API_KEY"
+-      ],
+-      "settings": {
+-        "baseURL": "https://api.deepseek.com"
+-      },
+-      "models": {
+-        "flash": {
+-          "modelID": "deepseek-flash",
+-          "name": "DeepSeek Flash"
+-        },
+-        "pro": {
+-          "modelID": "deepseek-pro",
+-          "name": "DeepSeek Pro"
+-        }
+-      }
+-    }
+-  },
++  "agents": {},
++  "providers": {},
+-          "/usr/bin/env",
+-          "-u",
+-          "DEEPSEEK_API_KEY",
+-          "<ROOT>/opt/abox/node/current/bin/node",
+-          "<ROOT>/home/abox-agent/.abox/mcp/abox/abox-mcp.ts"
++          "<ROOT>/two/opt/abox/node/current/bin/node",
++          "<ROOT>/two/home/abox-agent/.abox/mcp/abox/abox-mcp.ts"
+## provider-env
+## config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "github": {
+      "auth": "token"
+    },
+    "opencode": {}
+  }
+}
+## manifest: changed
+-.files[0].path = "<ROOT>/etc/abox/config.json"
++.files[0].path = "<ROOT>/two/etc/abox/config.json"
+-.files[1].path = "<ROOT>/etc/abox/instance.json"
++.files[1].path = "<ROOT>/two/etc/abox/instance.json"
+-.files[2].path = "<ROOT>/etc/abox/opencode/AGENTS.md"
++.files[2].path = "<ROOT>/two/etc/abox/opencode/AGENTS.md"
+-.files[3].path = "<ROOT>/etc/abox/opencode/agents/ask.md"
++.files[3].path = "<ROOT>/two/etc/abox/opencode/agents/ask.md"
+-.files[4].path = "<ROOT>/etc/abox/opencode/agents/builder.md"
++.files[4].path = "<ROOT>/two/etc/abox/opencode/agents/builder.md"
+-.files[5].path = "<ROOT>/etc/abox/opencode/agents/explorer.md"
++.files[5].path = "<ROOT>/two/etc/abox/opencode/agents/explorer.md"
+-.files[6].path = "<ROOT>/etc/abox/opencode/agents/lead.md"
++.files[6].path = "<ROOT>/two/etc/abox/opencode/agents/lead.md"
+-.files[7].path = "<ROOT>/etc/abox/opencode/agents/reviewer.md"
++.files[7].path = "<ROOT>/two/etc/abox/opencode/agents/reviewer.md"
+-.files[8].path = "<ROOT>/etc/abox/opencode/agents/triage.md"
++.files[8].path = "<ROOT>/two/etc/abox/opencode/agents/triage.md"
+-.files[9].path = "<ROOT>/etc/abox/opencode/ask/agents/ask.md"
++.files[9].path = "<ROOT>/two/etc/abox/opencode/ask/agents/ask.md"
+-.files[10].path = "<ROOT>/etc/abox/opencode/ask/opencode.jsonc"
++.files[10].path = "<ROOT>/two/etc/abox/opencode/ask/opencode.jsonc"
+-.files[11].path = "<ROOT>/etc/abox/opencode/opencode.jsonc"
++.files[11].path = "<ROOT>/two/etc/abox/opencode/opencode.jsonc"
+-.files[12].path = "<ROOT>/etc/abox/opencode/plugins/abox-repo-env.js"
++.files[12].path = "<ROOT>/two/etc/abox/opencode/plugins/abox-repo-env.js"
+-.files[13].path = "<ROOT>/etc/abox/opencode/session/AGENTS.md"
++.files[13].path = "<ROOT>/two/etc/abox/opencode/session/AGENTS.md"
+-.files[14].path = "<ROOT>/etc/abox/opencode/session/opencode.jsonc"
++.files[14].path = "<ROOT>/two/etc/abox/opencode/session/opencode.jsonc"
+-.files[15].path = "<ROOT>/etc/abox/opencode/session/plugins/abox-repo-env.js"
++.files[15].path = "<ROOT>/two/etc/abox/opencode/session/plugins/abox-repo-env.js"
+-.files[16].path = "<ROOT>/etc/abox/pages/github/app.js"
++.files[16].path = "<ROOT>/two/etc/abox/pages/github/app.js"
+-.files[17].path = "<ROOT>/etc/abox/pages/github/index.html"
++.files[17].path = "<ROOT>/two/etc/abox/pages/github/index.html"
+-.files[18].path = "<ROOT>/etc/abox/pages/github/page.css"
++.files[18].path = "<ROOT>/two/etc/abox/pages/github/page.css"
+-.files[19].path = "<ROOT>/etc/abox/pages/github/repos.js"
++.files[19].path = "<ROOT>/two/etc/abox/pages/github/repos.js"
+-.files[20].path = "<ROOT>/etc/abox/pages/github/view.js"
++.files[20].path = "<ROOT>/two/etc/abox/pages/github/view.js"
+-.files[21].path = "<ROOT>/etc/abox/pages/opencode/app.js"
++.files[21].path = "<ROOT>/two/etc/abox/pages/opencode/app.js"
+-.files[22].path = "<ROOT>/etc/abox/pages/opencode/index.html"
++.files[22].path = "<ROOT>/two/etc/abox/pages/opencode/index.html"
+-.files[23].path = "<ROOT>/etc/abox/pages/opencode/page.css"
++.files[23].path = "<ROOT>/two/etc/abox/pages/opencode/page.css"
+-.files[24].path = "<ROOT>/etc/abox/provider-env"
++.files[24].path = "<ROOT>/two/etc/abox/provider-env"
+-.files[25].path = "<ROOT>/etc/systemd/system/user@1002.service.d/abox-wall.conf"
++.files[25].path = "<ROOT>/two/etc/systemd/system/user@1002.service.d/abox-wall.conf"
+-.files[26].path = "<ROOT>/opt/abox/opencode/.abox-npm"
++.files[26].path = "<ROOT>/two/opt/abox/opencode/.abox-npm"
+-.files[27].path = "<ROOT>/opt/abox/opencode/bin/opencode"
++.files[27].path = "<ROOT>/two/opt/abox/opencode/bin/opencode"
+-.files[28].path = "<ROOT>/opt/abox/opencode/client/.abox-npm"
++.files[28].path = "<ROOT>/two/opt/abox/opencode/client/.abox-npm"
+-.files[29].path = "<ROOT>/opt/abox/opencode/client/bin/opencode"
++.files[29].path = "<ROOT>/two/opt/abox/opencode/client/bin/opencode"
+-.files[30].path = "<ROOT>/usr/lib/tmpfiles.d/abox-harnesses.conf"
++.files[30].path = "<ROOT>/two/usr/lib/tmpfiles.d/abox-harnesses.conf"
+-.files[31].path = "<ROOT>/usr/lib/tmpfiles.d/abox.conf"
++.files[31].path = "<ROOT>/two/usr/lib/tmpfiles.d/abox.conf"
+-.files[32].path = "<ROOT>/usr/local/bin/abox"
++.files[32].path = "<ROOT>/two/usr/local/bin/abox"
+-.files[32].target = "<ROOT>/opt/abox/bin/abox"
++.files[32].target = "<ROOT>/two/opt/abox/bin/abox"

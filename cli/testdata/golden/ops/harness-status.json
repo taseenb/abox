@@ -1,0 +1,122 @@
+{
+  "default": "opencode",
+  "harnesses": [
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "default": true,
+      "version": "1.4.2",
+      "pins": [
+        {
+          "name": "opencode-linux-arm64",
+          "version": "1.0.150",
+          "installed": "1.0.150",
+          "pinned": true
+        }
+      ],
+      "models": [
+        {
+          "role": "default",
+          "ref": "deepseek/deepseek-v4-flash",
+          "key": "sealed"
+        },
+        {
+          "role": "lead",
+          "uses_default": true
+        },
+        {
+          "role": "reviewer",
+          "ref": "deepseek/deepseek-v4-pro",
+          "variant": "high",
+          "key": "sealed"
+        }
+      ],
+      "credential": {
+        "mode": "keys",
+        "providers": [
+          "deepseek"
+        ]
+      },
+      "missing_keys": [],
+      "service": {
+        "unit": "abox-opencode.service",
+        "state": "idle"
+      },
+      "server": {
+        "unit": "abox-dev-opencode.service",
+        "state": "inactive"
+      },
+      "sessions": 0,
+      "runs": {
+        "running": 0,
+        "ended_today": 3,
+        "spend_today_usd": 0.42
+      },
+      "plugins": [
+        "hindsight"
+      ],
+      "mcp_servers": [
+        "hindsight"
+      ],
+      "unwired": []
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude",
+      "default": false,
+      "version": "1.2.0",
+      "pins": [
+        {
+          "name": "@anthropic-ai/claude-code",
+          "version": "2.1.3",
+          "installed": "2.1.1",
+          "pinned": false
+        }
+      ],
+      "models": [
+        {
+          "role": "default",
+          "ref": "anthropic/claude-sonnet-5-5",
+          "key": "sign-in"
+        },
+        {
+          "role": "triage",
+          "ref": "openai/gpt-6-mini",
+          "key": "missing"
+        }
+      ],
+      "credential": {
+        "mode": "sign-in"
+      },
+      "missing_keys": [
+        "openai"
+      ],
+      "signin": {
+        "state": "until",
+        "ends_at": "2027-01-01T08:00:00Z"
+      },
+      "service": {
+        "unit": "abox-claude-code.service",
+        "state": "active",
+        "memory_bytes": 327155712
+      },
+      "server": {
+        "unit": "abox-dev-claude-code.service",
+        "state": "active"
+      },
+      "sessions": 1,
+      "runs": {
+        "running": 1,
+        "ended_today": 0,
+        "spend_today_usd": 1.5
+      },
+      "plugins": [],
+      "mcp_servers": [
+        "hindsight"
+      ],
+      "unwired": [
+        "memory"
+      ]
+    }
+  ]
+}

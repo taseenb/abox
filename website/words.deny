@@ -1,0 +1,39 @@
+# words.deny: the words the website never says (brand/voice.md, "Words to keep out"). tests/website.test.sh reads
+# the page's visible text, its alt, aria-label, data-label and <title>, and fails on any rule below. One rule a line:
+# a word or a phrase, matched whole and in any case; with "=" before it, in this case only. "#" starts a comment.
+dashboard
+=ABOX
+=Abox
+Claude Agent
+free
+# the voice guide's words to keep out
+AI dev team
+teammate
+coworker
+employee
+unbreakable
+bulletproof
+hardened by default
+sandbox
+just works
+seamless
+effortless
+magic
+revolutionary
+supercharge
+10x
+unlock
+empower
+agentic
+AI-powered
+smile again
+best
+fastest
+# "PR" in running copy: "draft pull request", in full
+=PR
+# nothing figurative: no robot, no mascot, no illustration
+robot
+robots
+mascot
+dome
+illustration

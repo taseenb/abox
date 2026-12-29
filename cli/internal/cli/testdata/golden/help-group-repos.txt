@@ -1,0 +1,9 @@
+usage: abox repos <command> [options]
+
+The repositories the box serves. abox repos add adds one; repos list lists them.
+
+commands:
+  repos add SLUG  add a repository
+  repos list      list repositories
+
+abox repos COMMAND -h shows a command's help and options.

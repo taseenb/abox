@@ -1,0 +1,1 @@
+npm install && npm run check   # the TypeScript's types (TypeScript and Node's types, on your machine only)

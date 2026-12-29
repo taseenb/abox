@@ -1,0 +1,30 @@
+/* The Claude page's own rules beyond the kit's (abox.css): the key's form on one line, Claude Code's raw answer. */
+.key-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+.key-form label {
+  flex-basis: 100%;
+  margin: 0;
+}
+.key-form input {
+  flex: 1;
+  min-width: 16rem;
+}
+.key-form p {
+  flex-basis: 100%;
+  margin: 0;
+}
+pre.answer {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--look-line);
+  border-radius: 6px;
+  background: var(--look-raised);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

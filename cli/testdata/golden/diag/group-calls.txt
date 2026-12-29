@@ -1,0 +1,49 @@
+--- healthy gh-hosts static-unit inactive-server no-status idle working blocked error rate-limited progress-ok progress-stalled heartbeat-stale working-with-error c1-escapes-working c1-escapes-blocked hindsight-down
+systemctl is-active --quiet docker.service
+systemctl is-active docker.service
+systemctl is-active abox-github.service
+systemctl is-active abox-github-repo-host-1.socket
+systemctl is-active abox-github-trigger-1.socket
+systemctl is-active abox-hindsight.service
+systemctl is-active abox-opencode.service
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl is-active abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket abox-agentd.service abox-web.service abox-workspace.socket abox-admin.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+--- missing-web-unit web-disabled
+systemctl is-active --quiet docker.service
+systemctl is-active docker.service
+systemctl is-active abox-github.service
+systemctl is-active abox-github-repo-host-1.socket
+systemctl is-active abox-github-trigger-1.socket
+systemctl is-active abox-hindsight.service
+systemctl is-active abox-opencode.service
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl is-active abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket abox-agentd.service abox-workspace.socket abox-admin.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+--- hindsight-off
+systemctl is-active --quiet docker.service
+systemctl is-active docker.service
+systemctl is-active abox-github.service
+systemctl is-active abox-github-repo-host-1.socket
+systemctl is-active abox-github-trigger-1.socket
+systemctl is-active abox-opencode.service
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl is-active abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket abox-agentd.service abox-web.service abox-workspace.socket abox-admin.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+--- live live-role-missing
+systemctl is-active --quiet docker.service
+systemctl is-active docker.service
+systemctl is-active abox-github.service
+systemctl is-active abox-github-repo-host-1.socket
+systemctl is-active abox-github-trigger-1.socket
+systemctl is-active abox-hindsight.service
+systemctl is-active abox-opencode.service
+systemctl is-active abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket abox-agentd.service abox-web.service abox-workspace.socket abox-admin.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket

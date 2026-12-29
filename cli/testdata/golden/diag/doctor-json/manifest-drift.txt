@@ -1,0 +1,3 @@
+# as doctor-json/healthy
+# args: doctor --json
+# exit: 1

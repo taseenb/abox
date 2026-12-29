@@ -1,0 +1,89 @@
+[Unit]
+Description=abox web (this box's web UI)
+Documentation=file://<ROOT>/opt/abox/README.md
+After=abox-agentd.service abox-opencode.service abox-web.socket
+# Its port is abox-web.socket's: stopping or restarting the socket stops or restarts this unit too.
+Requires=abox-web.socket
+# A crash or a stop of the daemon must not leave the page down for good.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# The service account's group is given here, not in /etc/group, so only this unit reads what agentd shares with it.
+User=abox-web
+Group=abox-web
+SupplementaryGroups=abox
+WorkingDirectory=<ROOT>/opt/abox
+StateDirectory=abox-web
+StateDirectoryMode=0700
+Environment=ABOX_TREE=<ROOT>/opt/abox
+Environment=HOME=/var/lib/abox-web
+Environment=PATH=<ROOT>/opt/abox/bin:<ROOT>/opt/abox/node/current/bin:/usr/local/bin:/usr/bin:/bin
+# the box's harness's unit, its manifest's (empty: none): the health page shows it
+Environment=ABOX_HARNESS_UNIT=abox-opencode.service
+# the box's harness, whose option models the configuration holds
+Environment=ABOX_HARNESS=opencode
+# Loopback only, not configurable. The listening socket is fd 0: fd 3 would not survive tsx's child.
+Environment=ABOX_WEB_PORT=49381
+Environment=ABOX_WEB_LISTEN=stdin
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+Environment=ABOX_WEB_STATIC=<ROOT>/opt/abox/web
+Environment=ABOX_WEB_STATE=<ROOT>/home/abox/.local/state/abox
+Environment=ABOX_WEB_INDEX_DIR=/var/lib/abox-web
+Environment=ABOX_WEB_GRANTS=<ROOT>/etc/abox/web/grants
+Environment=ABOX_AGENTD_CONFIG=<ROOT>/etc/abox/config.json
+Environment=ABOX_AGENTD_STANDBY=<ROOT>/etc/abox/STANDBY
+Environment=ABOX_INSTANCE=<ROOT>/etc/abox/instance.json
+# What it changes on the box it asks of the admin helper, root's, over this socket (its group is this unit's account).
+Environment=ABOX_ADMIN_SOCKET=/run/abox-admin/socket
+Environment=NO_COLOR=1
+# The same posture as agentd: no telemetry, no update checks, no catalog fetch, no project config.
+Environment=DO_NOT_TRACK=1
+Environment=DISABLE_TELEMETRY=1
+Environment=DISABLE_ERROR_REPORTING=1
+Environment=OTEL_SDK_DISABLED=true
+
+ExecStart=<ROOT>/opt/abox/bin/web-wrapper
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+KillMode=mixed
+UMask=0077
+
+# No credentials: what it serves was masked when agentd wrote it.
+
+# The only writable path: its own small directory (the index and the used login links).
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+InaccessiblePaths=-<ROOT>/home/abox-agent
+# the person's account: "-" so a box without it still starts
+InaccessiblePaths=-<ROOT>/home/abox-dev
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RemoveIPC=yes
+# Network fence: this machine only, whatever the code does. AF_UNIX is for `systemctl show` and the admin helper.
+IPAddressDeny=any
+IPAddressAllow=127.0.0.0/8 ::1
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=512M
+TasksMax=256
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target
+Also=abox-web.socket

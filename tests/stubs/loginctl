@@ -1,0 +1,3 @@
+#!/bin/sh
+printf 'loginctl %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+exit 0

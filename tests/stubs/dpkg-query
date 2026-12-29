@@ -1,0 +1,29 @@
+#!/bin/sh
+# DPKG_INSTALLED: a space-separated package list; DPKG_STATE: a file of more (the apt-get stub's installs).
+printf 'dpkg-query %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+name=""
+for arg in "$@"; do
+  name=$arg
+done
+# -L PKG: the files a package ships (packages.units: docker-ce ships docker.service), whether DPKG_INSTALLED names it
+# or not (the apt-get stub installs nothing)
+if [ "${1:-}" = "-L" ]; then
+  case "$name" in
+    docker-ce) printf '/usr/bin/dockerd\n/usr/lib/systemd/system/docker.service\n/usr/lib/systemd/system/docker.socket\n' ;;
+    *) printf '/usr/share/doc/%s\n' "$name" ;;
+  esac
+  exit 0
+fi
+# -W -f=FORMAT NAME...: a line "NAME<tab>STATUS" per installed name, as ${Package}\t${Status}\n prints it; each other
+# name on stderr, and the exit 1, as dpkg-query says of a name it does not know
+rc=0
+for arg in "$@"; do
+  case "$arg" in -*) continue ;; esac
+  state=""
+  [ -n "${DPKG_STATE:-}" ] && [ -f "$DPKG_STATE" ] && state=$(tr '\n' ' ' < "$DPKG_STATE")
+  case " ${DPKG_INSTALLED:-} $state " in
+    *" ${arg%%:*} "*) printf '%s\tinstall ok installed\n' "${arg%%:*}" ;;
+    *) printf 'dpkg-query: no packages found matching %s\n' "$arg" >&2; rc=1 ;;
+  esac
+done
+exit "$rc"

@@ -1,0 +1,15 @@
+{
+"_comment":"GitHub's GraphQL answer to issueOrPullRequest by number: 1, 2 and 22 are merged pull requests, 19 and 999999 resolve to nothing. It is a 200 even when it holds `errors`; `code` and `stderr` are what gh made of it.",
+"code":1,
+"stderr":"gh: Could not resolve to an issue or pull request with the number of 19.\nCould not resolve to an issue or pull request with the number of 999999.\n",
+"answer":{
+ "data":{"repository":{
+  "t1":{"__typename":"PullRequest","number":1,"state":"MERGED"},
+  "t2":{"__typename":"PullRequest","number":2,"state":"MERGED"},
+  "t19":null,
+  "t22":{"__typename":"PullRequest","number":22,"state":"MERGED"},
+  "t999999":null}},
+ "errors":[
+  {"type":"NOT_FOUND","path":["repository","t19"],"message":"Could not resolve to an issue or pull request with the number of 19."},
+  {"type":"NOT_FOUND","path":["repository","t999999"],"message":"Could not resolve to an issue or pull request with the number of 999999."}]}
+}

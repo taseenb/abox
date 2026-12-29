@@ -1,0 +1,39 @@
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash",
+        "policies": []
+      }
+    }
+  },
+  "reposTypo": 1
+}

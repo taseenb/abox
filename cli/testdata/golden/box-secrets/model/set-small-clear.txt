@@ -1,0 +1,6 @@
+# args: model set small --clear
+# exit: 0
+--- stdout
+✓ small cleared · session titles use the default model
+✓ Applied · nothing to restart
+--- stderr

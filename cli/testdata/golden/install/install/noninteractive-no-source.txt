@@ -1,0 +1,147 @@
+# as install/fresh
+# args: --admin-user tester --non-interactive
+# exit: 0
+--- stdout
+✓ Preflight · 12 ok, 7 to do
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! GitHub: not connected yet. Run sudo abox github setup
+! Final check: the doctor found 8 warnings. See them with sudo abox doctor
+abox <VERSION> is installed in <ROOT>/opt/abox and runs as the service account abox. Open the web UI with sudo abox web.
+No harness was chosen, so the install added OpenCode. Add another with sudo abox ext add claude-code
+The box is on standby until you add a repository. Run sudo abox repos add, then sudo abox standby off
+log: <ROOT>/var/log/abox/install-<STAMP>.log
+--- stderr
+abox: warning: the default model's provider deepseek has no key, so no work starts. Add one with sudo abox provider login deepseek
+--- calls: changed
+ apt-get install -y -qq ca-certificates curl git rsync gnupg apt-transport-https libatomic1 nftables
+-systemctl --version
+-systemd-run --wait --pipe --collect --quiet --unit=abox-op-github_test-<RAND> --property=DynamicUser=yes --property=User=github --property=RuntimeDirectory=github --property=RuntimeDirectoryMode=0700 --property=RuntimeDirectoryPreserve=yes --property=LoadCredentialEncrypted=github_token:<ROOT>/etc/credstore.encrypted/.rotate.<SUFFIX> --property=KillMode=mixed --property=SyslogIdentifier=abox-op-github --property=UMask=0077 --property=NoNewPrivileges=yes --property=PrivateTmp=yes --property=PrivateDevices=yes --property=ProtectHome=yes --property=ProtectSystem=strict --property=ProtectKernelTunables=yes --property=ProtectKernelModules=yes --property=ProtectKernelLogs=yes --property=ProtectControlGroups=yes --property=ProtectClock=yes --property=ProtectHostname=yes --property=RestrictNamespaces=yes --property=RestrictSUIDSGID=yes --property=RestrictRealtime=yes --property=LockPersonality=yes --property=SystemCallArchitectures=native --property=SystemCallFilter=@system-service --property=SystemCallErrorNumber=EPERM --property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_NET_BIND_SERVICE --property=TemporaryFileSystem=<ROOT>/run:ro <ROOT>/etc/abox:ro <ROOT>/var/lib:ro <ROOT>/var/backups:ro <ROOT>/var/log/abox:ro --property=BindReadOnlyPaths=-<ROOT>/run/systemd/journal -<ROOT>/run/systemd/notify -<ROOT>/run/systemd/resolve -<ROOT>/run/systemd/userdb <ROOT>/opt/abox/extensions/github -<ROOT>/etc/abox/ext/github -<ROOT>/run/credentials/abox-op-github_test-<RAND>.service --property=InaccessiblePaths=-<ROOT>/etc/credstore.encrypted -<ROOT>/etc/credstore -<ROOT>/etc/shadow -<ROOT>/etc/gshadow -<ROOT>/etc/ssh -<ROOT>/etc/sudoers -<ROOT>/etc/sudoers.d -<ROOT>/home/abox -<ROOT>/home/abox-agent -<ROOT>/home/tester --property=RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 --property=IPAddressDeny=127.0.0.0/8 ::1/128 169.254.0.0/16 fe80::/10 224.0.0.0/4 ff00::/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 255.255.255.255/32 fc00::/7 --property=RuntimeMaxSec=60 --setenv=PATH=/usr/sbin:/usr/bin:/sbin:/bin <ROOT>/opt/abox/node/current/bin/node <ROOT>/opt/abox/runner/src/extmain.ts op test <ROOT>/opt/abox/extensions/github/main.ts
+-systemd-run --wait --pipe --collect --quiet --unit=abox-probe-<NAME>-<PID>-<RAND> --property=LoadCredentialEncrypted=provider_deepseek:<ROOT>/etc/credstore.encrypted/.rotate.<SUFFIX> --property=NoNewPrivileges=yes --property=PrivateTmp=yes --property=ProtectSystem=strict --property=ProtectHome=read-only --property=UMask=0077 --setenv=HOME=/tmp --setenv=NO_COLOR=1 <ROOT>/opt/abox/bin/abox probe llm --credential provider_deepseek --base-url https://api.deepseek.com --model deepseek-flash
+-http GET https://api.deepseek.com/models (bearer)
+-http POST https://api.deepseek.com/chat/completions (bearer)
+-dpkg-query -W -f=${Status}\t${Version}\n docker-ce
+-systemctl --version
+-systemd-run --wait --pipe --collect --quiet --unit=abox-op-github_test-<RAND> --property=DynamicUser=yes --property=User=github --property=RuntimeDirectory=github --property=RuntimeDirectoryMode=0700 --property=RuntimeDirectoryPreserve=yes --property=LoadCredentialEncrypted=github_token:<ROOT>/etc/credstore.encrypted/abox-github-token.cred --property=KillMode=mixed --property=SyslogIdentifier=abox-op-github --property=UMask=0077 --property=NoNewPrivileges=yes --property=PrivateTmp=yes --property=PrivateDevices=yes --property=ProtectHome=yes --property=ProtectSystem=strict --property=ProtectKernelTunables=yes --property=ProtectKernelModules=yes --property=ProtectKernelLogs=yes --property=ProtectControlGroups=yes --property=ProtectClock=yes --property=ProtectHostname=yes --property=RestrictNamespaces=yes --property=RestrictSUIDSGID=yes --property=RestrictRealtime=yes --property=LockPersonality=yes --property=SystemCallArchitectures=native --property=SystemCallFilter=@system-service --property=SystemCallErrorNumber=EPERM --property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_NET_BIND_SERVICE --property=TemporaryFileSystem=<ROOT>/run:ro <ROOT>/etc/abox:ro <ROOT>/var/lib:ro <ROOT>/var/backups:ro <ROOT>/var/log/abox:ro --property=BindReadOnlyPaths=-<ROOT>/run/systemd/journal -<ROOT>/run/systemd/notify -<ROOT>/run/systemd/resolve -<ROOT>/run/systemd/userdb <ROOT>/opt/abox/extensions/github -<ROOT>/etc/abox/ext/github -<ROOT>/run/credentials/abox-op-github_test-<RAND>.service --property=InaccessiblePaths=-<ROOT>/etc/credstore.encrypted -<ROOT>/etc/credstore -<ROOT>/etc/shadow -<ROOT>/etc/gshadow -<ROOT>/etc/ssh -<ROOT>/etc/sudoers -<ROOT>/etc/sudoers.d -<ROOT>/home/abox -<ROOT>/home/abox-agent -<ROOT>/home/tester --property=RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 --property=IPAddressDeny=127.0.0.0/8 ::1/128 169.254.0.0/16 fe80::/10 224.0.0.0/4 ff00::/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 255.255.255.255/32 fc00::/7 --property=RuntimeMaxSec=60 --setenv=PATH=/usr/sbin:/usr/bin:/sbin:/bin <ROOT>/opt/abox/node/current/bin/node <ROOT>/opt/abox/runner/src/extmain.ts op test <ROOT>/opt/abox/extensions/github/main.ts
+--- tree: changed
+-etc/credstore.encrypted/abox-github-token.cred f 600
+-etc/credstore.encrypted/abox-provider-deepseek.cred f 600
+--- etc/abox/instance.json: changed
+-.secrets.items[1].name = "github_token"
+-.secrets.items[1].file = "<ROOT>/etc/credstore.encrypted/abox-github-token.cred"
++.secrets.items[1].name = "opencode_server_password"
++.secrets.items[1].file = "<ROOT>/etc/credstore.encrypted/abox-opencode-server-password.cred"
+-.secrets.items[2].name = "opencode_server_password"
+-.secrets.items[2].file = "<ROOT>/etc/credstore.encrypted/abox-opencode-server-password.cred"
+-.secrets.items[2].provenance = "created"
+-.secrets.items[3].name = "provider_deepseek"
+-.secrets.items[3].file = "<ROOT>/etc/credstore.encrypted/abox-provider-deepseek.cred"
+-.secrets.items[3].provenance = "created"
+-.extensions.github.options_hash = "sha256:2eb0027a1d2bf355e5bb4e391562276824d57e544cefb0a4a7b3a6e94102e676"
++.extensions.github.options_hash = "sha256:00854ca682e4587e390eae3c436a9ee3ddb4f49e4ccf0c2f7d76643c432605e9"
+--- etc/abox/config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "github": {}
+  }
+}
+--- home/tester/.abox/config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "github": {}
+  }
+}
+--- var/log/abox/install-<STAMP>.log: changed
+-   the test of github_token did not pass (no answer from GitHub), which does not say that it is wrong, so it is sealed
+-   github_token sealed (abox-github-token.cred)
+-llm: ok (deepseek-flash)
+-   provider_deepseek sealed (abox-provider-deepseek.cred)
+-  Provider deepseek key (provider_deepseek)     sealed  abox-provider-deepseek.cred
+-  Sealing key                                   host
++   provider deepseek has no key yet. Run sudo abox provider login deepseek to seal one
++  Provider deepseek key (provider_deepseek)     MISSING  (sudo abox provider login deepseek)
++  Sealing key                                   unknown
+-✗ github: token: no answer from GitHub
+-abox: warning: extension github: its credentials did not pass the test (above). If they are wrong, seal others (sudo abox github token, or the extension's page), then run sudo abox auth test github
+-   model key present
++extension github: not connected yet. Run sudo abox github setup
++abox: warning: the default model's provider deepseek has no key, so no work starts. Add one with sudo abox provider login deepseek
+-  [ok]   provider deepseek — key sealed (provider_deepseek)
++  [warn] provider deepseek — no key sealed. Run sudo abox provider login deepseek
+-doctor: 42 ok, 0 planned, 7 warning(s), 0 failure(s)
++doctor: 41 ok, 0 planned, 8 warning(s), 0 failure(s)

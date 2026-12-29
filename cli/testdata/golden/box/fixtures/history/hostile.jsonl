@@ -1,0 +1,5 @@
+{"ts":"2020-11-01T10:00:00.000Z","run_id":"h1","source":"github","thread":"o/a#1","repo":"o/a","stage":"run_started","thread_url":"https://github.com/o/a/issues/1","trigger":{"comment_id":1,"comment_kind":"thread","author":"x\u001b]0;pwned\u0007y\u009bz"}}
+{"ts":"2020-11-01T10:00:05.000Z","run_id":"h1","source":"github","thread":"o/a#1","repo":"o/a","stage":"blocked","reason":"tests failed: \u001b[31mred\u001b[0m and a reason that goes on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on\nsecond line","cost_total_usd":0.01}
+{"ts":"yesterday","run_id":"h2","source":"github","thread":"o/a#2","repo":"o/a","stage":"run_started","thread_url":"https://github.com/o/a/issues/2"}
+{"ts":"2020-11-01T11:00:00.000Z","run_id":"h3","source":"github","thread":"o/e\u001b[2Jvil#3","repo":"o/e\u001b[2Jvil","stage":"run_started","thread_url":"https://github.com/o/e\u001b[2Jvil/issues/3","model":"m/\u0085x"}
+{"ts":"2020-11-01T11:00:01.000Z","run_id":"h3","source":"github","thread":"o/e\u001b[2Jvil#3","repo":"o/e\u001b[2Jvil","stage":"run_finished","verdict":"deli\u0007vered"}

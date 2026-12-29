@@ -1,0 +1,107 @@
+[Unit]
+Description=abox agentd — the agents' work orchestrator
+Documentation=file://<ROOT>/opt/abox/README.md
+# after the harnesses' sockets, never their services: each socket starts its harness on first use
+After=network-online.target abox-opencode-agent-harness-1.socket abox-agentd.socket abox-control.socket
+# its own sockets, run-state@1's (abox-agentd.socket) and the control API's (abox-control.socket, root's alone):
+# started with it, stopped and restarted with it (PartOf=)
+Wants=network-online.target abox-agentd.socket abox-control.socket
+# A transient harness restart must not stop the daemon for good: it reconnects and wakes orphaned turns itself.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=abox
+Group=abox
+# The groups of the providers' sockets it reads (/run/abox-svc/trigger-1, repo-host-1, agent-harness-1): the
+# agents' account is in none (tests/core-groups.test.sh).
+SupplementaryGroups=abox-trigger-1 abox-repo-host-1 abox-agent-harness-1
+# run-state@1's socket, handed as run-state-1 (daemon/runstate.ts), and the control API's, handed as control
+# (daemon/controlsock.ts): agentd serves both, no group needed
+Sockets=abox-agentd.socket abox-control.socket
+WorkingDirectory=<ROOT>/home/abox/workspace
+Environment=ABOX_TREE=<ROOT>/opt/abox
+Environment=HOME=<ROOT>/home/abox
+Environment=XDG_RUNTIME_DIR=/run/user/1001
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus
+Environment=PATH=<ROOT>/opt/abox/bin:<ROOT>/opt/abox/node/current/bin:/usr/local/bin:/usr/bin:/bin
+Environment=ABOX_AGENTD_CONFIG=<ROOT>/etc/abox/config.json
+# the box's harness's unit, its manifest's (empty: none)
+Environment=ABOX_HARNESS_UNIT=abox-opencode.service
+# the box's harness, whose option models the configuration holds
+Environment=ABOX_HARNESS=opencode
+# the installed harnesses, ID:ALIAS each (the default first): a run starts on any, its task may name it by either
+Environment=ABOX_HARNESSES=opencode:opencode
+# the release's harnesses' env_prefixes: no provider or repository variable under one (but a key variable)
+Environment=ABOX_HARNESS_ENV_PREFIXES=ANTHROPIC_,CLAUDE_,OPENCODE_
+# the secrets catalog's keys under them, which a repository value may use
+Environment=ABOX_HARNESS_ENV_KEYS=ANTHROPIC_API_KEY
+# the repo hosts' env_prefixes: no provider or repository variable under one, and agentd's runs never carry one
+Environment=ABOX_REPO_HOST_ENV_PREFIXES=
+Environment=ABOX_AGENTD_STATE=<ROOT>/home/abox/.local/state/abox
+Environment=ABOX_AGENTD_WORKSPACE=<ROOT>/home/abox-agent/workspace
+Environment=ABOX_AGENTD_REPOS=<ROOT>/home/abox/repos
+Environment=ABOX_AGENTD_WORKSPACE_SOCKET=/run/abox-workspace/socket
+Environment=ABOX_AGENTD_PROMPTS=<ROOT>/opt/abox/config/prompts
+Environment=ABOX_AGENTD_PROMPT_OVERRIDES=<ROOT>/etc/abox/prompts/run
+Environment=ABOX_AGENTD_STANDBY=<ROOT>/etc/abox/STANDBY
+Environment=ABOX_AGENTD_RESTART_OWED=<ROOT>/etc/abox/restart-owed
+Environment=NO_COLOR=1
+# No telemetry, no update checks, no model-catalog fetch, and no project-level
+# harness config that could weaken the managed policies.
+Environment=DO_NOT_TRACK=1
+Environment=DISABLE_TELEMETRY=1
+Environment=DISABLE_ERROR_REPORTING=1
+Environment=OTEL_SDK_DISABLED=true
+
+ExecStart=<ROOT>/opt/abox/bin/agentd-wrapper
+# agentd reads its configuration, the capacity and the provider env again and lists the providers' sockets on SIGHUP
+# (abox's reload, ext.CoreUnits; abox waits for status.json's reload.digest). A SIGHUP that comes while it loads,
+# before its handler, ends it: restarted.
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartForceExitStatus=SIGHUP
+RestartSec=5
+TimeoutStopSec=30
+KillMode=mixed
+UMask=0077
+
+# No code-host credential: agentd reaches its sources and its repo host through the providers' sockets (trigger@1 and
+# repo-host@1, in /run/abox-svc), and git's credential for one operation comes from the repo host.
+# The provider keys, only so agentd can redact their values from what it publishes; none is passed on. No line when no
+# key is sealed: systemd refuses to start a unit whose credential file is missing.
+
+
+# No privilege gain, read-only system, writable only in the agent's home.
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=<ROOT>/home/abox
+InaccessiblePaths=-<ROOT>/home/abox-agent
+# the person's account: "-" so a box without it still starts
+InaccessiblePaths=-<ROOT>/home/abox-dev
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+# No ProcSubset=pid: it would hide /proc/meminfo, whose MemAvailable the live headroom check reads before each start.
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RemoveIPC=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryMax=4G
+# A git child that takes too much memory is ended alone, not agentd and every run with it.
+OOMPolicy=continue
+TasksMax=256
+CPUQuota=200%
+
+# Without [Install] the unit could not be enabled (no start at boot; the doctor fails it).
+[Install]
+WantedBy=multi-user.target

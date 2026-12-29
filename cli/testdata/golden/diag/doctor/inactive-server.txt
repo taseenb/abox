@@ -1,0 +1,18 @@
+# as doctor/healthy
+# args: doctor
+# exit: 1
+--- stdout: changed
+-  [ok]   extension opencode — abox-opencode.service is idle (starts on use)
+-  [warn] extension opencode — provides agent-harness@1: abox-opencode-agent-harness-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/agent-harness-1/opencode.sock and its /health
++  [fail] extension opencode — abox-opencode.service is inactive. Run sudo systemctl status abox-opencode.service to see why
++  [fail] extension opencode — provides agent-harness@1: abox-opencode-agent-harness-1.socket is inactive. Run sudo systemctl status abox-opencode-agent-harness-1.socket to see why
+-  [ok]   units active — running; abox-opencode.service is idle (starts on use)
++  [fail] units active — not active: abox-opencode.service abox-opencode-agent-harness-1.socket
+-  [ok]   OpenCode server — idle (starts on use): not asked, which would start it. agentd checks its models at its first run
++  [ok]   OpenCode server — unit installed, live probe skipped (test mode)
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 45 ok, 0 planned, 8 warning(s), 3 failure(s)
++
++Run sudo abox doctor --fix to repair safe drift.
++This check's log:         <ROOT>/var/log/abox/doctor-<STAMP>.log
++Install logs:             <ROOT>/var/log/abox

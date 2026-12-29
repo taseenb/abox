@@ -1,0 +1,26 @@
+file gh_token abox-gh-token.cred /r/etc/credstore.encrypted/abox-gh-token.cred
+file llm_api_key abox-llm-api-key.cred /r/etc/credstore.encrypted/abox-llm-api-key.cred
+file opencode_server_password abox-opencode-server-password.cred /r/etc/credstore.encrypted/abox-opencode-server-password.cred
+file hindsight_db_password abox-hindsight-db-password.cred /r/etc/credstore.encrypted/abox-hindsight-db-password.cred
+file provider_deepseek abox-provider-deepseek.cred /r/etc/credstore.encrypted/abox-provider-deepseek.cred
+file provider_my.x-y abox-provider-my.x-y.cred /r/etc/credstore.encrypted/abox-provider-my.x-y.cred
+file a_b_c abox-a-b-c.cred /r/etc/credstore.encrypted/abox-a-b-c.cred
+id [deepseek] valid
+id [moonshotai-cn] valid
+id [a1] valid
+id [x.y] valid
+id [] invalid
+id [Deep] invalid
+id [a_b] invalid
+id [-x] invalid
+id [.x] invalid
+id [a b] invalid
+id [a/b] invalid
+id [ö] invalid
+id [aö] invalid
+id [é1] invalid
+ref [groq/openai/gpt-oss-20b] [groq]
+ref [deepseek/flash] [deepseek]
+ref [noslash] [noslash]
+ref [/x] []
+ref [x/] [x]

@@ -1,0 +1,40 @@
+{
+  "valid": true,
+  "problems": [],
+  "harness": {
+    "id": "opencode",
+    "state": "unchanged",
+    "dir": "<ROOT>/etc/abox/opencode",
+    "lines": [],
+    "diff": [],
+    "more": 0,
+    "problems": []
+  },
+  "units": [
+    {
+      "unit": "abox-opencode.service",
+      "action": "restart",
+      "why": [
+        "ask",
+        "commands",
+        "opencode.jsonc",
+        "plugins"
+      ]
+    },
+    {
+      "unit": "abox-agentd.service",
+      "action": "reload",
+      "why": [
+        "abox-opencode.service restarts"
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "id": "ext-oc",
+      "action": "install",
+      "version": "1.0.0",
+      "lines": []
+    }
+  ]
+}

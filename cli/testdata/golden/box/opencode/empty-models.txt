@@ -1,0 +1,17 @@
+# as opencode/model-only
+# fixture: render-empty-models.json
+# exit: 0
+--- stdout: changed
+-  "model": "vendor/a/b",
+-  "agents": {
+-    "title": {
+-      "model": "vendor/a/b"
+-    },
+-    "builder": {
+-      "model": "vendor/a/b"
+-    },
+-    "reviewer": {
+-      "model": "vendor/a/b"
+-    }
+-  },
++  "agents": {},

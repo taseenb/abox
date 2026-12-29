@@ -1,0 +1,11 @@
+$ abox opencode files remove plugin notify
+exit 0
+config sync: true
+editor: []
+questions: ["Remove plugin notify (<ROOT>/home/tester/.abox/opencode/plugins/notify.js, <ROOT>/home/tester/.abox/opencode/plugins/notify.ts)? [y/N] "]
+--- stdout
+removed plugin notify
+--- stderr
+--- file plugins/notify.js
+<missing>--- file plugins/notify.ts
+<missing>

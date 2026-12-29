@@ -1,0 +1,5 @@
+# args: history --project tools
+# exit: 0
+--- stdout
+no runs of the project tools in <ROOT>/home/abox/.local/state/abox/runs.jsonl
+--- stderr

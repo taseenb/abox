@@ -1,0 +1,14 @@
+# as doctor/healthy
+# args: doctor
+# exit: 1
+--- stdout: changed
+-  [ok]   web account — abox-web (marker, nologin, its own uid and group, no supplementary groups)
++  [warn] web account — abox-web can read 2 paths of <ROOT>/home/abox that agentd does not share (<ROOT>/home/abox/.config/gh, <ROOT>/home/abox/.config/gh/hosts.yml). Run sudo abox doctor --fix to remove their group and other access. Nothing is deleted
+-  [ok]   code-host login — no code-host login in the service account's home
++  [fail] code-host login — <ROOT>/home/abox/.config/gh/hosts.yml contains an OAuth token: a code-host credential in plain text beside the sealed one, so install and upgrade are refused until it is removed: sudo -u abox -H gh auth logout --hostname github.com
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 45 ok, 0 planned, 10 warning(s), 1 failure(s)
++
++Run sudo abox doctor --fix to repair safe drift.
++This check's log:         <ROOT>/var/log/abox/doctor-<STAMP>.log
++Install logs:             <ROOT>/var/log/abox

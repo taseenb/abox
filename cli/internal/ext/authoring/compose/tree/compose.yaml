@@ -1,0 +1,26 @@
+# __NAME__'s Compose project: a Redis for the agents on the box's loopback. Because this file is here, abox writes the
+# extension's unit (abox-__ID__.service, a root oneshot: `docker compose up -d --wait`, `docker compose stop`), names the
+# project abox-__ID__, requires docker and pulls the pinned images of extension.json before it starts. A container runs
+# what its image runs; abox reads this file as text and refuses what would reach beyond it (a host path that is not one
+# of the extension's data folders, a port that is not on 127.0.0.1, privileged, the host's namespaces).
+# The networks block names the network's bridge. By that name abox's firewall keeps the containers off the box and the
+# local network, so abox refuses a file without it, or with another network.
+networks:
+  default:
+    driver_opts:
+      com.docker.network.bridge.name: ${ABOX_BRIDGE:?abox sets it}
+
+services:
+  redis:
+    image: ${ABOX_IMAGE_REDIS:?the image missing}
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${__ENV___PORT:?the port missing}:6379"
+    volumes:
+      - /var/lib/__ID__/data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5

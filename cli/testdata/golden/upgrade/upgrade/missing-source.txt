@@ -1,0 +1,6 @@
+# as upgrade/help
+# args: upgrade --source <WORK>/nope
+# exit: 1
+--- stdout
+--- stderr
+abox: source directory not found: <WORK>/nope

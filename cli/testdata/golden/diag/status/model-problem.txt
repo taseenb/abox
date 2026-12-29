@@ -1,0 +1,23 @@
+# args: status
+# exit: 0
+--- stdout
+BOX  box1 (this machine) · abox <VERSION>
+  Harness     OpenCode · key: deepseek
+  Agents      ● working: building o/r#8
+  Runs        1 running
+  Spend       unlimited · deepseek/deepseek-flash has no price
+  Models      default   deepseek/deepseek-flash
+              small     deepseek/deepseek-flash
+              abox      = default
+              triage    = default
+              lead      = default
+              builder   = default
+              reviewer  = default
+              explorer  = default
+  Extensions  OpenCode · Docker · GitHub · Memory
+  Config      ~/.abox/config.json (valid)
+
+✗ The agents cannot use the model (no model is configured: sudo abox model set default PROVIDER/MODEL). Run sudo abox doctor to check it
+Next: sudo abox doctor
+More detail: sudo abox status -v
+--- stderr

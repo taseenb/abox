@@ -1,0 +1,7 @@
+# args: model set small deepseek/deepseek-flash
+# exit: 0
+--- stdout
+✓ small → deepseek/deepseek-flash  $0.15 in / $0.6 out per 1M
+✓ Applied · nothing to restart
+✓ deepseek's key works
+--- stderr

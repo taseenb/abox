@@ -1,0 +1,11 @@
+# args: status
+# exit: 0
+--- stdout
+BOX  box1 (this machine) · abox <VERSION>
+  Phase       the foundation only (no runtimes, secrets or units yet)
+
+✗ The configuration is not deployed (no <ROOT>/phase1/etc/abox/config.json). Run sudo abox doctor to check it
+✗ Only the foundation is installed. Run sudo abox doctor to check it
+Next: sudo abox doctor
+More detail: sudo abox status -v
+--- stderr

@@ -1,0 +1,42 @@
+systemd-run
+  --unit=abox-dev-session-claude-code-5e55a0e1.service
+  --pty
+  --quiet
+  --collect
+  --uid=abox-dev
+  --gid=abox-dev
+  --working-directory=/home/abox-dev/work/web
+  -p ProtectSystem=strict
+  -p ProtectHome=read-only
+  -p ReadWritePaths=/home/abox-dev
+  -p InaccessiblePaths=-/home/abox-agent
+  -p InaccessiblePaths=-/home/abox
+  -p NoNewPrivileges=yes
+  -p PrivateTmp=yes
+  -p PrivateDevices=yes
+  -p ProtectKernelTunables=yes
+  -p ProtectKernelModules=yes
+  -p ProtectControlGroups=yes
+  -p ProtectProc=invisible
+  -p RestrictSUIDSGID=yes
+  -p RestrictRealtime=yes
+  -p LockPersonality=yes
+  -p RestrictNamespaces=yes
+  -p SystemCallArchitectures=native
+  -p CapabilityBoundingSet=
+  -p AmbientCapabilities=
+  -p RemoveIPC=yes
+  -p RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+  -p TemporaryFileSystem=/run/credentials:ro
+  -p BindReadOnlyPaths=-/run/credentials/abox-dev-session-claude-code-5e55a0e1.service
+  -p ExecStopPost=+/bin/rm -f /run/abox-sessions/abox-dev-session-claude-code-5e55a0e1.service.json
+  -p BindReadOnlyPaths=/etc/abox/claude-code/session:/etc/claude-code
+  -E HOME=/home/abox-dev
+  -E USER=abox-dev
+  -E PATH=/home/abox-dev/.local/share/mise/shims:/opt/abox/bin:/usr/bin:/bin
+  -E TERM=xterm-256color
+  -E COLORTERM=truecolor
+  -E LANG=en_GB.UTF-8
+  --
+  /opt/abox/extensions/claude-code/bin/claude-tui-wrapper
+  -c

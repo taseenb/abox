@@ -1,0 +1,7 @@
+# as upgrade/help
+# args: upgrade --bogus
+# exit: 2
+--- stdout
+--- stderr
+abox: unknown option: --bogus
+usage: abox upgrade [options]

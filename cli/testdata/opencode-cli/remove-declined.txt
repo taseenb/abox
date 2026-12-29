@@ -1,0 +1,13 @@
+$ abox opencode files remove command review
+exit 0
+config sync: false
+editor: []
+questions: ["Remove command review (<ROOT>/home/tester/.abox/opencode/commands/review.md)? [y/N] "]
+--- stdout
+not removed
+--- stderr
+--- file commands/review.md
+---
+description: reviews a change
+---
+Review $ARGUMENTS

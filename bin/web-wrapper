@@ -1,0 +1,21 @@
+#!/bin/sh
+# abox web entry point: the read-only web server (runner/src/webd.ts). No lock: a second instance cannot bind the port.
+set -eu
+
+ABOX_TREE="${ABOX_TREE:-/opt/abox}"
+TSX="${TSX_BIN:-$ABOX_TREE/runner/node_modules/.bin/tsx}"
+ENTRY="${ABOX_WEB_ENTRY:-$ABOX_TREE/runner/src/webd.ts}"
+
+PATH="$ABOX_TREE/node/current/bin:$PATH"
+export PATH
+
+# Defence in depth for a manual run (the unit sets these too)
+DO_NOT_TRACK=1
+DISABLE_TELEMETRY=1
+DISABLE_ERROR_REPORTING=1
+OTEL_SDK_DISABLED=true
+export DO_NOT_TRACK DISABLE_TELEMETRY DISABLE_ERROR_REPORTING OTEL_SDK_DISABLED
+
+[ -x "$TSX" ] || { echo "missing tsx at $TSX" >&2; exit 1; }
+
+exec "$TSX" "$ENTRY" "$@"

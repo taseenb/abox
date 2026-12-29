@@ -1,0 +1,11 @@
+# args: web status
+# exit: 0
+--- stdout
+abox web
+
+  Unit:       abox-web.service   inactive   disabled
+  Listening:  127.0.0.1:49381 (healthz ok, abox 0.5.1-dev)
+  Choice:     off (sudo abox web enable)
+
+  A login link: sudo abox web
+--- stderr

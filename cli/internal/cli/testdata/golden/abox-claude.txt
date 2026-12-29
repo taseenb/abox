@@ -1,0 +1,21 @@
+usage: abox claude [OWNER/REPO|PROJECT] [FLAGS]
+usage: abox claude <command> [options]
+
+Opens Claude (the claude-code harness) in a session folder of a repository or a project. Claude runs
+on the box under your own account, so it can commit and push through the gateway. With no repository
+or project named, abox lists them to choose from. Flags go to the harness as they are. Run abox
+claude acme/web -c to continue the last conversation in acme/web. Run abox push --pr in the
+session's folder, or abox push OWNER/REPO|PROJECT --pr on your computer, to push the work and open
+draft changes.
+
+Sign a session in with /login inside it. abox claude login signs in the agents.
+
+abox claude COMMAND runs abox harness COMMAND claude-code. abox claude status shows Claude's own
+sign-in.
+
+commands:
+  claude login   sign the harness in with its own account
+  claude logout  sign the harness out
+  claude status  show whether the harness is signed in
+
+abox claude COMMAND -h shows a command's help and options.

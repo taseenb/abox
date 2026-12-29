@@ -1,0 +1,25 @@
+usage: abox [-b BOX] <command> [options]
+
+Basics
+  ping               answer pong
+  version            print the version
+  nothing            return no result
+  logs               tail the log of the box
+  refresh            refresh this machine, then the box
+
+Setup
+  repos add SLUG     add a repository
+  repos list         list repositories
+  web install [DIR]  install a UI build
+  net ssh add HOST   trust a host's key
+  net ssh list       list the trusted hosts
+
+Other
+  hostile            print what an attacker wrote
+  html               print markup
+  fail KIND          fail in a chosen way
+  stream             write as it goes
+  needs tty          wants a terminal
+
+abox COMMAND -h shows a command's help and options.
+-v (--verbose) shows more detail. --json prints JSON. Exit codes: 0 done, 1 failed, 2 wrong usage.

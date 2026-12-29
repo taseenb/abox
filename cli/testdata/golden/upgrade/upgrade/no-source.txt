@@ -1,0 +1,7 @@
+# as upgrade/help
+# args: upgrade
+# exit: 2
+--- stdout
+--- stderr
+abox: upgrade on the box needs --source DIR, the folder of the new release
+usage: abox upgrade [options]

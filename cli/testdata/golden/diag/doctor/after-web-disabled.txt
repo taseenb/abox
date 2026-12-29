@@ -1,0 +1,3 @@
+# as doctor/healthy
+# args: doctor
+# exit: 0

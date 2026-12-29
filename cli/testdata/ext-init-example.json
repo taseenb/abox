@@ -1,0 +1,26 @@
+{
+  "$schema": "./extension.schema.json",
+  "format": 1,
+  "id": "example",
+  "version": "0.1.0",
+  "name": "Example",
+  "description": "What example gives the box and its agents, in one sentence.",
+  "icon": "icon.png",
+  "ops": {
+    "hello": {
+      "summary": "Say hello",
+      "args": { "name": { "type": "string", "description": "Who to greet (world when absent)." } }
+    }
+  },
+  "options": {
+    "port": { "type": "number", "format": "port", "default": 16379, "description": "Redis's port on the box's loopback." }
+  },
+  "capabilities": { "docker": { "images": { "redis": "docker.io/library/redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe" } } },
+  "services": {
+    "heartbeat": {},
+    "example": { "env": { "EXAMPLE_PORT": "{{options.port}}" } }
+  },
+  "checks": [{ "name": "heartbeat" }],
+  "data": { "owners": { "/var/lib/example/data": 999 } },
+  "agents": { "env": { "EXAMPLE_URL": "redis://127.0.0.1:{{options.port}}" } }
+}

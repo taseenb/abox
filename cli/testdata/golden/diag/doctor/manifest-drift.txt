@@ -1,0 +1,13 @@
+# as doctor/healthy
+# args: doctor
+# exit: 1
+--- stdout: changed
+-  [ok]   manifest — ownership and modes match
++  [fail] manifest — drift detected. Run sudo abox doctor --fix
++      [fail] <ROOT>/opt/abox/bin mode 700, expected 0755
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 46 ok, 0 planned, 9 warning(s), 1 failure(s)
++
++Run sudo abox doctor --fix to repair safe drift.
++This check's log:         <ROOT>/var/log/abox/doctor-<STAMP>.log
++Install logs:             <ROOT>/var/log/abox

@@ -1,0 +1,6 @@
+# args: model set default deepseek/deepseek-flash --no-test
+# exit: 0
+--- stdout
+✓ default → deepseek/deepseek-flash  $0.15 in / $0.6 out per 1M
+✓ Applied · OpenCode restarted
+--- stderr

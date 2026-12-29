@@ -1,0 +1,160 @@
+## PUSH1: a CI file waits for a person: nothing is pushed until a listed person's go, then the draft says who approved it
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L tests <run-1> o/r#1
+L paused <run-1> o/r#1
+L run_started <run-2> o/r#1
+L control <run-2> o/r#1
+L tests <run-2> o/r#1
+L delivery <run-2> o/r#1
+L run_finished <run-2> o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"**This work needs your approval before abox pushes it.** It changes a security-sensitive file:\n\n- `.github/workflows/ci.yml`\n\nThe tests passed. abox found no secret in the change. Nothing is pushed yet. A changed CI file can run as soon as abox pushes it, with the repository's secrets.\n\n**This push will fail:** The token has no workflow scope, so GitHub refuses a push that changes `.github/workflows/`. Give the token the workflow scope on GitHub, or seal a token that has it.\n\nImplemented feature.txt and ran the tests.\n\n<details><summary>What changes in these files</summary>\n\n```diff\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nnew file mode 100644\nindex 0000000..c87443c\n--- /dev/null\n+++ b/.github/workflows/ci.yml\n@@ -0,0 +1 @@\n+name: ci\n```\n\n</details>\n\n`/abox go` approves it: abox pushes this change and opens a draft pull request. Reply to ask for something else, or `/abox stop` to end the task.\n\n<sub>abox · approval · $0.0020 · run <run-1></sub>\n\n<!-- abox-approval:<run-1> -->"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"@mallory is not on this box's people list. An admin can add you.\n\n<sub>abox · refused</sub>"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"@alice Approved. abox pushes the change now.\n\n<sub>abox · reply · $0.0020 · run <run-2></sub>"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #1\n\n## Security-sensitive changes\n\nThis change touches CI or ownership files, and alice approved the push. Review them first:\n\n- `.github/workflows/ci.yml`\n\n## High-risk changes\n\nThese files can change what is installed, built or released:\n\n- `package.json`\n\nImplemented feature.txt and ran the tests.\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `true` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0020\n  - triage (deepseek/deepseek-flash): $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-1>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-1-add-a-feature","title":"Add a feature"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Draft PR [#101](https://github.com/o/r/pull/101) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #101 · $0.0020 · run <run-2></sub>\n\n<!-- abox-delivery:<run-2> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+P refs/heads/agent/issue-1-add-a-feature 8895a56fc930a0f330fcf5d0dbb46ee74e06e55e agent: Add a feature (#1)
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[{"phase":"delivering","slot":0,"thread":"o/r#1"}],"sources":{"github":{"state":"ok"}},"state":"running"}
+
+## PUSH2: a reply changes the held work and the new change is held again; a stop ends it with nothing pushed
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L tests <run-1> o/r#1
+L paused <run-1> o/r#1
+L interpret "" o/r#1
+L control "" o/r#1
+L interpret "" o/r#1
+L run_started <run-2> o/r#1
+L build_started <run-2> o/r#1
+L control <run-2> o/r#1
+L tests <run-2> o/r#1
+L paused <run-2> o/r#1
+L control "" o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"**This work needs your approval before abox pushes it.** It changes a security-sensitive file:\n\n- `.github/workflows/ci.yml`\n\nThe tests passed. abox found no secret in the change. Nothing is pushed yet. A changed CI file can run as soon as abox pushes it, with the repository's secrets.\n\n**This push will fail:** The token has no workflow scope, so GitHub refuses a push that changes `.github/workflows/`. Give the token the workflow scope on GitHub, or seal a token that has it.\n\nImplemented feature.txt and ran the tests.\n\n<details><summary>What changes in these files</summary>\n\n```diff\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nnew file mode 100644\nindex 0000000..c87443c\n--- /dev/null\n+++ b/.github/workflows/ci.yml\n@@ -0,0 +1 @@\n+name: ci\n```\n\n</details>\n\n`/abox go` approves it: abox pushes this change and opens a draft pull request. Reply to ask for something else, or `/abox stop` to end the task.\n\n<sub>abox · approval · $0.0020 · run <run-1></sub>\n\n<!-- abox-approval:<run-1> -->"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"To approve this change, comment `/abox go`. abox pushes it only then.\n\n<sub>abox · refused</sub>"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"**This work needs your approval before abox pushes it.** It changes a security-sensitive file:\n\n- `.github/workflows/ci.yml`\n\nThe tests passed. abox found no secret in the change. Nothing is pushed yet. A changed CI file can run as soon as abox pushes it, with the repository's secrets.\n\n**This push will fail:** The token has no workflow scope, so GitHub refuses a push that changes `.github/workflows/`. Give the token the workflow scope on GitHub, or seal a token that has it.\n\nImplemented feature.txt and ran the tests.\n\n<details><summary>What changes in these files</summary>\n\n```diff\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nnew file mode 100644\nindex 0000000..8e76207\n--- /dev/null\n+++ b/.github/workflows/ci.yml\n@@ -0,0 +1 @@\n+name: checks\n```\n\n</details>\n\n`/abox go` approves it: abox pushes this change and opens a draft pull request. Reply to ask for something else, or `/abox stop` to end the task.\n\n<sub>abox · approval · $0.0030 · run <run-2></sub>\n\n<!-- abox-approval:<run-2> -->"}
+W DELETE /repos/o/r/issues/1/labels/agent%3Awaiting 204
+W DELETE /repos/o/r/issues/1/labels/agent%3Areview 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"@alice Stopped. The work is kept for a retry. `/abox retry` continues it, `/abox` starts over.\n\n<sub>abox · reply</sub>"}
+W POST /repos/o/r/issues/comments/1003/reactions 201 {"content":"eyes"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}
+
+## PUSH3: an approved push that fails keeps the change: the reason is said, and go tries again
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L tests <run-1> o/r#1
+L paused <run-1> o/r#1
+L run_started <run-2> o/r#1
+L control <run-2> o/r#1
+L delivery <run-2> o/r#1
+L blocked <run-2> o/r#1
+L run_started <run-3> o/r#1
+L control <run-3> o/r#1
+L tests <run-3> o/r#1
+L delivery <run-3> o/r#1
+L run_finished <run-3> o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"**This work needs your approval before abox pushes it.** It changes a security-sensitive file:\n\n- `CODEOWNERS`\n\nThe tests passed. abox found no secret in the change. Nothing is pushed yet.\n\nImplemented feature.txt and ran the tests.\n\n<details><summary>What changes in these files</summary>\n\n```diff\ndiff --git a/CODEOWNERS b/CODEOWNERS\nnew file mode 100644\nindex 0000000..ce9dcea\n--- /dev/null\n+++ b/CODEOWNERS\n@@ -0,0 +1 @@\n+* @o/team\n```\n\n</details>\n\n`/abox go` approves it: abox pushes this change and opens a draft pull request. Reply to ask for something else, or `/abox stop` to end the task.\n\n<sub>abox · approval · $0.0020 · run <run-1></sub>\n\n<!-- abox-approval:<run-1> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"@alice Approved. abox pushes the change now.\n\n<sub>abox · reply · $0.0020 · run <run-2></sub>"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"abox could not push the approved change: refusing to update CODEOWNERS. Fix the cause, then `/abox go` tries again. Reply to ask for something else, or `/abox stop` to end the task.\n\n<sub>abox · approval · $0.0020 · run <run-2></sub>\n\n<!-- abox-approval:<run-2> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"@alice Approved. abox pushes the change now.\n\n<sub>abox · reply · $0.0020 · run <run-3></sub>"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #1\n\n## Security-sensitive changes\n\nThis change touches CI or ownership files, and alice approved the push. Review them first:\n\n- `CODEOWNERS`\n\nImplemented feature.txt and ran the tests.\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `true` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0020\n  - triage (deepseek/deepseek-flash): $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-1>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-1-add-a-feature","title":"Add a feature"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Draft PR [#101](https://github.com/o/r/pull/101) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #101 · $0.0020 · run <run-3></sub>\n\n<!-- abox-delivery:<run-3> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+P refs/heads/agent/issue-1-add-a-feature 86508e3d15c8cfad558715ea5b5fb2aca485c133 agent: Add a feature (#1)
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[{"phase":"delivering","slot":0,"thread":"o/r#1"}],"sources":{"github":{"state":"ok"}},"state":"running"}
+
+## PUSH4: a correction that touches a CI file waits as well, then reaches the open draft
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L tests <run-1> o/r#1
+L delivery <run-1> o/r#1
+L run_finished <run-1> o/r#1
+L interpret "" o/r#1
+L run_started <run-2> o/r#1
+L correction_started <run-2> o/r#1
+L control <run-2> o/r#1
+L tests <run-2> o/r#1
+L paused <run-2> o/r#1
+L run_started <run-3> o/r#1
+L control <run-3> o/r#1
+L tests <run-3> o/r#1
+L correction_delivery <run-3> o/r#1
+L run_finished <run-3> o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #1\n\nImplemented feature.txt and ran the tests.\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `true` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0020\n  - triage (deepseek/deepseek-flash): $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-1>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-1-add-a-feature","title":"Add a feature"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Draft PR [#101](https://github.com/o/r/pull/101) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #101 · $0.0020 · run <run-1></sub>\n\n<!-- abox-delivery:<run-1> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:waiting"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"**This work needs your approval before abox pushes it.** It changes a security-sensitive file:\n\n- `.github/workflows/ci.yml`\n\nThe tests passed. abox found no secret in the change. Nothing is pushed yet. A changed CI file can run as soon as abox pushes it, with the repository's secrets.\n\n**This push will fail:** The token has no workflow scope, so GitHub refuses a push that changes `.github/workflows/`. Give the token the workflow scope on GitHub, or seal a token that has it.\n\nImplemented feature.txt and ran the tests.\n\n<details><summary>What changes in these files</summary>\n\n```diff\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nnew file mode 100644\nindex 0000000..c87443c\n--- /dev/null\n+++ b/.github/workflows/ci.yml\n@@ -0,0 +1 @@\n+name: ci\n```\n\n</details>\n\n`/abox go` approves it: abox pushes this change. Reply to ask for something else, or `/abox stop` to end the task.\n\n<sub>abox · approval · PR #101 · $0.0030 · run <run-2></sub>\n\n<!-- abox-approval:<run-2> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Awaiting 204
+W POST /repos/o/r/issues/1/comments 201 {"body":"@alice Approved. abox pushes the change now.\n\n<sub>abox · reply · PR #101 · $0.0030 · run <run-3></sub>"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/101/comments 201 {"body":"Implemented feature.txt and ran the tests.\n\nTests passed: `touch \"$FAKE_GH_DIR/setup-ran\"`, `true`.\n\n**Security-sensitive changes:** `.github/workflows/ci.yml` (approved by alice).\n\n<sub>abox · correction · PR #101 · $0.0030 · run <run-3></sub>\n\n<!-- abox-summary:<run-3> -->"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"> @alice: add a workflow\n\nImplemented feature.txt and ran the tests.\n\nThe full summary is on [PR #101](https://github.com/o/r/pull/101).\n\nComment `/abox` with a change to make.\n\n<sub>abox · correction · PR #101 · $0.0030 · run <run-3></sub>\n\n<!-- abox-delivery:<run-3> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+P refs/heads/agent/issue-1-add-a-feature 819ed5db2a804dbe960f09a8db75fafc2326ad9b agent: Add a feature (#1) [correction]
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[{"phase":"delivering","slot":0,"thread":"o/r#1"}],"sources":{"github":{"state":"ok"}},"state":"running"}

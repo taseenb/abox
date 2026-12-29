@@ -1,0 +1,868 @@
+{
+  "about": "What the configuration's readers answer for the documents they can still read wrong: the cases of config-vectors.json that are valid, have unknown keys, values of the wrong type or absent sections (readsKept), and the extra documents of configreads_test.go; box's helpers against tests/fixtures/opencode's catalog, with a key for every provider, and ext's against the shipped extensions. The validator's own refusals are config-vectors.json's. Each different answer is there once, with the documents that give it. A moved row is a bug. ABOX_GOLDEN_UPDATE=1 rewrites it.",
+  "answers": [
+    {
+      "of": ["valid: every key","harness: null","harness: a number"],
+      "rows": {
+        "BackupScheduled": true,
+        "BuildersPerRun": 1,
+        "CredentialPairs": [{"Name":"provider_p","File":"/creds/abox-provider-p.cred"},{"Name":"provider_cat","File":"/creds/abox-provider-cat.cred"}],
+        "DefaultProviderID": "p",
+        "EnabledRepoSlugs": ["o/r"],
+        "EnvBody": [["P_API_KEY provider_p"],["provider cat is not in the harness's catalog and has no env setting. Set providers.cat.env"]],
+        "ModelsConfigured": ["default p/m","small p/mm","abox p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ParallelRunsOverride": [0,true],
+        "Referenced": ["p","cat"],
+        "RepoSlugs": ["o/r"],
+        "SelectModel": {"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"small model","provider":"p","ref":"p/mm","reasoning":"none"},
+        "WithoutRepo(o/r)": [true,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"llm":{"base_url":"https://h.example/v1","model":"x","provider":"p","reasoning":"low"},"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"abox":"p/mm","default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"docker":{},"hindsight":{"llm":{"base_url":"https://h.example/v1","model":"x","provider":"p","reasoning":"low"},"ports":{"api":8888,"ui":9999}},"opencode":{"models":{"abox":"p/mm","default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "model cat/x": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "model cat/y/z": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "model p/m": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":true,"source":"custom","priced":true,"input":1,"output":2,"tools":null}},
+        "model p/mm": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":true,"source":"custom","priced":true,"input":1,"output":2,"tools":null}},
+        "provider cat": {"Endpoint":["",""],"ProbeStyleOpenAI":false,"ProviderEnvNames":[null,"provider cat is not in the harness's catalog and has no env setting. Set providers.cat.env"],"ProviderModelIDs":["x","y/z"],"ProviderUsers":"role builder, role reviewer","SelectModel(m)":{"ok":false,"reason":"provider cat is not in the harness's catalog and has no providers block"}},
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, abox model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["valid: the install skeleton","root: empty object","backup: empty object (scheduled)","backup: null","backup.scheduled: a string","backup: an unknown key","valid: limits.max_builders_per_run 1","limits.max_builders_per_run \"2\" (a string) is refused","limits.max_builders_per_run null is refused","limits.stall_min null is refused","limits.stall_nudge null is refused","limits.max_run_min null is refused","valid: limits.max_parallel_runs \"auto\"","limits.max_parallel_runs null is refused","valid: limits.max_sessions 50","valid: limits.max_sessions 1","limits.max_sessions null is refused"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["root: an array","root: a string","root: null"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,false],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["root: unknown keys, reported sorted","root: the removed assignee","schema_version: a string","schema_version: absent","admin_user: empty","admin_user: a number","admin_user: absent","mentions: absent (defaults to /abox)","mentions: empty object","mentions: null","mentions: an array","mentions: a string","mentions.prefix: null","mentions.prefix: empty","mentions.prefix: a number","repos[0].base: empty","repos[0].base: absent","repos[0].base: a number","repos[0]: unknown keys (dev, health, ports)","repos[0].setup: absent","repos[0].setup: null","repos[0].setup: a number in it","repos[0].setup: a string","repos[0].test: a number in it","repos[0].test: null","repos[0].timeout_min: a string","repos[0].timeout_min: null","repos[0].enabled: null","repos[0].enabled: a string","valid: repos[0].new_thread_hint false","valid: repos[0].new_thread_hint true","repos[0].new_thread_hint: a string","repos[0].new_thread_hint: null","providers.p.models.m.limit: a string","providers.p.models.m.limit: unknown key","providers.p.models.m.limit: null","providers.p.models.m.limit: a string itself","providers.p.models.m.cost.cache: a string","providers.p.models.m.cost.cache: null","limits: absent","limits: empty (all defaults)","limits: an array","limits.max_fix_loops: a string","limits.max_fix_loops: null","limits.max_fix_loops: false","limits.max_cost_per_run_usd: a string","limits.max_cost_per_run_usd: null","limits.max_cost_per_day_usd: null","limits.trail_retention_days: a string","limits.trail_retention_days: null","limits.trail_max_mb: a string","limits.trail_max_mb: false","mentions: false","mentions.prefix: false","repos[0].setup: false","repos[0].setup: an object","repos[0].test: an object","repos[0].timeout_min: false","valid: repos[0].max_parallel_runs 1","valid: repos[0].max_parallel_runs 4","repos[0].max_parallel_runs: a string","repos[0].max_parallel_runs: null","limits.max_cost_per_day_usd: false","extensions: absent","extensions: empty","extensions: null"],
+      "rows": {
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["unknown keys at every level, in document order"],
+      "rows": {
+        "CredentialPairs": [{"Name":"provider_p","File":"/creds/abox-provider-p.cred"},{"Name":"provider_cat","File":"/creds/abox-provider-cat.cred"},{"Name":"provider_a","File":"/creds/abox-provider-a.cred"}],
+        "EnvBody": [["P_API_KEY provider_p"],["provider cat is not in the harness's catalog and has no env setting. Set providers.cat.env","provider a is not in the harness's catalog and has no env setting. Set providers.a.env"]],
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z","role judge a/b"],
+        "Referenced": ["p","cat","a"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},["extensions.opencode.models: unknown option \"policies\"","extensions.opencode.models.roles: unknown option \"judge\""]],
+        "model a/b": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "provider a": {"Endpoint":["",""],"ProbeStyleOpenAI":false,"ProviderEnvNames":[null,"provider a is not in the harness's catalog and has no env setting. Set providers.a.env"],"ProviderModelIDs":["b"],"ProviderUsers":"role judge","SelectModel(m)":{"ok":false,"reason":"provider a is not in the harness's catalog and has no providers block"}},
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["errors of every section in one document"],
+      "rows": {
+        "CredentialPairs": [{"Name":"provider_nope","File":"/creds/abox-provider-nope.cred"},{"Name":"provider_p","File":"/creds/abox-provider-p.cred"},{"Name":"provider_cat","File":"/creds/abox-provider-cat.cred"}],
+        "DefaultProviderID": "nope",
+        "EnvBody": [["P_API_KEY provider_p"],["provider nope is not in the harness's catalog and has no env setting. Set providers.nope.env","provider cat is not in the harness's catalog and has no env setting. Set providers.cat.env"]],
+        "ModelsConfigured": ["default nope","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "Referenced": ["nope","p","cat"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},["extensions.opencode.models.default: \"nope\" is not a model reference (provider/model or provider/model#variant)"]],
+        "model nope": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "provider nope": {"Endpoint":["",""],"ProbeStyleOpenAI":false,"ProviderEnvNames":[null,"provider nope is not in the harness's catalog and has no env setting. Set providers.nope.env"],"ProviderModelIDs":[],"ProviderUsers":"default model","SelectModel(m)":{"ok":false,"reason":"provider nope is not in the harness's catalog and has no providers block"}},
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["repos: empty","repos: absent","repos: null","repos[0]: a string","repos[0]: null","repos[0].slug: absent","repos[0].slug: a number"],
+      "rows": {
+        "EnabledRepoSlugs": null,
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "RepoSlugs": null,
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["repos: a string","repos: an object","repos: an object with an entry"],
+      "rows": {
+        "EnabledRepoSlugs": null,
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "RepoSlugs": null,
+        "WithoutRepo(o/r)": [false,false],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["repos[0].enabled: false"],
+      "rows": {
+        "EnabledRepoSlugs": null,
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["opencode: absent","opencode: empty","opencode.providers: false","opencode.providers: a string","opencode.providers: an array of strings","valid: repos[].handoff_tokens 20000","valid: repos[].handoff_tokens 2000000","valid: repos[].plan_first true, plan_folder docs/plans, keep_plan false","valid: repos[].plan_first false, plan_folder .abox_plans-1, keep_plan true","repos[].keep_plan null is refused","repos[].plan_folder empty is refused","repos[].plan_folder a number is refused","valid: repos[].plan_folder of 100 characters","valid: limits.max_question_rounds 0","valid: limits.max_question_rounds 10","limits.max_question_rounds null is refused"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["opencode.providers: null","opencode.providers: an array"],
+      "rows": {
+        "EnvBody": [null,["provider p is not in the harness's catalog and has no env setting. Set providers.p.env","provider cat is not in the harness's catalog and has no env setting. Set providers.cat.env"]],
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "SelectModel": {"ok":false,"reason":"the small model: provider p is not in the harness's catalog and has no providers block; the default model: provider p is not in the harness's catalog and has no providers block; set extensions.hindsight.llm to give Memory a model of its own"},
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "model p/m": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "model p/mm": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "provider p": {"Endpoint":["",""],"ProbeStyleOpenAI":false,"ProviderEnvNames":[null,"provider p is not in the harness's catalog and has no env setting. Set providers.p.env"],"ProviderModelIDs":["m","mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":false,"reason":"provider p is not in the harness's catalog and has no providers block"}}
+      }
+    },
+    {
+      "of": ["opencode.providers: absent, catalog models"],
+      "rows": {
+        "CredentialPairs": [{"Name":"provider_anything","File":"/creds/abox-provider-anything.cred"},{"Name":"provider_other","File":"/creds/abox-provider-other.cred"}],
+        "DefaultProviderID": "anything",
+        "EnvBody": [null,["provider anything is not in the harness's catalog and has no env setting. Set providers.anything.env","provider other is not in the harness's catalog and has no env setting. Set providers.other.env"]],
+        "ModelsConfigured": ["default anything/x","small other/y"],
+        "Referenced": ["anything","other"],
+        "SelectModel": {"ok":false,"reason":"the small model: provider other is not in the harness's catalog and has no providers block; the default model: provider anything is not in the harness's catalog and has no providers block; set extensions.hindsight.llm to give Memory a model of its own"},
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"anything/x","small":"other/y"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"anything/x","small":"other/y"}}},null],
+        "model anything/x": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "model other/y": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "provider anything": {"Endpoint":["",""],"ProbeStyleOpenAI":false,"ProviderEnvNames":[null,"provider anything is not in the harness's catalog and has no env setting. Set providers.anything.env"],"ProviderModelIDs":["x"],"ProviderUsers":"default model","SelectModel(m)":{"ok":false,"reason":"provider anything is not in the harness's catalog and has no providers block"}},
+        "provider other": {"Endpoint":["",""],"ProbeStyleOpenAI":false,"ProviderEnvNames":[null,"provider other is not in the harness's catalog and has no env setting. Set providers.other.env"],"ProviderModelIDs":["y"],"ProviderUsers":"small model","SelectModel(m)":{"ok":false,"reason":"provider other is not in the harness's catalog and has no providers block"}}
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["opencode.model: empty means unset"],
+      "rows": {
+        "DefaultProviderID": "",
+        "ModelsConfigured": ["role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":""}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":""}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      },
+      "without": ["model p/mm"]
+    },
+    {
+      "of": ["opencode.model: null means unset"],
+      "rows": {
+        "DefaultProviderID": "",
+        "ModelsConfigured": ["small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},["extensions.opencode.models.default: null is not a string"]],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["opencode.model: a number"],
+      "rows": {
+        "DefaultProviderID": "",
+        "ModelsConfigured": ["small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},["extensions.opencode.models.default: 1 is not a string"]],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["opencode.model: a block whose models are not an object"],
+      "rows": {
+        "CredentialPairs": [{"Name":"provider_q","File":"/creds/abox-provider-q.cred"}],
+        "DefaultProviderID": "q",
+        "EnvBody": [null,["provider q is not in the harness's catalog and has no env setting. Set providers.q.env"]],
+        "ModelsConfigured": ["default q/m"],
+        "Referenced": ["q"],
+        "SelectModel": {"ok":false,"reason":"the default model: provider q is not in the harness's catalog and has no providers block; set extensions.hindsight.llm to give Memory a model of its own"},
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"q/m"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"q/m"}}},null],
+        "model q/m": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "provider q": {"Endpoint":["",""],"ProbeStyleOpenAI":false,"ProviderEnvNames":[null,"provider q is not in the harness's catalog and has no env setting. Set providers.q.env"],"ProviderModelIDs":["m"],"ProviderUsers":"default model","SelectModel(m)":{"ok":false,"reason":"provider q is not in the harness's catalog and has no providers block"}}
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["opencode.roles: null"],
+      "rows": {
+        "CredentialPairs": [{"Name":"provider_p","File":"/creds/abox-provider-p.cred"}],
+        "EnvBody": [["P_API_KEY provider_p"],null],
+        "ModelsConfigured": ["default p/m","small p/mm"],
+        "Referenced": ["p"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","small":"p/mm"}}},["extensions.opencode.models.roles: null is not an object"]],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","provider cat"]
+    },
+    {
+      "of": ["opencode.roles: an array"],
+      "rows": {
+        "CredentialPairs": [{"Name":"provider_p","File":"/creds/abox-provider-p.cred"}],
+        "EnvBody": [["P_API_KEY provider_p"],null],
+        "ModelsConfigured": ["default p/m","small p/mm"],
+        "Referenced": ["p"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","small":"p/mm"}}},["extensions.opencode.models.roles: [] is not an object"]],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","provider cat"]
+    },
+    {
+      "of": ["opencode.roles: a number"],
+      "rows": {
+        "CredentialPairs": [{"Name":"provider_p","File":"/creds/abox-provider-p.cred"}],
+        "EnvBody": [["P_API_KEY provider_p"],null],
+        "ModelsConfigured": ["default p/m","small p/mm"],
+        "Referenced": ["p"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","small":"p/mm"}}},["extensions.opencode.models.roles.lead: 1 is not a string"]],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","provider cat"]
+    },
+    {
+      "of": ["opencode.roles: an unknown role"],
+      "rows": {
+        "CredentialPairs": [{"Name":"provider_p","File":"/creds/abox-provider-p.cred"},{"Name":"provider_a","File":"/creds/abox-provider-a.cred"}],
+        "EnvBody": [["P_API_KEY provider_p"],["provider a is not in the harness's catalog and has no env setting. Set providers.a.env"]],
+        "ModelsConfigured": ["default p/m","small p/mm","role judge a/b"],
+        "Referenced": ["p","a"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","small":"p/mm"}}},["extensions.opencode.models.roles: unknown option \"judge\""]],
+        "model a/b": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "provider a": {"Endpoint":["",""],"ProbeStyleOpenAI":false,"ProviderEnvNames":[null,"provider a is not in the harness's catalog and has no env setting. Set providers.a.env"],"ProviderModelIDs":["b"],"ProviderUsers":"role judge","SelectModel(m)":{"ok":false,"reason":"provider a is not in the harness's catalog and has no providers block"}},
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","provider cat"]
+    },
+    {
+      "of": ["providers.p: a string","providers.p: empty"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null],
+        "provider p": {"Endpoint":["",""],"ProbeStyleOpenAI":false,"ProviderEnvNames":[null,"provider p is not in the harness's catalog and has no env setting. Set providers.p.env"],"ProviderModelIDs":[],"ProviderUsers":"","SelectModel(m)":{"ok":false,"reason":"provider p is not in the harness's catalog and has no providers block"}}
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat"]
+    },
+    {
+      "of": ["providers.p.settings: an array","providers.p.settings.baseURL: a number","providers.p.settings.baseURL: empty","providers.p.settings: a string","providers.p.settings: null"],
+      "rows": {
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "SelectModel": {"ok":false,"reason":"the small model: provider p is not in the harness's catalog and has no providers block; the default model: provider p is not in the harness's catalog and has no providers block; set extensions.hindsight.llm to give Memory a model of its own"},
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["",""],"ProbeStyleOpenAI":false,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":false,"reason":"provider p is not in the harness's catalog and has no providers block"}}
+      }
+    },
+    {
+      "of": ["providers.p.env: absent","providers.p.env: null","providers.p.env: empty","providers.p.env: a string","providers.p.env: a number in it","providers.p.env: false"],
+      "rows": {
+        "EnvBody": [null,["provider p is not in the harness's catalog and has no env setting. Set providers.p.env","provider cat is not in the harness's catalog and has no env setting. Set providers.cat.env"]],
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[null,"provider p is not in the harness's catalog and has no env setting. Set providers.p.env"],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["providers.p.models: a string"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":[],"ProviderUsers":"","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat"]
+    },
+    {
+      "of": ["providers.p.models.m: a string"],
+      "rows": {
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "model p/m": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "model p/mm": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["m","mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["providers.p.models.m.modelID: absent","providers.p.models.m.modelID: empty"],
+      "rows": {
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "model p/mm": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"custom","priced":false,"tools":null,"models":["m"]}},
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["m","mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["providers.p.models.m.cost: a string","providers.p.models.m.cost: null"],
+      "rows": {
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "model p/m": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":true,"source":"custom","priced":false,"tools":null}},
+        "model p/mm": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":true,"source":"custom","priced":false,"tools":null}},
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["opencode.roles: false"],
+      "rows": {
+        "CredentialPairs": [{"Name":"provider_p","File":"/creds/abox-provider-p.cred"}],
+        "EnvBody": [["P_API_KEY provider_p"],null],
+        "ModelsConfigured": ["default p/m","small p/mm"],
+        "Referenced": ["p"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","small":"p/mm"}}},["extensions.opencode.models.roles: false is not an object"]],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","provider cat"]
+    },
+    {
+      "of": ["opencode.model: false"],
+      "rows": {
+        "DefaultProviderID": "",
+        "ModelsConfigured": ["small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},["extensions.opencode.models.default: false is not a string"]],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["repos[0].slug: an empty owner"],
+      "rows": {
+        "EnabledRepoSlugs": ["/r"],
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "RepoSlugs": ["/r"],
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["opencode.small_model: an empty variant"],
+      "rows": {
+        "ModelsConfigured": ["default p/mm","small p/mm#","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/mm","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"}}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/mm","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"}}}},["extensions.opencode.models.small: \"p/mm#\" is not a model reference (provider/model or provider/model#variant)"]],
+        "model p/mm#": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":true,"source":"custom","priced":true,"input":1,"output":2,"tools":null}},
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["opencode.roles.builder: an empty variant"],
+      "rows": {
+        "ModelsConfigured": ["default p/mm","small p/mm","role triage p/m","role lead p/m","role builder cat/x#","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/mm","roles":{"lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/mm","roles":{"lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},["extensions.opencode.models.roles.builder: \"cat/x#\" is not a model reference (provider/model or provider/model#variant)"]],
+        "model cat/x#": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":false,"source":"catalog","provider_known":false,"priced":false,"tools":null,"models":[]}},
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x"]
+    },
+    {
+      "of": ["root: hindsight, ports and workspace are no keys","repos[0].settings: an unknown key"],
+      "rows": {
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"llm":{"base_url":"https://h.example/v1","model":"x","provider":"p","reasoning":"low"},"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"docker":{},"hindsight":{"llm":{"base_url":"https://h.example/v1","model":"x","provider":"p","reasoning":"low"},"ports":{"api":8888,"ui":9999}},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["extensions: an array","extensions: a string","extensions: false"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [null,["extensions must be an object (id: options)"]],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":[],"ProviderUsers":"","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat"]
+    },
+    {
+      "of": ["extensions.docker: a string"],
+      "rows": {
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"docker":null,"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},["extensions.docker: \"on\" is not an object"]],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["extensions.docker: null"],
+      "rows": {
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"docker":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["extensions.docker: an array"],
+      "rows": {
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"docker":null,"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},["extensions.docker: [] is not an object"]],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["extensions.hindsight: unknown options (the catalog's check)"],
+      "rows": {
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"hindsight":{"ports":{"api":8888,"ui":9999}},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},["extensions.hindsight: unknown option \"colour\""]],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["projects: valid, two projects (members in any case, both fields)"],
+      "rows": {
+        "EnabledRepoSlugs": ["o/r","o/Site","a/b"],
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ProjectOf(o/r)": "shop",
+        "Projects": ["shop o/r,o/site max_parallel_runs=2 timeout=120","tools a/b max_parallel_runs= timeout=60"],
+        "RepoSlugs": ["o/r","o/Site","a/b"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["projects: empty","projects: null","projects: an object","projects[0]: a string","people: empty","people: null","people: an entry not an object","people: an empty name","people: an empty ids list","people: an id with an empty handle","people: an id not a string","people: an unknown key in a person"],
+      "rows": {
+        "EnabledRepoSlugs": ["o/r","o/Site","a/b"],
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "RepoSlugs": ["o/r","o/Site","a/b"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["projects[0].name: absent"],
+      "rows": {
+        "EnabledRepoSlugs": ["o/r","o/Site","a/b"],
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ProjectOf(o/r)": "",
+        "Projects": [" o/r max_parallel_runs= timeout=60"],
+        "RepoSlugs": ["o/r","o/Site","a/b"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["projects[0].repos: empty","projects[0].repos: absent","projects[0].repos[0]: a number"],
+      "rows": {
+        "EnabledRepoSlugs": ["o/r","o/Site","a/b"],
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ProjectOf(o/r)": "",
+        "Projects": ["shop  max_parallel_runs= timeout="],
+        "RepoSlugs": ["o/r","o/Site","a/b"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["projects[0]: an unknown key","repos[0].harness: a number","repos[0].harness: null","projects[0].harness: a number","people: valid, the box's list and a project's own","bindings: valid, a repository's and a project's","bindings: empty","bindings: null","bindings: an entry not an object","bindings: an empty channel","bindings: a channel not a string","bindings: a repo null","bindings: an unknown key","projects: people, an invalid id","projects: people, empty"],
+      "rows": {
+        "EnabledRepoSlugs": ["o/r","o/Site","a/b"],
+        "ModelsConfigured": ["default p/m","small p/mm","role triage p/m","role lead p/m","role builder cat/x","role reviewer cat/y/z"],
+        "ProjectOf(o/r)": "shop",
+        "Projects": ["shop o/r max_parallel_runs= timeout=60"],
+        "RepoSlugs": ["o/r","o/Site","a/b"],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},
+        "ext.DesiredOf": [{"opencode":{"models":{"default":"p/m","roles":{"builder":"cat/x","lead":"p/m","reviewer":"cat/y/z","triage":"p/m"},"small":"p/mm"}}},null],
+        "provider p": {"Endpoint":["https://p.example/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["P_API_KEY"],null],"ProviderModelIDs":["mm"],"ProviderUsers":"default model, small model, role triage, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"mm","base_url":"https://p.example/v1","source":"extensions.hindsight.llm","provider":"p","ref":"p/m","reasoning":"none"}}
+      }
+    },
+    {
+      "of": ["valid: limits.max_builders_per_run 2"],
+      "rows": {
+        "BuildersPerRun": 2,
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: limits.max_builders_per_run 6"],
+      "rows": {
+        "BuildersPerRun": 6,
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: limits.stall_min 10","valid: limits.stall_nudge true","valid: limits.max_run_min 0 (off)","valid: limits.max_run_min 90"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "StallNudge": true,
+        "StallWindowMin": 10,
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: limits.stall_min 0 (off)"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "StallNudge": true,
+        "StallWindowMin": 0,
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: limits.stall_min 0.02 (a fraction)"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "StallNudge": true,
+        "StallWindowMin": 0.02,
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: limits.stall_nudge false"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "StallNudge": false,
+        "StallWindowMin": 10,
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: limits.max_parallel_runs 1"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "ParallelRunsOverride": [1,true],
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: limits.max_parallel_runs 7"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "ParallelRunsOverride": [7,true],
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: limits.max_parallel_runs 16"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "ParallelRunsOverride": [16,true],
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["limits.max_parallel_runs \"2\" (a string) is refused"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "ParallelRunsOverride": [0,false],
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: a provider's baseURL with the box's loopback address"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null],
+        "provider custom": {"Endpoint":["http://127.0.0.1:11434/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[null,"provider custom is not in the harness's catalog and has no env setting. Set providers.custom.env"],"ProviderModelIDs":[],"ProviderUsers":"","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"http://127.0.0.1:11434/v1","source":"extensions.hindsight.llm","provider":"custom","ref":"custom/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: a provider's baseURL with the box's IPv6 loopback address"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null],
+        "provider custom": {"Endpoint":["http://[::1]:11434/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[null,"provider custom is not in the harness's catalog and has no env setting. Set providers.custom.env"],"ProviderModelIDs":[],"ProviderUsers":"","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"http://[::1]:11434/v1","source":"extensions.hindsight.llm","provider":"custom","ref":"custom/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: a provider's baseURL with localhost"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null],
+        "provider custom": {"Endpoint":["http://localhost:11434/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[null,"provider custom is not in the harness's catalog and has no env setting. Set providers.custom.env"],"ProviderModelIDs":[],"ProviderUsers":"","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"http://localhost:11434/v1","source":"extensions.hindsight.llm","provider":"custom","ref":"custom/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: a provider's baseURL with a public address"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "Referenced": [],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null],
+        "provider custom": {"Endpoint":["https://203.0.113.7/v1",""],"ProbeStyleOpenAI":true,"ProviderEnvNames":[null,"provider custom is not in the harness's catalog and has no env setting. Set providers.custom.env"],"ProviderModelIDs":[],"ProviderUsers":"","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"https://203.0.113.7/v1","source":"extensions.hindsight.llm","provider":"custom","ref":"custom/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["valid: projects[].handoff_tokens 100000","valid: projects[].plan_first true","valid: projects[].plan_first false"],
+      "rows": {
+        "CredentialPairs": null,
+        "DefaultProviderID": "",
+        "EnvBody": [null,null],
+        "ModelsConfigured": null,
+        "ProjectOf(o/r)": "shop",
+        "Projects": ["shop o/r max_parallel_runs= timeout=60"],
+        "Referenced": [],
+        "SelectModel": {"ok":false,"reason":"no model is configured for Memory (set extensions.hindsight.llm, a small model or a default model)"},
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{}},
+        "ext.DesiredOf": [{},null]
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["extra: the catalog's providers"],
+      "rows": {
+        "BackupScheduled": false,
+        "BuildersPerRun": 2,
+        "CredentialPairs": [{"Name":"provider_deepseek","File":"/creds/abox-provider-deepseek.cred"},{"Name":"provider_groq","File":"/creds/abox-provider-groq.cred"},{"Name":"provider_anthropic","File":"/creds/abox-provider-anthropic.cred"},{"Name":"provider_google","File":"/creds/abox-provider-google.cred"}],
+        "DefaultProviderID": "deepseek",
+        "EnabledRepoSlugs": ["o/b"],
+        "EnvBody": [["DEEPSEEK_API_KEY provider_deepseek","GROQ_API_KEY provider_groq","ANTHROPIC_API_KEY provider_anthropic","GOOGLE_API_KEY provider_google"],null],
+        "ModelsConfigured": ["default deepseek/deepseek-flash#high","small groq/openai/gpt-oss-20b","role reviewer anthropic/claude-haiku-5-5","role lead deepseek/deepseek-flash#max","role triage google/gemma-4-31b-it","role builder groq/allam-2-7b#bogus"],
+        "ParallelRunsOverride": [3,true],
+        "Referenced": ["deepseek","groq","anthropic","google"],
+        "RepoSlugs": ["o/a","o/b"],
+        "SelectModel": {"ok":true,"class":"openai","model_id":"openai/gpt-oss-20b","base_url":"https://api.groq.com/openai/v1","source":"small model","provider":"groq","ref":"groq/openai/gpt-oss-20b","reasoning":"none"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"llm":{"model":"glm-5.3-flash","provider":"zai","reasoning":"low"},"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"deepseek/deepseek-flash#high","roles":{"builder":"groq/allam-2-7b#bogus","lead":"deepseek/deepseek-flash#max","reviewer":"anthropic/claude-haiku-5-5","triage":"google/gemma-4-31b-it"},"small":"groq/openai/gpt-oss-20b"}}},
+        "ext.DesiredOf": [{"github":{"auth":"app"},"hindsight":{"llm":{"model":"glm-5.3-flash","provider":"zai","reasoning":"low"},"ports":{"api":8888,"ui":9999}},"opencode":{"models":{"default":"deepseek/deepseek-flash#high","roles":{"builder":"groq/allam-2-7b#bogus","lead":"deepseek/deepseek-flash#max","reviewer":"anthropic/claude-haiku-5-5","triage":"google/gemma-4-31b-it"},"small":"groq/openai/gpt-oss-20b"}}},["extension hindsight requires docker. Add that extension too"]],
+        "model anthropic/claude-haiku-5-5": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":true,"source":"catalog","priced":true,"input":1,"output":5,"tools":true}},
+        "model deepseek/deepseek-flash#high": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":["none","low","high","max"]},"LookupModel":{"found":true,"source":"custom","priced":true,"input":0.15,"output":0.6,"tools":true,"variants":["none","low","high","max"]}},
+        "model deepseek/deepseek-flash#max": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":["none","low","high","max"]},"LookupModel":{"found":true,"source":"custom","priced":true,"input":0.15,"output":0.6,"tools":true,"variants":["none","low","high","max"]}},
+        "model google/gemma-4-31b-it": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":true,"source":"catalog","priced":false,"input":null,"output":null,"tools":true}},
+        "model groq/allam-2-7b#bogus": {"CheckVariant":{"Problem":"model groq/allam-2-7b has no variant bogus (its variants: low, high)","Unchecked":false,"Variants":["low","high"]},"LookupModel":{"found":true,"source":"catalog","priced":false,"input":null,"output":null,"tools":false,"variants":["low","high"]}},
+        "model groq/openai/gpt-oss-20b": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":true,"source":"catalog","priced":true,"input":0.075,"output":0.3,"tools":true}},
+        "provider anthropic": {"Endpoint":["https://api.anthropic.com/v1","anthropic"],"ProbeStyleOpenAI":false,"ProviderEnvNames":[["ANTHROPIC_API_KEY"],null],"ProviderModelIDs":["claude-haiku-5-5"],"ProviderUsers":"role reviewer","SelectModel(m)":{"ok":true,"class":"anthropic","model_id":"m","base_url":"","source":"extensions.hindsight.llm","provider":"anthropic","ref":"anthropic/m","reasoning":""}},
+        "provider deepseek": {"Endpoint":["https://api.deepseek.com","openai"],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["DEEPSEEK_API_KEY"],null],"ProviderModelIDs":["deepseek-flash"],"ProviderUsers":"default model, role lead","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"https://api.deepseek.com","source":"extensions.hindsight.llm","provider":"deepseek","ref":"deepseek/m","reasoning":"none"}},
+        "provider google": {"Endpoint":["https://generativelanguage.googleapis.com/v1beta","gemini"],"ProbeStyleOpenAI":false,"ProviderEnvNames":[["GOOGLE_API_KEY"],null],"ProviderModelIDs":["gemma-4-31b-it"],"ProviderUsers":"role triage","SelectModel(m)":{"ok":true,"class":"gemini","model_id":"m","base_url":"","source":"extensions.hindsight.llm","provider":"google","ref":"google/m","reasoning":""}},
+        "provider groq": {"Endpoint":["https://api.groq.com/openai/v1","openai"],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["GROQ_API_KEY"],null],"ProviderModelIDs":["openai/gpt-oss-20b","allam-2-7b"],"ProviderUsers":"small model, role builder","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"https://api.groq.com/openai/v1","source":"extensions.hindsight.llm","provider":"groq","ref":"groq/m","reasoning":"none"}},
+        "provider zai": {"Endpoint":["https://api.z.ai/api/paas/v4","openai"],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["ZAI_KEY"],null],"ProviderModelIDs":[],"ProviderUsers":"","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"https://api.z.ai/api/paas/v4","source":"extensions.hindsight.llm","provider":"zai","ref":"zai/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    },
+    {
+      "of": ["extra: a priced block over a catalog model"],
+      "rows": {
+        "CredentialPairs": [{"Name":"provider_deepseek","File":"/creds/abox-provider-deepseek.cred"},{"Name":"provider_moonshotai","File":"/creds/abox-provider-moonshotai.cred"}],
+        "DefaultProviderID": "deepseek",
+        "EnabledRepoSlugs": null,
+        "EnvBody": [["DEEPSEEK_API_KEY provider_deepseek","MOONSHOT_API_KEY provider_moonshotai"],null],
+        "ModelsConfigured": ["default deepseek/fast#low","small moonshotai/kimi-k2.6"],
+        "Referenced": ["deepseek","moonshotai"],
+        "RepoSlugs": null,
+        "SelectModel": {"ok":true,"class":"openai","model_id":"kimi-k2.6","base_url":"https://api.moonshot.ai/v1","source":"small model","provider":"moonshotai","ref":"moonshotai/kimi-k2.6","reasoning":"none"},
+        "WithoutRepo(o/r)": [false,true],
+        "ext.ConfiguredOptions": {"claude-code":{},"docker":{},"github":{"auth":"app"},"hindsight":{"ports":{"api":8888,"ui":9999}},"mise":{},"opencode":{"models":{"default":"deepseek/fast#low","small":"moonshotai/kimi-k2.6"}}},
+        "ext.DesiredOf": [{"docker":{},"github":{"auth":"app"},"opencode":{"models":{"default":"deepseek/fast#low","small":"moonshotai/kimi-k2.6"}}},null],
+        "model deepseek/fast#low": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":["none","low","high","max"]},"LookupModel":{"found":true,"source":"custom","priced":true,"input":2.0,"output":3,"tools":null}},
+        "model moonshotai/kimi-k2.6": {"CheckVariant":{"Problem":"","Unchecked":false,"Variants":null},"LookupModel":{"found":true,"source":"catalog","priced":true,"input":0.95,"output":4,"tools":true}},
+        "provider deepseek": {"Endpoint":["https://api.deepseek.com","openai"],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["DEEPSEEK_API_KEY"],null],"ProviderModelIDs":["deepseek-flash"],"ProviderUsers":"default model","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"https://api.deepseek.com","source":"extensions.hindsight.llm","provider":"deepseek","ref":"deepseek/m","reasoning":"none"}},
+        "provider moonshotai": {"Endpoint":["https://api.moonshot.ai/v1","openai"],"ProbeStyleOpenAI":true,"ProviderEnvNames":[["MOONSHOT_API_KEY"],null],"ProviderModelIDs":["kimi-k2.6"],"ProviderUsers":"small model","SelectModel(m)":{"ok":true,"class":"openai","model_id":"m","base_url":"https://api.moonshot.ai/v1","source":"extensions.hindsight.llm","provider":"moonshotai","ref":"moonshotai/m","reasoning":"none"}}
+      },
+      "without": ["model cat/x","model cat/y/z","model p/m","model p/mm","provider cat","provider p"]
+    }
+  ]
+}

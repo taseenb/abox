@@ -1,0 +1,34 @@
+{
+  "comment": "Every HTTP request the Memory plugin's dist/ code makes to Hindsight's API, enumerated by hand (the pages' routes under /pages first, the knowledge-base ones after a 404) from the pinned tarball named below (extensions/hindsight/extension.json: opencode.plugins hindsight-opencode2). Each is [METHOD, PATH], a path parameter (a bank, an operation, a page or a node id) as *; a query is never part of it. Every request goes through the global fetch, from one bundled client class (HindsightClient: req, fetchWithAuth, reflect) and isServerHealthy; none through node:http or a library. requests: what the code calls; each must be an operation of memory@1. uncalled: requests the client class can make but nothing in dist/ calls (DELETE of a bank: configureBank's reset, no caller passes it; DELETE of a document: deleteDocument, never called); memory@1 has no operation for them, and the test checks that none of its operations takes them. A new plugin pin enumerates again: the test refuses a sha256 other than the manifest's.",
+  "tarball": "https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.8.8.tgz",
+  "sha256": "0886b8c86d317269de3419417cd66a877ed2fc538fff2ba62142096b656c5137",
+  "requests": [
+    ["GET", "/health"],
+    ["GET", "/v1/version"],
+    ["GET", "/version"],
+    ["GET", "/v1/default/banks/*/config"],
+    ["POST", "/v1/default/banks/*/import"],
+    ["GET", "/v1/default/banks/*/documents"],
+    ["POST", "/v1/default/banks/*/memories"],
+    ["POST", "/v1/default/banks/*/memories/recall"],
+    ["POST", "/v1/default/banks/*/reflect"],
+    ["GET", "/v1/default/banks/*/operations"],
+    ["GET", "/v1/default/banks/*/operations/*"],
+    ["GET", "/v1/default/banks/*/knowledge-base/tree"],
+    ["GET", "/v1/default/banks/*/knowledge-base/pages/*"],
+    ["GET", "/v1/default/banks/*/knowledge-base/search"],
+    ["POST", "/v1/default/banks/*/knowledge-base/pages"],
+    ["PATCH", "/v1/default/banks/*/knowledge-base/nodes/*"],
+    ["POST", "/v1/default/banks/*/knowledge-base/folders"],
+    ["GET", "/v1/default/banks/*/pages/tree"],
+    ["GET", "/v1/default/banks/*/pages/*"],
+    ["GET", "/v1/default/banks/*/pages/search"],
+    ["POST", "/v1/default/banks/*/pages"],
+    ["PATCH", "/v1/default/banks/*/pages/nodes/*"],
+    ["POST", "/v1/default/banks/*/pages/folders"]
+  ],
+  "uncalled": [
+    ["DELETE", "/v1/default/banks/*"],
+    ["DELETE", "/v1/default/banks/*/documents/*"]
+  ]
+}

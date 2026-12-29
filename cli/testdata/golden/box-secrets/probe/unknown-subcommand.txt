@@ -1,0 +1,5 @@
+# args: CREDENTIALS_DIRECTORY=<CREDS> cred-probe bogus
+# exit: 2
+--- stdout
+--- stderr
+probe: unknown probe: bogus

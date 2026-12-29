@@ -1,0 +1,11 @@
+[Unit]
+Description=abox nightly backup of the whole box
+Documentation=file://<ROOT>/opt/abox/README.md
+
+[Service]
+Type=oneshot
+ExecStart=<ROOT>/opt/abox/bin/abox backup --scheduled
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=4h
+SyslogIdentifier=abox-backup

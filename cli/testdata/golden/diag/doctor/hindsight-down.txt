@@ -1,0 +1,16 @@
+# as doctor/healthy
+# args: doctor
+# exit: 1
+--- stdout: changed
+-  [ok]   extension hindsight — abox-hindsight.service is active
++  [fail] extension hindsight — abox-hindsight.service is inactive. Run sudo systemctl status abox-hindsight.service to see why
+-  [ok]   agentd — on standby (<ROOT>/etc/abox/STANDBY; the service stays up)
++  [ok]   agentd — idle (last cycle <N>s ago)
+-  [ok]   standby — the box is on standby (<ROOT>/etc/abox/STANDBY)
++  [ok]   standby — the box is not on standby
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 46 ok, 0 planned, 9 warning(s), 1 failure(s)
++
++Run sudo abox doctor --fix to repair safe drift.
++This check's log:         <ROOT>/var/log/abox/doctor-<STAMP>.log
++Install logs:             <ROOT>/var/log/abox

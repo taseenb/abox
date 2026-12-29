@@ -1,0 +1,6 @@
+{
+  "name": "opencode",
+  "private": true,
+  "type": "module",
+  "description": "OpenCode's agent-harness@1 (src/) is ES modules, run by the box's Node as they are (its own type stripping); runner/tsconfig.json checks them with the runner. The OpenCode client is the release tree's (runner/node_modules); the box never runs npm."
+}

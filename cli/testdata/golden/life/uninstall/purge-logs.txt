@@ -1,0 +1,83 @@
+# as uninstall/yes
+# args: uninstall --yes --purge-logs
+# exit: 0
+--- stdout
+Uninstall plan
+  remove  the accounts abox, abox-agent, abox-dev and abox-web, with their homes
+  remove  the extensions docker, github, hindsight and opencode
+  remove  the tool tree <ROOT>/opt/abox, the configuration <ROOT>/etc/abox and abox's 25 units
+  remove  the credentials abox sealed, but those kept with an extension's data
+  remove  the logs <ROOT>/var/log/abox
+  keep    the extensions' data and their credentials (revoke those where they were made)
+  keep    the admin's configuration <ROOT>/home/tester/.abox
+  keep    the packages abox installed: apt-transport-https, ca-certificates, curl, git, gnupg, libatomic1, nftables and rsync
+✓ Removed the extensions docker, github, hindsight and opencode
+✓ Removed abox's units and credentials
+✓ Removed the tool tree and abox's files
+✓ Removed the accounts
+abox is uninstalled. What it kept is listed in <ROOT>/var/lib/abox/retained.json.
+Next: to delete it, run sudo ./uninstall.sh --purge-retained in a release tree (the abox command is gone).
+That command leaves the admin's configuration <ROOT>/home/tester/.abox; the packages abox installed.
+--- tree: changed
+-var/log/abox d 750
+-var/log/abox/doctor-<STAMP>.log f 640
+-var/log/abox/doctor-<STAMP>.log f 640
+-var/log/abox/install-<STAMP>.log f 640
+-var/log/abox/install-<STAMP>.log f 640
+-var/log/abox/latest-doctor.log l 777
+-var/log/abox/latest.log l 777
+--- var/lib/abox/retained.json
+{
+  "schema": "abox/retained@1",
+  "schema_version": 1,
+  "install_id": "<UUID>",
+  "uninstalled_at": "<TIME>",
+  "paths": [
+    "<ROOT>/var/backups/abox",
+    "<ROOT>/var/lib/abox/skills"
+  ],
+  "credentials": [
+    "github_token",
+    "hindsight_db_password"
+  ],
+  "packages": [
+    {
+      "name": "apt-transport-https",
+      "provenance": "created"
+    },
+    {
+      "name": "ca-certificates",
+      "provenance": "created"
+    },
+    {
+      "name": "curl",
+      "provenance": "created"
+    },
+    {
+      "name": "git",
+      "provenance": "created"
+    },
+    {
+      "name": "gnupg",
+      "provenance": "created"
+    },
+    {
+      "name": "libatomic1",
+      "provenance": "created"
+    },
+    {
+      "name": "nftables",
+      "provenance": "created"
+    },
+    {
+      "name": "rsync",
+      "provenance": "created"
+    }
+  ],
+  "apt_sources": [],
+  "extension_data": [
+    "<ROOT>/var/backups/hindsight",
+    "<ROOT>/var/lib/hindsight"
+  ],
+  "credential_key": "host"
+}

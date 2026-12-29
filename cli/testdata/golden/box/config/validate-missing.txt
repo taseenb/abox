@@ -1,0 +1,5 @@
+# args: config validate
+# exit: 1
+--- stdout
+--- stderr
+abox: no config file at <ROOT>/home/tester/.abox/config.json. Check the path, or run the installer to create the admin configuration

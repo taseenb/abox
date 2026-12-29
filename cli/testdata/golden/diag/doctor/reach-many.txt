@@ -1,0 +1,20 @@
+# as doctor/healthy
+# args: $'GH_USER_REPOS=true\textra/r1\ntrue\textra/r2\ntrue\textra/r3\ntrue\textra/r4\ntrue\textra/r5\ntrue\textra/r6\ntrue\textra/r7\ntrue\textra/r8\ntrue\textra/r9\ntrue\textra/r10\ntrue\textra/r11\ntrue\textra/r12\n' doctor
+# exit: 0
+--- stdout: changed
+   [ok]   deployed config — <ROOT>/etc/abox/config.json
++  [warn] config drift — the admin source differs from the deployed configuration. Run sudo abox config sync
+-  [ok]   token reach — the token can push only to configured repositories
++  [ok]   same account — the token's account owns no configured repository
++  [warn] token reach — the token can push to 12 repositories abox does not manage: extra/r1, extra/r2, extra/r3, extra/r4, extra/r5, extra/r6, extra/r7, extra/r8, extra/r9, extra/r10, and 2 more. A classic repo-scope token reaches every repository its account can write to. Use a dedicated bot account that is a collaborator only on the repositories in the config. See https://abox.my/docs/installation/github-app-or-token/
++  [ok]   github access o/r — can push and open pull requests as abox-test-bot
++  [ok]   github access o/t — can push and open pull requests as abox-test-bot
+-  [ok]   repositories — none are configured, so the daemon stays paused
++  [ok]   repo o/r — cloned at its first run
++  [ok]   repo o/t — cloned at its first run
++  [warn] tests o/r — no test command is configured, so every PR shows "No tests configured" and nothing gates the change. Set repos[].test in the config
++  [ok]   tests o/t — 1 test command
+   [warn] people — the people list is empty, so nobody can start a run. Run sudo abox people add NAME github:LOGIN to add someone
++  [ok]   repository visibility — every enabled repository is public
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 52 ok, 0 planned, 12 warning(s), 0 failure(s)

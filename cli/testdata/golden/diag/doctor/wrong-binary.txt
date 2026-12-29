@@ -1,0 +1,12 @@
+# as doctor/healthy
+# args: doctor
+# exit: 1
+--- stdout: changed
+-  [ok]   abox binary — abox <VERSION>
++  [fail] abox binary — <ROOT>/opt/abox/bin/abox reports 'abox 9.9.9', but the release tree is abox <VERSION>. Reinstall this release
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 46 ok, 0 planned, 9 warning(s), 1 failure(s)
++
++Run sudo abox doctor --fix to repair safe drift.
++This check's log:         <ROOT>/var/log/abox/doctor-<STAMP>.log
++Install logs:             <ROOT>/var/log/abox

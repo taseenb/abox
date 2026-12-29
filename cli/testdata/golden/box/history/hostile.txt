@@ -1,0 +1,7 @@
+# args: history
+# exit: 0
+--- stdout
+TIME (UTC)        REPO#ISSUE                      TRIGGER         OUTCOME             PR      DURATION  COST      REVIEW            HARNESS       MODELS
+2020-11-01 10:00  o/a#1                           x?]0;pwned?y?z  blocked             -       5s        $0.01     -                 -             -
+2020-11-01 11:00  o/e?[2Jvil#3                    -               deli?vered          -       1s        -         -                 -             m/?x
+--- stderr

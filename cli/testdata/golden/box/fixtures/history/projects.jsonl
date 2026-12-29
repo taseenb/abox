@@ -1,0 +1,11 @@
+{"ts":"2020-11-02T09:00:00.000Z","run_id":"p0","source":"github","thread":"o/b#5","repo":"o/b","stage":"run_started","thread_url":"https://github.com/o/b/issues/5","trigger":{"comment_id":20,"comment_kind":"thread","author":"carol"}}
+{"ts":"2020-11-02T09:02:00.000Z","run_id":"p0","source":"github","thread":"o/b#5","repo":"o/b","stage":"run_finished","verdict":"delivered","change":"o/b#9","cost_total_usd":0.05}
+{"ts":"2020-11-02T10:00:00.000Z","run_id":"p1","source":"github","thread":"o/r#1","repo":"o/r","stage":"run_started","harness":"opencode","thread_url":"https://github.com/o/r/issues/1","project":"shop","repos":["o/r","o/site"],"trigger":{"comment_id":21,"comment_kind":"thread","author":"alice"}}
+{"ts":"2020-11-02T10:00:02.000Z","run_id":"p1","source":"github","thread":"o/r#1","repo":"o/r","stage":"triage_started","model":"deepseek/deepseek-pro"}
+{"ts":"2020-11-02T10:01:00.000Z","run_id":"p1","source":"github","thread":"o/r#1","repo":"o/r","stage":"build_started","model":"deepseek/deepseek-flash"}
+{"ts":"2020-11-02T10:06:00.000Z","run_id":"p1","source":"github","thread":"o/r#1","repo":"o/r","stage":"delivery","change":"o/r#7","changes":[{"repo":"o/r","change":"o/r#7"},{"repo":"o/site","change":"o/site#3"}]}
+{"ts":"2020-11-02T10:06:30.000Z","run_id":"p1","source":"github","thread":"o/r#1","repo":"o/r","stage":"run_finished","verdict":"delivered","change":"o/r#7","changes":[{"repo":"o/r","change":"o/r#7"},{"repo":"o/site","change":"o/site#3"}],"cost_total_usd":0.42}
+{"ts":"2020-11-02T11:00:00.000Z","run_id":"p2","source":"github","thread":"o/site#2","repo":"o/site","stage":"run_started","thread_url":"https://github.com/o/site/issues/2","trigger":{"comment_id":22,"comment_kind":"thread","author":"bob"}}
+{"ts":"2020-11-02T11:00:40.000Z","run_id":"p2","source":"github","thread":"o/site#2","repo":"o/site","stage":"blocked","reason":"the tests failed"}
+{"ts":"2020-11-02T10:30:00.000Z","run_id":"reconcile","source":"github","thread":"o/r#1","repo":"o/site","stage":"change_ended","status":"merged","change":"o/site#3"}
+{"ts":"2020-11-02T11:30:00.000Z","run_id":"reconcile","source":"github","thread":"o/site#2","repo":"o/site","stage":"change_ended","status":"closed","change":"o/site#4"}

@@ -1,0 +1,5 @@
+# args: auth test mise
+# exit: 1
+--- stdout
+--- stderr
+abox: extension mise is not installed or declares no op named test

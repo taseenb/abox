@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "roles": [
+    { "role": "triage", "name": "triager", "colour": "triage" },
+    { "role": "lead", "name": "lead", "colour": "lead" },
+    { "role": "builder", "name": "builder", "colour": "builder" },
+    { "role": "reviewer", "name": "reviewer", "colour": "reviewer" }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+ "providers": [
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "key": {
+    "env": [
+     "ANTHROPIC_API_KEY"
+    ],
+    "sealed": false
+   },
+   "custom": false,
+   "api": "anthropic",
+   "base_url": "https://api.anthropic.com/v1"
+  },
+  {
+   "id": "azure",
+   "name": "Azure",
+   "key": {
+    "env": [
+     "AZURE_API_KEY",
+     "AZURE_COGNITIVE_SERVICES_API_KEY"
+    ],
+    "sealed": false,
+    "extra": "Enter Azure Resource Name"
+   },
+   "custom": false
+  },
+  {
+   "id": "claude-agent",
+   "name": "Claude Agent",
+   "key": {
+    "env": [],
+    "sealed": false
+   },
+   "custom": false
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek",
+   "key": {
+    "env": [
+     "DEEPSEEK_API_KEY"
+    ],
+    "sealed": false
+   },
+   "custom": false,
+   "api": "openai",
+   "base_url": "https://api.deepseek.com"
+  },
+  {
+   "id": "github-copilot",
+   "name": "GitHub Copilot",
+   "key": {
+    "env": [
+     "GITHUB_TOKEN"
+    ],
+    "sealed": false
+   },
+   "custom": false
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "key": {
+    "env": [
+     "GOOGLE_API_KEY",
+     "GOOGLE_GENERATIVE_AI_API_KEY",
+     "GEMINI_API_KEY"
+    ],
+    "sealed": false
+   },
+   "custom": false,
+   "api": "gemini",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta"
+  },
+  {
+   "id": "groq",
+   "name": "Groq",
+   "key": {
+    "env": [
+     "GROQ_API_KEY"
+    ],
+    "sealed": false
+   },
+   "custom": false,
+   "api": "openai",
+   "base_url": "https://api.groq.com/openai/v1"
+  },
+  {
+   "id": "moonshotai",
+   "name": "Moonshot AI",
+   "key": {
+    "env": [
+     "MOONSHOT_API_KEY"
+    ],
+    "sealed": false
+   },
+   "custom": false,
+   "api": "openai",
+   "base_url": "https://api.moonshot.ai/v1"
+  },
+  {
+   "id": "moonshotai-cn",
+   "name": "Moonshot AI (China)",
+   "key": {
+    "env": [
+     "MOONSHOT_API_KEY"
+    ],
+    "sealed": false
+   },
+   "custom": false,
+   "api": "openai",
+   "base_url": "https://api.moonshot.cn/v1"
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "key": {
+    "env": [
+     "OPENAI_API_KEY"
+    ],
+    "sealed": false
+   },
+   "custom": false,
+   "api": "openai",
+   "base_url": "https://api.openai.com/v1"
+  },
+  {
+   "id": "zai",
+   "name": "Z.AI",
+   "key": {
+    "env": [
+     "ZHIPU_API_KEY"
+    ],
+    "sealed": false
+   },
+   "custom": false,
+   "api": "openai",
+   "base_url": "https://api.z.ai/api/paas/v4"
+  }
+ ],
+ "models": [
+  {
+   "provider": "deepseek",
+   "id": "deepseek-flash",
+   "name": "DeepSeek V4.1 Flash",
+   "variants": [
+    "none",
+    "low",
+    "high",
+    "max"
+   ],
+   "price": {
+    "input": 0.15,
+    "output": 0.6
+   },
+   "context": 1000000,
+   "output": 65536,
+   "tools": true
+  },
+  {
+   "provider": "deepseek",
+   "id": "deepseek-v4-pro",
+   "name": "DeepSeek V4 Pro",
+   "price": {
+    "input": 0.66,
+    "output": 1.98
+   },
+   "context": 1000000,
+   "output": 65536,
+   "tools": true
+  },
+  {
+   "provider": "groq",
+   "id": "openai/gpt-oss-20b",
+   "name": "GPT OSS 20B",
+   "price": {
+    "input": 0.075,
+    "output": 0.3
+   },
+   "context": 131072,
+   "output": 32768,
+   "tools": true
+  },
+  {
+   "provider": "groq",
+   "id": "allam-2-7b",
+   "name": "ALLaM 2 7B",
+   "variants": [
+    "low",
+    "high"
+   ],
+   "context": 4096,
+   "output": 4096,
+   "tools": false
+  },
+  {
+   "provider": "moonshotai",
+   "id": "kimi-k2.6",
+   "name": "Kimi K2.6",
+   "price": {
+    "input": 0.95,
+    "output": 4
+   },
+   "context": 262144,
+   "output": 32768,
+   "tools": true
+  },
+  {
+   "provider": "anthropic",
+   "id": "claude-haiku-5-5",
+   "name": "Claude Haiku 5.5",
+   "price": {
+    "input": 1,
+    "output": 5
+   },
+   "context": 200000,
+   "output": 64000,
+   "tools": true
+  },
+  {
+   "provider": "google",
+   "id": "gemma-4-31b-it",
+   "name": "Gemma 4 31B",
+   "context": 131072,
+   "output": 8192,
+   "tools": true
+  },
+  {
+   "provider": "zai",
+   "id": "glm-5.3-flash",
+   "name": "GLM-5.3-Flash",
+   "price": {
+    "input": 0.15,
+    "output": 0.5
+   },
+   "context": 1000000,
+   "output": 131072,
+   "tools": true
+  },
+  {
+   "provider": "zai",
+   "id": "glm-4.7-flashx",
+   "name": "GLM-4.7-FlashX",
+   "price": {
+    "input": 0.07,
+    "output": 0.4
+   },
+   "context": 200000,
+   "output": 131072,
+   "tools": true
+  }
+ ]
+}

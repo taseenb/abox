@@ -1,0 +1,7 @@
+{
+  "harnesses": {
+    "claude": {"id":"claude-code","name":"Claude","subscription":true},
+    "opencode": {"id":"opencode","name":"OpenCode","admin":true,"prefs":[{"path":".config/opencode/tui.json","max":16384,"json":true}]}
+  },
+  "env_prefixes": ["ANTHROPIC_","CLAUDE_","OPENCODE_"]
+}

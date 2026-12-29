@@ -1,0 +1,18 @@
+[Unit]
+Description=abox workspace helper (socket)
+Documentation=file://<ROOT>/opt/abox/README.md
+
+# The workspace helper: agentd and an `abox run` cycle ask it to prepare the agents' working tree, export their change
+# and run the setup and test commands; each connection starts one abox-workspace@.service as the agents' account. Only
+# the service account may connect: the socket's owner and mode are the gate.
+[Socket]
+ListenStream=/run/abox-workspace/socket
+SocketUser=abox
+SocketGroup=abox
+SocketMode=0600
+DirectoryMode=0755
+Accept=yes
+MaxConnections=8
+
+[Install]
+WantedBy=sockets.target

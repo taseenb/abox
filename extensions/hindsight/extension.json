@@ -1,0 +1,132 @@
+{
+  "id": "hindsight",
+  "version": "2.3.0",
+  "name": "Memory",
+  "description": "Long-term memory for the agents: Hindsight and its PostgreSQL in Docker, and its plugin for Claude and for OpenCode.",
+  "icon": "icon.png",
+  "notice": "Memory costs are not included; check your provider.",
+  "options": {
+    "llm": {
+      "type": "object",
+      "description": "Memory's own model; without one, the small model, else the default model.",
+      "required": ["provider", "model"],
+      "properties": {
+        "provider": { "type": "string", "format": "provider-id", "description": "The provider's id." },
+        "model": { "type": "string", "format": "non-empty", "description": "The model's id at that provider." },
+        "base_url": { "type": "string", "format": "http-url", "description": "An OpenAI-compatible endpoint, for a provider abox does not know." },
+        "reasoning": { "type": "string", "enum": ["none", "low", "medium", "high"], "description": "How much the model reasons." }
+      }
+    },
+    "ports": {
+      "type": "object",
+      "description": "Memory's ports on the box's loopback: its web UI's and its API's.",
+      "properties": {
+        "ui": { "type": "number", "format": "port", "default": 9999, "description": "The web UI's port." },
+        "api": { "type": "number", "format": "port", "default": 8888, "description": "The API's port, which the agents' plugin calls." }
+      }
+    }
+  },
+  "models": { "llm": { "option": "llm", "apis": ["openai", "anthropic", "gemini"] } },
+  "credentials": {
+    "hindsight_db_password": { "generate": "hex32", "unless_data": "/var/lib/hindsight/postgres", "keep_with_data": true }
+  },
+  "capabilities": {
+    "docker": {
+      "images": {
+        "hindsight": "ghcr.io/taseenb/abox-hindsight:1.2.3-slim-onnx@sha256:0c56468904ba4f414618237b884396a4e9fb188dfed33371e7c787ec9389fdf6",
+        "db": "docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47"
+      }
+    }
+  },
+  "services": {
+    "hindsight": {
+      "timeout": 900, "models": ["llm"], "credentials": ["hindsight_db_password"],
+      "run": ["{{node}}", "{{ext.dir}}/compose.ts", "up"],
+      "stop": ["{{node}}", "{{ext.dir}}/compose.ts", "stop"],
+      "env": {
+        "HINDSIGHT_UI_PORT": "{{options.ports.ui}}",
+        "HINDSIGHT_API_PORT": "{{options.ports.api}}",
+        "HINDSIGHT_LLM_API": "{{models.llm.api}}", "HINDSIGHT_LLM_PROVIDER": "{{models.llm.provider}}",
+        "HINDSIGHT_LLM_MODEL": "{{models.llm.model}}",
+        "HINDSIGHT_LLM_BASE_URL": "{{models.llm.base_url}}", "HINDSIGHT_LLM_REASONING": "{{models.llm.reasoning}}",
+        "HINDSIGHT_LLM_CREDENTIAL": "{{models.llm.credential}}"
+      }
+    }
+  },
+  "provides": { "memory@1": { "service": "hindsight", "url": "http://127.0.0.1:{{options.ports.api}}" } },
+  "checks": [{ "name": "memory", "timeout": 30 }],
+  "resources": { "disk_gib": 4, "mem_gib": 2 },
+  "harness": {
+    "opencode": {
+      "plugins": [
+        {
+          "name": "hindsight-opencode2",
+          "url": "https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.8.8.tgz",
+          "sha256": "0886b8c86d317269de3419417cd66a877ed2fc538fff2ba62142096b656c5137",
+          "dir": "~/.hindsight/coding-agents",
+          "entry": "index.js",
+          "config": {
+            "target": "~/.hindsight/coding-agent.json",
+            "trees": "optInPaths",
+            "folders": { "key": "mapPathToBank", "name": "coding-agent::{name}" },
+            "content": {
+              "serverMode": "self-hosted",
+              "apiUrl": "http://127.0.0.1:{{options.ports.api}}",
+              "optInOnly": true,
+              "optInPaths": [],
+              "autoUpdate": false,
+              "harnesses": {
+                "opencode": {
+                  "disabled": false
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "claude-code": {
+      "plugins": [
+        {
+          "name": "hindsight-claude-code",
+          "url": "https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.8.8.tgz",
+          "sha256": "0886b8c86d317269de3419417cd66a877ed2fc538fff2ba62142096b656c5137",
+          "dir": "~/.hindsight/claude-code",
+          "entry": "index.js",
+          "config": {
+            "target": "~/.hindsight/coding-agent.json",
+            "trees": "optInPaths",
+            "folders": { "key": "mapPathToBank", "name": "coding-agent::{name}" },
+            "content": {
+              "serverMode": "self-hosted",
+              "apiUrl": "http://127.0.0.1:{{options.ports.api}}",
+              "optInOnly": true,
+              "optInPaths": [],
+              "autoUpdate": false,
+              "codebaseSurvey": false,
+              "harnesses": {
+                "claude-code": {
+                  "disabled": false
+                }
+              }
+            }
+          },
+          "hooks": {
+            "SessionStart": [{ "run": "dist/claude-sessionstart-hook.js", "timeout": 30 }],
+            "UserPromptSubmit": [{ "run": "dist/claude-hook.js", "timeout": 30 }],
+            "Stop": [{ "run": "dist/claude-stop-hook.js", "timeout": 60 }]
+          },
+          "mcp_servers": {
+            "hindsight": { "run": "dist/mcp-server.js", "env": { "HINDSIGHT_MCP_HARNESS": "claude-code" } }
+          }
+        }
+      ]
+    }
+  },
+  "data": {
+    "dirs": ["/var/lib/hindsight", "/var/backups/hindsight"],
+    "owners": { "/var/lib/hindsight/postgres": 999, "/var/lib/hindsight/hf-cache": 1000 },
+    "backup": true, "restore": true, "scheduled": true
+  },
+  "web": { "ops": ["ext.status", "ext.list", "model.show", "provider.list", "repos.list", "backup.status"] }
+}

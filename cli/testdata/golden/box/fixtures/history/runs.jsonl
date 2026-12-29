@@ -1,0 +1,19 @@
+{"ts":"2020-11-01T10:00:00.000Z","run_id":"r1","source":"github","thread":"o/a#3","repo":"o/a","stage":"run_started","thread_url":"https://github.com/o/a/issues/3","trigger":{"comment_id":1,"comment_kind":"thread","author":"alice"}}
+{"ts":"2020-11-01T10:00:02.000Z","run_id":"r1","source":"github","thread":"o/a#3","repo":"o/a","stage":"triage_started","model":"deepseek/deepseek-pro"}
+{"ts":"2020-11-01T10:01:00.000Z","run_id":"r1","source":"github","thread":"o/a#3","repo":"o/a","stage":"build_started","model":"deepseek/deepseek-flash"}
+{"ts":"2020-11-01T10:04:12.000Z","run_id":"r1","source":"github","thread":"o/a#3","repo":"o/a","stage":"run_finished","verdict":"delivered","change":"o/a#34","cost_total_usd":0.3141,"review_rounds":2,"last_review_verdict":"changes_requested","review_limit":"stopped","sessions":[{"agent":"lead","parent":null,"model":"deepseek/deepseek-flash","cost_usd":0.2},{"agent":"builder","parent":"s1","model":"deepseek/flash","cost_usd":0.1141}]}
+{"ts":"2020-11-01T11:00:00.000Z","run_id":"r2","source":"github","thread":"o/b#8","repo":"o/b","stage":"run_started","harness":"opencode","thread_url":"https://github.com/o/b/issues/8","trigger":{"comment_id":2,"comment_kind":"thread","author":"bob"}}
+{"ts":"2020-11-01T11:00:09.000Z","run_id":"r2","source":"github","thread":"o/b#8","repo":"o/b","stage":"blocked","reason":"tests failed: `npm test` (exit 1)\n\nFAIL a.test","cost_total_usd":0.05}
+this line is torn by a crash and is not json
+{"ts":"2020-11-01T12:00:00.000Z","run_id":"r3","source":"github","thread":"o/a#3","repo":"o/a","stage":"run_started","harness":"claude-code","thread_url":"https://github.com/o/a/issues/3","correction":true,"trigger":{"comment_id":3,"comment_kind":"pull","author":"alice"}}
+{"ts":"2020-11-01T12:00:30Z","run_id":"r3","source":"github","thread":"o/a#3","repo":"o/a","stage":"claim_released"}
+{"ts":"2020-11-01T13:00:00.5Z","run_id":"r4","source":"github","thread":"o/c#12","repo":"o/c","stage":"run_started","thread_url":"https://github.com/o/c/issues/12","trigger":{"author":"carol"}}
+{"ts":"2020-11-01T14:02:07Z","run_id":"r4","source":"github","thread":"o/c#12","repo":"o/c","stage":"run_finished","verdict":"no_changes","change":77,"cost_total_usd":0.004,"review_rounds":1.5,"last_review_verdict":"a-very-long-verdict-that-is-cut-at-twenty","review_limit":7}
+{"ts":"2020-11-01T15:00:00Z","run_id":"r5","source":"github","thread":"o/a#4","repo":"o/a","stage":"triage_started","change":"o/a#5","cost_total_usd":"0.2"}
+{"ts":"2020-11-01T15:00:01Z","run_id":"r5","source":"github","thread":"o/a#4","repo":"o/a","stage":"run_finished","change":"o/a#6","cost_total_usd":12.5,"review_rounds":-1}
+{"ts":"2020-11-01T15:00:00Z","run_id":"r0","source":"github","thread":"o/z#1","repo":"o/z","stage":"run_started","thread_url":"https://github.com/o/z/issues/1"}
+{"ts":"2020-11-01T15:00:00Z","run_id":"r0","source":"github","thread":"o/z#1","repo":"o/z","stage":"run_finished","verdict":"delivered"}
+[1,2]
+{"ts":"2020-11-01T16:00:00Z","stage":"run_started"}
+{"ts":"2020-11-01T16:00:00Z","run_id":5,"stage":"run_started"}
+{"ts":"2020-11-01T16:00:00","run_id":"bad","stage":"run_started"}

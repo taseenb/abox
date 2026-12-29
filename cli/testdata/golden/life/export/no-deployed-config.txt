@@ -1,0 +1,192 @@
+# as uninstall/help
+# args: export --dir <ROOT>/exported
+# exit: 0
+--- stdout
+✓ config.json checked, the manifest's secrets left out
+Exported to <ROOT>/exported/abox-export.json
+--- tree: changed
+-etc/abox/config.json f 644
+ etc/systemd/system/user@1002.service.d/abox-wall.conf f 644
++exported d 700
++exported/abox-export.json f 600
+--- exported/abox-export.json
+{
+  "schema": "abox/export@1",
+  "schema_version": 1,
+  "abox_version": "<VERSION>",
+  "exported_at": "<TIME>",
+  "config": {
+    "schema_version": 4,
+    "admin_user": "tester",
+    "harness": "opencode",
+    "repos": [],
+    "mentions": {
+      "prefix": "/abox"
+    },
+    "providers": {
+      "deepseek": {
+        "env": [
+          "DEEPSEEK_API_KEY"
+        ],
+        "settings": {
+          "baseURL": "https://api.deepseek.com"
+        },
+        "models": {
+          "flash": {
+            "modelID": "deepseek-flash",
+            "name": "DeepSeek Flash"
+          }
+        }
+      }
+    },
+    "limits": {
+      "max_fix_loops": 2,
+      "max_cost_per_run_usd": 2,
+      "max_cost_per_day_usd": 15
+    },
+    "extensions": {
+      "opencode": {
+        "models": {
+          "default": "deepseek/deepseek-flash",
+          "small": "deepseek/deepseek-flash"
+        }
+      },
+      "docker": {},
+      "hindsight": {},
+      "github": {
+        "auth": "token"
+      }
+    }
+  },
+  "instance": {
+    "schema": "abox/instance@1",
+    "schema_version": 1,
+    "install_id": "<UUID>",
+    "account": {
+      "name": "abox",
+      "uid": 1001,
+      "group": "abox",
+      "home": "<ROOT>/home/abox",
+      "marker": "abox-service-account"
+    },
+    "packages": [
+      {
+        "name": "apt-transport-https",
+        "provenance": "created"
+      },
+      {
+        "name": "ca-certificates",
+        "provenance": "created"
+      },
+      {
+        "name": "containerd.io",
+        "provenance": "created"
+      },
+      {
+        "name": "curl",
+        "provenance": "created"
+      },
+      {
+        "name": "docker-buildx-plugin",
+        "provenance": "created"
+      },
+      {
+        "name": "docker-ce",
+        "provenance": "created"
+      },
+      {
+        "name": "docker-ce-cli",
+        "provenance": "created"
+      },
+      {
+        "name": "docker-ce-rootless-extras",
+        "provenance": "created"
+      },
+      {
+        "name": "docker-compose-plugin",
+        "provenance": "created"
+      },
+      {
+        "name": "git",
+        "provenance": "created"
+      },
+      {
+        "name": "gnupg",
+        "provenance": "created"
+      },
+      {
+        "name": "libatomic1",
+        "provenance": "created"
+      },
+      {
+        "name": "nftables",
+        "provenance": "created"
+      },
+      {
+        "name": "rsync",
+        "provenance": "created"
+      },
+      {
+        "name": "slirp4netns",
+        "provenance": "created"
+      },
+      {
+        "name": "uidmap",
+        "provenance": "created"
+      }
+    ],
+    "apt_sources": [],
+    "units": [
+      "abox-admin.socket",
+      "abox-admin@.service",
+      "abox-agentd.service",
+      "abox-agentd.socket",
+      "abox-backup.service",
+      "abox-backup.timer",
+      "abox-control.socket",
+      "abox-dev-scratch.service",
+      "abox-dev-scratch.timer",
+      "abox-firewall.service",
+      "abox-gateway.service",
+      "abox-gateway.socket",
+      "abox-github-repo-host-1.socket",
+      "abox-github-trigger-1.socket",
+      "abox-github.service",
+      "abox-hindsight.service",
+      "abox-opencode-agent-harness-1.socket",
+      "abox-opencode.service",
+      "abox-restart-owed.path",
+      "abox-restart-owed.service",
+      "abox-web.service",
+      "abox-web.socket",
+      "abox-workspace.socket",
+      "abox-workspace@.service",
+      "system-aboxext.slice"
+    ],
+    "secrets": {
+      "key": "host",
+      "items": [
+        {
+          "name": "abox-gateway-secret",
+          "provenance": "created"
+        },
+        {
+          "name": "github_token",
+          "provenance": "created"
+        },
+        {
+          "name": "hindsight_db_password",
+          "provenance": "created"
+        },
+        {
+          "name": "opencode_server_password",
+          "provenance": "created"
+        },
+        {
+          "name": "provider_deepseek",
+          "provenance": "created"
+        }
+      ]
+    }
+  }
+}

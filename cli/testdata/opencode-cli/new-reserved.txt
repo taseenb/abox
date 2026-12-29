@@ -1,0 +1,8 @@
+$ abox opencode files new agent lead
+exit 1
+config sync: false
+editor: []
+questions: []
+--- stdout
+--- stderr
+abox: the agent name lead is reserved by abox or OpenCode. Choose another name

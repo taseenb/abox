@@ -1,0 +1,29 @@
+# as opencode/model-only
+# fixture: render-variant-small.json
+# exit: 0
+--- stdout: changed
+-  "model": "vendor/a/b",
++  "model": "deepseek/deepseek-flash",
+-      "model": "vendor/a/b"
++      "model": "deepseek/deepseek-flash#low"
+-      "model": "vendor/a/b"
++      "model": "deepseek/deepseek-flash#max"
+-      "model": "vendor/a/b"
++      "model": "deepseek/deepseek-flash#max"
+-  "providers": {},
++  "providers": {
++    "deepseek": {
++      "env": [
++        "DEEPSEEK_API_KEY"
++      ],
++      "settings": {
++        "baseURL": "https://api.deepseek.com"
++      },
++      "models": {
++        "flash": {
++          "modelID": "deepseek-flash",
++          "name": "DeepSeek Flash"
++        }
++      }
++    }
++  },

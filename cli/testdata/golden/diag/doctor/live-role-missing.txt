@@ -1,0 +1,22 @@
+# as doctor/healthy
+# args: ABOX_TEST_SERVER_LIVE=1 doctor
+# exit: 1
+--- stdout: changed
+   [ok]   deployed config — <ROOT>/etc/abox/config.json
++  [warn] config drift — the admin source differs from the deployed configuration. Run sudo abox config sync
+   [ok]   provider deepseek — key sealed (provider_deepseek)
++  [warn] provider fake — no key sealed. Run sudo abox provider login fake
+   [ok]   OpenCode config — <ROOT>/etc/abox/opencode (its checks pass)
++  [warn] OpenCode drift — the managed config differs from the deployed config. Run sudo abox config sync
+-  [ok]   extension opencode — abox-opencode.service is idle (starts on use)
++  [ok]   extension opencode — abox-opencode.service is active
+-  [ok]   units active — running; abox-opencode.service is idle (starts on use)
++  [ok]   units active — running
+-  [ok]   OpenCode server — idle (starts on use): not asked, which would start it. agentd checks its models at its first run
++  [fail] OpenCode server — harness probe failed: fake/unusable cannot be used (the fake refuses it)
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 46 ok, 0 planned, 12 warning(s), 1 failure(s)
++
++Run sudo abox doctor --fix to repair safe drift.
++This check's log:         <ROOT>/var/log/abox/doctor-<STAMP>.log
++Install logs:             <ROOT>/var/log/abox

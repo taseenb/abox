@@ -1,0 +1,10 @@
+hindsight 1.0.0: installed
+  risk root-equivalent
+    Docker engine access: its hooks and services drive the root Docker daemon, whose containers can mount the host
+    service hindsight as root, in abox's sandbox: reads most of the system, writes only its own folders (elevated)
+    a provider key: model llm runs on one of the box's model providers, whose sealed API key its service hindsight reads (elevated)
+    the harness plugin hindsight-claude-code for claude-code (https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.8.8.tgz, pinned by its sha256): code the harness runs, as the agents, with what it holds, the model providers' keys included (elevated)
+    the harness plugin hindsight-opencode2 for opencode (https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.8.8.tgz, pinned by its sha256): code the harness runs, as the agents, with what it holds, the model providers' keys included (elevated)
+  unit abox-hindsight.service: failed
+  health GET http://127.0.0.1:8888/health: FAILED (no answer)
+  provides memory@1 on http://127.0.0.1:8888

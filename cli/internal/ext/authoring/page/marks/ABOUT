@@ -1,0 +1,3 @@
+Its page is one script, `page.ts`: abox strips its types and writes its `index.html` when it places it (a page of
+several files goes under `web/` instead). Each operation in `web.ops` is one the consent shows; a write among them makes
+the extension's risk `elevated`. `abox ext validate --show .` prints the page and its operations.

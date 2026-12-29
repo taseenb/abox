@@ -1,0 +1,16 @@
+# args: provider login deepseek --secret-file <WORK>/keys/providers.env --no-test
+# exit: 0
+--- stdout
+✓ deepseek's key sealed, not tested
+✓ Applied · nothing to restart
+--- stderr
+--- calls
+systemctl daemon-reload
+systemctl enable abox-firewall.service
+systemctl reload-or-restart abox-firewall.service
+systemctl --version
+systemctl enable --now abox-workspace.socket
+systemctl enable --now abox-backup.timer
+systemctl enable --now abox-restart-owed.path
+systemctl enable abox-agentd.service
+systemctl is-active --quiet abox-agentd.service

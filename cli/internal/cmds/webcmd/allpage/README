@@ -1,0 +1,3 @@
+The page of all the boxes is built into this folder and is not committed: `bash scripts/build.sh` from the repository's root
+(it needs Node and Go), or `npm ci` and `npm run build` in web/. This file keeps the folder there, so that `go build` works
+without Node. A binary built like that has no such page and says so.

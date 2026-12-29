@@ -1,0 +1,7 @@
+# args: repos remove o/r
+# exit: 1
+--- stdout
+--- stderr
+<ROOT>/home/tester/.abox/config.json: schema 4 validation failed
+  typo: unknown key
+abox: the edited configuration is not valid, so nothing was changed

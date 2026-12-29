@@ -1,0 +1,21 @@
+# The cache: one container on the box's loopback, its data in an owned folder (redis's uid 999 in the image).
+networks:
+  default:
+    driver_opts:
+      com.docker.network.bridge.name: ${ABOX_BRIDGE:?abox sets it}
+
+services:
+  redis:
+    image: ${ABOX_IMAGE_REDIS:?the image missing}
+    container_name: abox-redis-cache
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:?the port missing}:6379"
+    volumes:
+      - /var/lib/redis-cache/data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5

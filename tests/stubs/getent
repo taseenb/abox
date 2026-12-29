@@ -1,0 +1,11 @@
+#!/bin/sh
+db=${1:-}
+key=${2:-}
+file="$ABOX_ROOT/etc/$db"
+[ -n "$db" ] || exit 2
+[ -f "$file" ] || exit 1
+if [ -z "$key" ]; then
+  cat "$file"
+  exit 0
+fi
+awk -F: -v k="$key" '($1 == k) || ($3 == k) { print; found = 1 } END { exit !found }' "$file"

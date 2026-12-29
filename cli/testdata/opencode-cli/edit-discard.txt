@@ -1,0 +1,15 @@
+$ abox opencode files edit agent docs
+exit 0
+config sync: false
+editor: ["<ROOT>/home/tester/.abox/opencode/agents/docs.md"]
+questions: ["Edit the file again or discard your changes? [E/d] "]
+--- stdout
+discarded: <ROOT>/home/tester/.abox/opencode/agents/docs.md is as it was
+--- stderr
+<ROOT>/home/tester/.abox/opencode/agents/docs.md: line 3: permission is refused: the managed permissions apply to every agent: a piece cannot change them
+--- file agents/docs.md
+---
+description: writes docs
+mode: subagent
+---
+Write docs.

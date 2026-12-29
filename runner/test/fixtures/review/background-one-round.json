@@ -1,0 +1,6 @@
+{"sessions":[{"id":"ses_lead","agent":"lead","parent":null},{"id":"ses_reviewer","agent":"reviewer","parent":"ses_lead"}],
+"lead":[
+{"id":"msg_1","kind":"user","text":"(the lead's prompt, reduced)"},
+{"id":"msg_2","kind":"assistant","text":"Submitting the diff for review.","tools":[{"id":"call_1","name":"subagent","input":{"agent":"reviewer","description":"Review correction diff in both repos","prompt":"(reduced)"},"output":"The subagent is working in the background (sessionID: ses_reviewer). You will receive a <background-result kind=\"subagent\"> message when it goes idle, and again after each later round of work.\nDO NOT sleep, poll, proactively check on its progress, or duplicate this subagent's work.\nWork on non-overl…","child":"ses_reviewer"}]},
+{"id":"msg_3","kind":"synthetic","text":"<background-result kind=\"subagent\" sessionID=\"ses_reviewer\" state=\"completed\" description=\"Review correction diff in both repos\">\n{\"verdict\":\"approve\",\"summary\":\"Only README.md changes, one line under the existing one.\",\"findings\":[]}\n</background-result>","source":"other"}
+]}

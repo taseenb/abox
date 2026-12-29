@@ -1,0 +1,10 @@
+abox-stubharness-agent.service reloads=false runs_use=true
+  restart: file:provider-env
+  reload: 
+abox-agentd.service reloads=true runs_use=false
+  restart: unit credentials
+  reload: config:agentd capacity:agentd file:provider-env providers
+abox-web.service reloads=false runs_use=false
+  restart: unit credentials
+  reload: 
+serves the port: false

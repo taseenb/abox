@@ -1,0 +1,29 @@
+{
+  "name": "agent-harness@1",
+  "summary": "The agents' harness (Claude Code, OpenCode): the core creates sessions, prompts them, polls their state, messages, permissions and cost, and interrupts them; root asks it a question (ask, ask_stream)",
+  "binding": "multi",
+  "provider_account": "agents",
+  "transport": "socket",
+  "group": "abox-agent-harness-1",
+  "revision": 2,
+  "operations": {
+    "health": [["GET", "/health"]],
+    "catalog": [["GET", "/catalog"]],
+    "models": [["POST", "/models"]],
+    "create": [["POST", "/sessions"]],
+    "session": [["GET", "/session"]],
+    "tree": [["GET", "/session/tree"]],
+    "prompt": [["POST", "/session/prompt"]],
+    "messages": [["GET", "/session/messages"]],
+    "interrupt": [["POST", "/session/interrupt"]],
+    "permissions": [["POST", "/session/permissions"]],
+    "cost": [["GET", "/cost"]],
+    "handoff": [["POST", "/session/handoff"]],
+    "ask": [["POST", "/ask"]],
+    "ask_stream": [["POST", "/ask/stream"]]
+  },
+  "optional": ["ask_stream"],
+  "risk": {
+    "provide": { "level": "elevated", "text": "runs the agents" }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "run/correct",
+  "dir": "/home/charlie/.abox/backups/prompts",
+  "backups": [
+    {
+      "stamp": "20261119T213000.000Z",
+      "bytes": 812,
+      "base": true
+    },
+    {
+      "stamp": "20261118T090000.000Z",
+      "bytes": 640,
+      "base": false
+    }
+  ]
+}

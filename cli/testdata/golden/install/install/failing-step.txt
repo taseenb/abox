@@ -1,0 +1,198 @@
+# as install/fresh
+# args: --admin-user tester --credential github_token=<WORK>/github_token --option github.auth=token --credential provider_deepseek=<WORK>/provider_deepseek
+# exit: 1
+--- stdout
+✓ Preflight · 12 ok, 7 to do
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✗ Host packages
+--- stderr
+abox: could not install the packages ca-certificates curl git rsync gnupg apt-transport-https libatomic1 nftables
+Details:
+E: Unable to locate package rsync
+abox: the install failed (exit 1). Log: <ROOT>/var/log/abox/install-<STAMP>.log
+Next: run the same install again to repair the box. Or run sudo abox doctor --fix, or sudo abox uninstall.
+--- calls
+systemctl --version
+dpkg-query -W -f=${Package}\t${Status}\n ca-certificates curl git rsync gnupg apt-transport-https libatomic1 nftables
+apt-get update -qq
+apt-get install -y -qq ca-certificates curl git rsync gnupg apt-transport-https libatomic1 nftables
+--- tree
+etc d 755
+etc/abox d 755
+etc/abox/instance.json f 644
+etc/group f 644
+etc/passwd f 644
+home d 755
+home/abox d 750
+home/abox-agent d 750
+home/abox-agent/workspace d 750
+home/abox-dev d 750
+home/abox-dev/work d 750
+home/abox/workspace d 750
+home/tester d 755
+opt d 755
+opt/abox d 755
+opt/abox/bin d 755
+opt/abox/node d 755 (contents not listed)
+opt/abox/runner d 755 (contents not listed)
+var d 755
+var/lib d 755
+var/lib/abox d 755
+var/lib/abox/extensions d 700
+var/log d 755
+var/log/abox d 750
+var/log/abox/install-<STAMP>.log f 640
+var/log/abox/latest.log l 777
+--- etc/abox/instance.json
+{
+  "schema": "abox/instance@1",
+  "schema_version": 1,
+  "install_id": "<UUID>",
+  "created_at": "<TIME>",
+  "updated_at": "<TIME>",
+  "admin": {
+    "name": "tester",
+    "home": "<ROOT>/home/tester"
+  },
+  "account": {
+    "name": "abox",
+    "uid": 1001,
+    "group": "abox",
+    "home": "<ROOT>/home/abox",
+    "marker": "abox-service-account"
+  },
+  "agent_account": {
+    "name": "abox-agent",
+    "uid": 1002,
+    "group": "abox-agent",
+    "home": "<ROOT>/home/abox-agent",
+    "marker": "abox-agent-account"
+  },
+  "dev_account": {
+    "name": "abox-dev",
+    "uid": 1003,
+    "group": "abox-dev",
+    "home": "<ROOT>/home/abox-dev",
+    "marker": "abox-dev-account"
+  },
+  "web_account": {
+    "name": "abox-web",
+    "uid": 1004,
+    "group": "abox-web",
+    "home": "/nonexistent",
+    "marker": "abox-web-account"
+  },
+  "paths": [
+    {
+      "path": "<ROOT>/opt/abox",
+      "kind": "tree",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox",
+      "kind": "tree",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/var/log/abox",
+      "kind": "dir",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/var/lib/abox",
+      "kind": "dir",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/home/abox",
+      "kind": "account-home",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/home/abox-agent",
+      "kind": "agent-account-home",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/home/abox-dev",
+      "kind": "dev-account-home",
+      "provenance": "created"
+    }
+  ],
+  "files": [],
+  "admin_files": [],
+  "units": [],
+  "secrets": {
+    "key": null,
+    "items": []
+  },
+  "packages": [],
+  "apt_sources": []
+}
+--- etc/abox/config.json
+(absent)
+--- home/tester/.abox/config.json
+(absent)
+--- etc/group
+root:x:0:
+tester:x:1000:
+abox:x:1001:
+abox-agent:x:1002:
+abox-dev:x:1003:
+abox-web:x:1004:
+--- opt/abox/VERSION
+(absent)
+--- var/log/abox/install-<STAMP>.log
+
+== preflight (read-only)
+  [ok]   privileges — root
+  [ok]   admin account — tester, home <ROOT>/home/tester
+  [ok]   distribution — debian 12
+  [ok]   architecture — <UNAME>
+  [ok]   abox binary — <REPO>/dist/abox-testhooks_<VERSION>_linux_<ARCH>
+  [ok]   systemd — systemd 255 (255.4-1ubuntu8)
+  [ok]   apt — apt-get present
+  [ok]   commands — host and credential tools present
+  [ok]   runtime tools — curl, git, rsync and nftables already present
+  [ok]   firewall — the kernel has nf_tables
+  [plan] OpenCode — will install v2.4.1
+  [plan] instance manifest — will create <ROOT>/etc/abox/instance.json
+  [plan] service account — will create abox with marker abox-service-account
+  [plan] agents account — will create abox-agent with marker abox-agent-account
+  [plan] dev account — will create abox-dev with marker abox-dev-account
+  [plan] web account — will create abox-web with marker abox-web-account
+  [plan] deployed config — will create <ROOT>/etc/abox/config.json from the admin source
+  [ok]   disk space — <DISK>
+  [ok]   code-host login — no code-host login in the service account's home
+
+preflight: 12 ok, 7 planned, 0 warning(s), 0 failure(s)
+   log: <ROOT>/var/log/abox/install-<STAMP>.log
+   preflight passed
+
+== instance manifest
+   done in <N>s
+
+== service account
+
+== creating service account abox
+   service account abox (uid 1001), home <ROOT>/home/abox, no password, nologin
+
+== creating the agents' account abox-agent
+   agents' account abox-agent (uid 1002), home <ROOT>/home/abox-agent, no password, nologin
+
+== creating the person's account abox-dev
+   person's account abox-dev (uid 1003), home <ROOT>/home/abox-dev, no password, nologin
+
+== creating the web account abox-web
+   web account abox-web (uid 1004), no home, no password, nologin
+   done in <N>s
+
+== directory manifest
+   tool and service directories converged
+   done in <N>s
+
+== host packages
+E: Unable to locate package rsync
+abox: could not install the packages ca-certificates curl git rsync gnupg apt-transport-https libatomic1 nftables
+abox: the install failed (exit 1). Log: <ROOT>/var/log/abox/install-<STAMP>.log
+Next: run the same install again to repair the box. Or run sudo abox doctor --fix, or sudo abox uninstall.

@@ -1,0 +1,4 @@
+! these variables are skipped, because --secret and --plain do not name them: UNNAMED
+✓ Set 2 values
+✓ Applied · agentd restarted
+added acme/web with 2 values and applied the configuration

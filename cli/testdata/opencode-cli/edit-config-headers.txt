@@ -1,0 +1,14 @@
+$ abox opencode files edit config
+exit 0
+config sync: false
+editor: ["<ROOT>/home/tester/.abox/opencode/opencode.jsonc"]
+questions: ["Edit the file again or discard your changes? [E/d] "]
+--- stdout
+discarded: <ROOT>/home/tester/.abox/opencode/opencode.jsonc is as it was
+--- stderr
+<ROOT>/home/tester/.abox/opencode/opencode.jsonc: mcp.servers.docs.headers is refused: it would hold the server's token, and no file here may
+--- file opencode.jsonc
+{
+  // the docs server
+  "mcp": {"servers": {"docs": {"type": "remote", "url": "https://mcp.example.com"}}}
+}

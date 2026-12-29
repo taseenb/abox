@@ -1,0 +1,11 @@
+# as upgrade/help
+# args: upgrade --source <WORK>/release-1 --dry-run
+# exit: 1
+--- stdout
+--- stderr
+abox: the instance schema 3 is newer than this release supports (1). abox does not downgrade
+--- etc/abox/instance.json: changed
+-.schema_version = 1
++.schema_version = 3
+-.extensions.github.manifest.ops.set_app.args.app_id.description = "The App's numeric App ID (GitHub \u003e Settings \u003e Developer settings \u003e GitHub Apps \u003e the App \u003e General, \"App ID\"), not its name."
++.extensions.github.manifest.ops.set_app.args.app_id.description = "The App's numeric App ID (GitHub > Settings > Developer settings > GitHub Apps > the App > General, \"App ID\"), not its name."

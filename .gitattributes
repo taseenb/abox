@@ -1,0 +1,29 @@
+# nothing of the site ships to a box: the release tree (`git archive` in scripts/release.sh) leaves site/ out
+/site export-ignore
+# nor do the developers' docs (docs/): the box's messages name a page of the site
+/docs export-ignore
+# nor does the brand's source (brand/: tokens, its generator and tests); the box reads only what it generates. Its
+# generated marks stay: the README draws its wordmark from brand/marks/gen/ and its picture from
+# brand/marks/readme/. A folder export-ignore'd is never entered, so each folder is unset first, then its files
+/brand/** export-ignore
+/brand/marks -export-ignore
+/brand/marks/gen -export-ignore
+/brand/marks/gen/** -export-ignore
+/brand/marks/readme -export-ignore
+/brand/marks/readme/** -export-ignore
+# nor does the website (website/): scripts/site.sh publishes it with the docs
+/website export-ignore
+# nor do the examples (examples/NAME): the authors' to copy, under the gate (cli/internal/ext/examples_test.go)
+/examples export-ignore
+# nor does the record of the first-party icons' sources and terms (extensions/ICONS.md): the authors'
+/extensions/ICONS.md export-ignore
+# nor does an extension's author's tooling (ext.AuthorTooling, cli/internal/ext/tooling.go), the same set every outside
+# tree leaves out: its tests, its editor's and type checker's files, its contracts' fakes and checks.
+# TestTheReleaseTreeLeavesOutTheAuthorsTooling holds these lines to that rule.
+# the test/ folder itself, not only its files: git archive writes a folder's own entry unless the folder is ignored
+/extensions/*/test export-ignore
+/extensions/*/tsconfig.json export-ignore
+/extensions/*/extension.schema.json export-ignore
+/extensions/*/abox-ext.d.ts export-ignore
+/extensions/*/contracts/*/fake.ts export-ignore
+/extensions/*/contracts/*/check.ts export-ignore

@@ -1,0 +1,5 @@
+# args: CREDENTIALS_DIRECTORY=<CREDS> cred-probe llm --credential provider_deepseek --base-url https://api.deepseek.com
+# exit: 0
+--- stdout
+llm: the test cannot tell whether the key is good: the provider lists its models without a key
+--- stderr

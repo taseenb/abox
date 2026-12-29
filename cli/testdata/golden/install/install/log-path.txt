@@ -1,0 +1,23 @@
+# as install/fresh
+# args: --admin-user tester --credential github_token=<WORK>/github_token --option github.auth=token --credential provider_deepseek=<WORK>/provider_deepseek --log <WORK>/my-install.log
+# exit: 0
+--- stdout
+✓ Preflight · 12 ok, 7 to do
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 7 warnings. See them with sudo abox doctor
+abox <VERSION> is installed in <ROOT>/opt/abox and runs as the service account abox. Open the web UI with sudo abox web.
+No harness was chosen, so the install added OpenCode. Add another with sudo abox ext add claude-code
+The box is on standby until you add a repository. Run sudo abox repos add, then sudo abox standby off
+log: <WORK>/my-install.log
+--- tree: changed
+-var/log/abox/install-<STAMP>.log f 640
+--- var/log/abox/install-<STAMP>.log: gone

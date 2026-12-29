@@ -1,0 +1,10 @@
+# as doctor/healthy
+# args: doctor
+# exit: 0
+--- stdout: changed
+-  [ok]   agentd — on standby (<ROOT>/etc/abox/STANDBY; the service stays up)
++  [warn] agentd — last run blocked: tests ?]0;pwned?failed ?2J
+-  [ok]   standby — the box is on standby (<ROOT>/etc/abox/STANDBY)
++  [ok]   standby — the box is not on standby
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 46 ok, 0 planned, 10 warning(s), 0 failure(s)

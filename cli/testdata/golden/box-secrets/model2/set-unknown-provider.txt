@@ -1,0 +1,8 @@
+# args: model set default x/y
+# exit: 1
+--- stdout
+--- stderr
+abox: the harness's catalog is not available. Check that the harness is installed and try again, or set providers.x.env
+Details:
+abox: warning: no model is configured, so nothing will start work. Set one with sudo abox model set default <provider/model>
+abox: warning: x/y could not be checked against the harness's catalog. Is the harness installed? The box checks it when the server starts

@@ -1,0 +1,61 @@
+[Unit]
+Description=abox git gateway (the person's account fetches and pushes the configured repositories)
+Documentation=file://__ABOX_TREE__/README.md
+After=network-online.target abox-gateway.socket
+Wants=network-online.target
+# Its port is abox-gateway.socket's: stopping or restarting the socket stops or restarts this unit too.
+Requires=abox-gateway.socket
+# No start limit: a unit that reaches one fails its socket too, which frees the port.
+StartLimitIntervalSec=0
+
+# Installed with the box, removed by uninstall. It runs in agentd's account and in the
+# group of the repository host's socket (/run/abox-svc/repo-host-1), whose credential for one repository it asks for
+# per request and never hands on. It serves 127.0.0.1:49383 on the listener abox-gateway.socket hands it as fd 3
+# (systemd's LISTEN_FDS: one Go process, with no child to lose it as the web's tsx would), and never binds the port
+# itself. It serves the person's account only: it reads each caller's socket owner in /proc/self/net/tcp, so it shares
+# the host's network namespace (no PrivateNetwork), and the caller must send the account's secret, which root seals here
+# and writes to the person's ~/.git-credentials.
+# Each push and draft goes to its audit, /var/log/abox-gateway/gateway.jsonl: its own folder (LogsDirectory=), as the
+# account cannot enter /var/log/abox. It reads the deployed configuration's repositories per request.
+[Service]
+Type=simple
+User=__ABOX_USER__
+Group=__ABOX_GROUP__
+SupplementaryGroups=abox-repo-host-1
+ExecStart=__ABOX_TREE__/bin/abox gateway serve
+SyslogIdentifier=abox-gateway
+Environment=HOME=/tmp
+Environment=NO_COLOR=1
+Environment=ABOX_AGENTD_CONFIG=__ABOX_ETC__/config.json
+Environment=ABOX_GATEWAY_DEV_USER=__ABOX_GATEWAY_DEV_USER__
+Environment=ABOX_GATEWAY_DEV_UID=__ABOX_GATEWAY_DEV_UID__
+LoadCredentialEncrypted=abox-gateway-secret:__ABOX_CREDSTORE__/abox-abox-gateway-secret.cred
+LogsDirectory=abox-gateway
+LogsDirectoryMode=0750
+Restart=on-failure
+RestartSec=2
+UMask=0027
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RemoveIPC=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=256M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target
+Also=abox-gateway.socket

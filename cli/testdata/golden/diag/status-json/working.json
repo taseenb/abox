@@ -1,0 +1,173 @@
+{
+  "version": "<version>",
+  "at": "2026-11-13T12:00:00Z",
+  "manifest": {
+    "path": "<root>/etc/abox/instance.json",
+    "state": "ok"
+  },
+  "account": {
+    "name": "abox",
+    "uid": "1001",
+    "home": "<root>/home/abox"
+  },
+  "tools": "<root>/opt/abox",
+  "config": {
+    "path": "<root>/home/tester/.abox/config.json",
+    "state": "valid"
+  },
+  "deployed": {
+    "path": "<root>/etc/abox/config.json",
+    "state": "present"
+  },
+  "model": {
+    "ref": "deepseek/deepseek-flash",
+    "provider": "deepseek",
+    "key_sealed": true
+  },
+  "harness": "opencode",
+  "phase": 2,
+  "units": [
+    {
+      "name": "abox-opencode.service",
+      "state": "active",
+      "enabled": "enabled"
+    },
+    {
+      "name": "abox-agentd.service",
+      "state": "active",
+      "enabled": "enabled"
+    },
+    {
+      "name": "abox-web.service",
+      "state": "active",
+      "enabled": "enabled"
+    }
+  ],
+  "costs": [
+    {
+      "extension": "Memory",
+      "notice": "Memory costs are not included in the totals."
+    }
+  ],
+  "paused": false,
+  "paused_file": "<root>/etc/abox/STANDBY",
+  "status_file": "ok",
+  "daemon": {
+    "state": "running",
+    "runs": [
+      {
+        "run_id": "r1",
+        "phase": "building",
+        "step": "build",
+        "slot": 1,
+        "source": "github",
+        "thread": "o/r#8",
+        "repo": "o/r",
+        "started_at": "2026-11-13T11:00:00Z",
+        "session_id": "ses_a",
+        "cost_usd": 0.5,
+        "agents": [
+          {
+            "agent": "lead",
+            "state": "active"
+          }
+        ]
+      }
+    ],
+    "queue": [
+      {
+        "source": "github",
+        "thread": "o/r#9",
+        "repo": "o/r",
+        "queued_at": "2026-11-13T11:59:55Z"
+      }
+    ],
+    "capacity": {
+      "slots": 7,
+      "computed": 7,
+      "limited_by": "cpu"
+    },
+    "heartbeat": "2026-11-13T11:59:55Z",
+    "spend_today_usd": 0.5,
+    "spend_day": "2026-11-13",
+    "budget_day_usd": 15,
+    "budget_run_usd": 2,
+    "models": {
+      "triage": "deepseek/deepseek-flash",
+      "lead": "deepseek/deepseek-flash",
+      "builder": "deepseek/deepseek-flash",
+      "reviewer": "deepseek/deepseek-flash"
+    }
+  },
+  "host": "box1",
+  "auth": {
+    "mode": "keys",
+    "providers": [
+      "deepseek"
+    ]
+  },
+  "models": [
+    {
+      "role": "default",
+      "ref": "deepseek/deepseek-flash",
+      "key": "sealed"
+    },
+    {
+      "role": "small",
+      "uses_default": true
+    },
+    {
+      "role": "abox",
+      "uses_default": true
+    },
+    {
+      "role": "triage",
+      "uses_default": true
+    },
+    {
+      "role": "lead",
+      "uses_default": true
+    },
+    {
+      "role": "builder",
+      "uses_default": true
+    },
+    {
+      "role": "reviewer",
+      "uses_default": true
+    },
+    {
+      "role": "explorer",
+      "uses_default": true
+    }
+  ],
+  "extensions": [
+    {
+      "id": "docker",
+      "name": "docker"
+    },
+    {
+      "id": "hindsight",
+      "name": "Memory"
+    }
+  ],
+  "agents": {
+    "state": "working",
+    "doing": [
+      "building o/r#8"
+    ]
+  },
+  "runs": {
+    "running": 1,
+    "queued": 1,
+    "slots": 7,
+    "limited_by": "cpu"
+  },
+  "spend": {
+    "mode": "limited",
+    "today_usd": "0.5",
+    "limit_usd": "15",
+    "run_usd": "0.5",
+    "run_limit_usd": "2"
+  }
+}

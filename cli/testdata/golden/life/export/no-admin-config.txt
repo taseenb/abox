@@ -1,0 +1,9 @@
+# as uninstall/help
+# args: export --dir <ROOT>/exported
+# exit: 1
+--- stdout
+✗ not exported
+--- stderr
+abox: no admin configuration at <ROOT>/home/tester/.abox/config.json. Run the installer first
+--- tree: changed
+-home/tester/.abox/config.json f 600

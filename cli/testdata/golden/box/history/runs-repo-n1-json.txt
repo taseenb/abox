@@ -1,0 +1,24 @@
+# args: history --repo o/a -n 1 --json
+# exit: 0
+--- stdout
+[
+  {
+    "run_id": "r5",
+    "started": "2020-11-01T15:00:00Z",
+    "source": "github",
+    "thread": "o/a#4",
+    "repo": "o/a",
+    "kind": "run",
+    "trigger": null,
+    "outcome": "finished",
+    "reason": null,
+    "change": "o/a#6",
+    "duration_s": 1,
+    "cost_usd": 12.5,
+    "review_rounds": null,
+    "last_review_verdict": null,
+    "review_limit": null,
+    "models": []
+  }
+]
+--- stderr

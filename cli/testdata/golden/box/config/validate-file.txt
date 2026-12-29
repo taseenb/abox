@@ -1,0 +1,5 @@
+# args: config validate --file <ROOT>/good.json
+# exit: 0
+--- stdout
+✓ Valid · <ROOT>/good.json (schema 4)
+--- stderr

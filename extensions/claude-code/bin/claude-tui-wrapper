@@ -1,0 +1,39 @@
+#!/bin/sh
+# The person's Claude Code TUI (a session's transient unit, as the person's account): execs `claude` with the person's
+# arguments in the unit's working folder (the unit's folder). Its policy is the session policy, bound read-only onto
+# /etc/claude-code by the unit. With a sealed key the unit loads it with LoadCredentialEncrypted=provider_anthropic and
+# it is exported here as ANTHROPIC_API_KEY: never in an argument or a log. Without one the person signs in in the TUI
+# (/login), kept in their own ~/.claude.
+set -eu
+umask 077
+
+ABOX_TREE="${ABOX_TREE:-/opt/abox}"
+# the binary the extension's packages.npm pin unpacks into /opt/abox/claude-code/bin/ (as the agents' service)
+CLAUDE_BIN="$ABOX_TREE/claude-code/bin/claude"
+
+file="${CREDENTIALS_DIRECTORY:-}/provider_anthropic"
+if [ -n "${CREDENTIALS_DIRECTORY:-}" ] && [ -e "$file" ]; then
+  value=""
+  IFS= read -r value < "$file" || [ -n "$value" ] || {
+    echo "empty credential: provider_anthropic" >&2
+    exit 1
+  }
+  ANTHROPIC_API_KEY="$value"
+  # with a key, a repository's settings cannot point Claude Code's endpoint or key elsewhere (as the agents' service)
+  CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST=1
+  export ANTHROPIC_API_KEY CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST
+fi
+unset value file CREDENTIALS_DIRECTORY
+
+DISABLE_AUTOUPDATER=1
+DISABLE_TELEMETRY=1
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+DO_NOT_TRACK=1
+DISABLE_ERROR_REPORTING=1
+OTEL_SDK_DISABLED=true
+export DISABLE_AUTOUPDATER DISABLE_TELEMETRY CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC DO_NOT_TRACK \
+  DISABLE_ERROR_REPORTING OTEL_SDK_DISABLED
+
+[ -x "$CLAUDE_BIN" ] || { echo "missing Claude Code binary: $CLAUDE_BIN" >&2; exit 1; }
+
+exec "$CLAUDE_BIN" "$@"

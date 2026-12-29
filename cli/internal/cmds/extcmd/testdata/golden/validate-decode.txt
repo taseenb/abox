@@ -1,0 +1,4 @@
+extension hello: <DIR>/hello/extension.json:7:3: require: unknown key. Did you mean "requires"?
+extension hello: <DIR>/hello/extension.json:8:88: files[0].mdoe: unknown key. Did you mean "mode"?
+extension hello: <DIR>/hello/extension.json:8:13: files[0]: mode "" must be four octal digits, 0 first (0644)
+note: whether its id is one of abox's own extensions': checked when it is added

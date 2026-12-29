@@ -1,0 +1,167 @@
+# as install/fresh
+# args: --admin-user tester --credential github_token=<WORK>/github_token --option github.auth=token --credential provider_deepseek=<WORK>/provider_deepseek --repos o/r\,o/r2
+# exit: 0
+--- stdout
+✓ Preflight · 12 ok, 7 to do
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 9 warnings. See them with sudo abox doctor
+abox <VERSION> is installed in <ROOT>/opt/abox and runs as the service account abox. Open the web UI with sudo abox web.
+No harness was chosen, so the install added OpenCode. Add another with sudo abox ext add claude-code
+The box is on standby. Run sudo abox standby off when sudo abox doctor is clean
+log: <ROOT>/var/log/abox/install-<STAMP>.log
+--- calls: changed
+ systemctl reload abox-agentd.service
++systemctl reload-or-restart abox-firewall.service
++systemctl daemon-reload
++systemctl is-active --quiet abox-agentd.service
++systemctl reload abox-agentd.service
+--- tree: changed
+ etc/abox/config.json f 644
++etc/abox/config.json.bak.<STAMP> f 644
+--- etc/abox/config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [
+    {
+      "slug": "o/r",
+      "base": "main",
+      "setup": [],
+      "test": [],
+      "timeout_min": 60,
+      "enabled": true
+    },
+    {
+      "slug": "o/r2",
+      "base": "main",
+      "setup": [],
+      "test": [],
+      "timeout_min": 60,
+      "enabled": true
+    }
+  ],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "github": {
+      "auth": "token"
+    }
+  }
+}
+--- home/tester/.abox/config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [
+    {
+      "slug": "o/r",
+      "base": "main",
+      "setup": [],
+      "test": [],
+      "timeout_min": 60,
+      "enabled": true
+    },
+    {
+      "slug": "o/r2",
+      "base": "main",
+      "setup": [],
+      "test": [],
+      "timeout_min": 60,
+      "enabled": true
+    }
+  ],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "github": {
+      "auth": "token"
+    }
+  }
+}
+--- var/log/abox/install-<STAMP>.log: changed
+-   no repositories are configured, so the daemon stays paused. Add one with sudo abox repos add, then run sudo abox config sync
+    config applied: <ROOT>/home/tester/.abox/config.json -> <ROOT>/etc/abox/config.json
++   the repositories are added with base main, not checked with the repo host (This box has no repo host. Run sudo abox ext add github to add one). If a repository's base differs, set it in the configuration
++   repositories: o/r o/r2
++   opencode: valid: <ROOT>/etc/abox/opencode/opencode.jsonc (OpenCode v2 schema)
++   previous deployed config saved as <ROOT>/etc/abox/config.json.bak.<STAMP>
++   deployed <ROOT>/home/tester/.abox/config.json -> <ROOT>/etc/abox/config.json
++   abox-agentd.service: reload (repos[].slug, repos[].base, repos[].setup, repos[].test, repos[].timeout_min, repos[].enabled, repos[].max_parallel_runs, repos[].harness, repos[].new_thread_hint, repos[].handoff_tokens, repos[].plan_first, repos[].plan_folder, repos[].keep_plan)
++   abox-agentd.service reloaded
++   config applied: <ROOT>/home/tester/.abox/config.json -> <ROOT>/etc/abox/config.json
+-  [ok]   repositories — none are configured, so the daemon stays paused
++  [ok]   repo o/r — cloned at its first run
++  [ok]   repo o/r2 — cloned at its first run
++  [warn] tests o/r — no test command is configured, so every PR shows "No tests configured" and nothing gates the change. Set repos[].test in the config
++  [warn] tests o/r2 — no test command is configured, so every PR shows "No tests configured" and nothing gates the change. Set repos[].test in the config
+-doctor: 42 ok, 0 planned, 7 warning(s), 0 failure(s)
++doctor: 43 ok, 0 planned, 9 warning(s), 0 failure(s)
+-The box is on standby until you add a repository. Run sudo abox repos add, then sudo abox standby off
++The box is on standby. Run sudo abox standby off when sudo abox doctor is clean

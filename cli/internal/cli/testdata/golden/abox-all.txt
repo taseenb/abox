@@ -1,0 +1,142 @@
+usage: abox [-b BOX] <command> [options]
+
+Box
+  install DESTINATION             install abox on a computer or VM over SSH and register it
+  update                          update abox here, then the box, to the newest release
+  upgrade                         upgrade the box, rolled back if it fails
+  status                          show the box: harness, agents, runs, spend, models, extensions
+  doctor                          check the install, and repair safe drift with --fix
+  claude [OWNER/REPO|PROJECT]     open the box's Claude in a repository or a project
+  opencode [OWNER/REPO|PROJECT]   open the box's OpenCode in a repository or a project
+  logs                            tail the newest install, upgrade or doctor log
+  journal                         show the journal of abox's units or an extension
+  audit                           show the audit trail of changes
+  uninstall                       remove abox from the box, keeping its data unless purged
+  purge-retained                  remove what a default uninstall kept
+  ask [QUESTION...]               ask abox a question about abox or this box
+  push [OWNER/REPO|PROJECT]       push your session's work
+
+Runs
+  history [RUN]                   list the runs, or show one run
+  tasks [TASK]                    list the tasks, or show one task
+  tasks go [TASK]                 approve a plan, push or recommended answers
+  run                             run one cycle of the daemon now
+  stop [TASK]                     stop a task
+  retry [TASK]                    retry a blocked or stopped task
+  steer TASK TEXT                 send a message to a task's agent
+  pause [TASK]                    pause a task
+  resume [TASK] [TEXT]            resume a paused or out-of-budget task
+  standby [on|off|skip]           no new work while on standby
+
+Models
+  model                           choose each role's model and variant on a terminal
+  model show                      show each role's model, its key, price and variants
+  model set [default|small|abox] [PROVIDER/MODEL[#VARIANT]]
+                                  choose a model, asking for its key if needed
+  model list                      list the models the harness knows, with their prices
+  provider list                   list the model providers and their keys
+  provider test [PROVIDER]        test the providers' sealed keys
+  provider login [PROVIDER]       seal or replace a provider's API key, tested first
+  provider logout [PROVIDER]      remove a provider's unused key
+  harness default [ID]            show or set the harness of runs that name none
+  harness status [ID]             show each harness: version, service, credential, activity
+  harness login [ID]              sign the harness in with its own account
+  harness logout [ID]             sign the harness out
+  harness files [list|new|edit|remove] [KIND] [NAME]
+                                  list or change your files for a harness
+  probe llm                       test a sealed provider key
+
+Extensions
+  ext list                        list the extensions: installed, added, available
+  ext status [ID]                 show the installed extensions' health
+  ext add [ID]                    add an extension and apply it
+  ext update [ID]                 update an outside extension
+  ext set [ID] [KEY=VALUE...]     change an extension's options and apply them
+  ext remove [ID]                 remove an extension, keeping its data
+  ext purge [ID]                  remove an extension and delete its data
+  ext backup [ID]                 back up one extension's data
+  ext restore [ID] [ARCHIVE|DIR]  restore one extension's data
+  ext validate [PATH]             check an extension before you add it
+  ext schema                      print the extension manifest's JSON Schema, for editors
+  ext types                       print the TypeScript types of an extension's main.ts
+  ext init DIR                    create an extension folder
+  ext run DIR op|check|service NAME [KEY=VALUE...]
+                                  run an op, check or service on this machine
+  ext preview DIR                 preview an extension's page on this machine
+  ext dev DIR                     add or update an extension from DIR, then follow its journal
+  ext ops [ID]                    list an installed extension's admin operations
+  ext op ID NAME [KEY=VALUE...]   run an installed extension's admin operation
+  ext setup ID                    walk an installed extension's guided setup
+  ext words                       list installed extensions' command words
+  skills add [PATH | GIT-URL[#SUBDIR]]
+                                  add skills from a folder here or a git repository
+  skills remove [NAME]            remove one of your skills from the box
+  skills list                     list the box's skills with their owner and sync state
+  skills sync [DIR]               sync ~/.abox/skills/ with the box's skills, both ways
+  skills export [NAME]            write abox's own skills for your coding agent
+  auth status                     show which credentials are sealed and their last test
+  auth test [ID]                  run the extensions' own tests of their credentials
+  auth set [NAME]                 seal a credential an installed extension declares
+
+Configuration
+  config show                     print config.json, or the copy the box runs
+  config validate                 check config.json and the harness's configuration
+  config edit                     edit config.json on the box, then apply it
+  config sync                     sync ~/.abox with the box, both ways, then apply it
+  repos list                      list the repositories and their projects
+  repos add [OWNER/REPO]          add a repository (a wizard without OWNER/REPO)
+  repos set [OWNER/REPO]          change a repository's settings
+  repos remove [OWNER/REPO]       remove a repository from the configuration
+  repos host                      show the repository host and each repository's access
+  project list                    list the projects and their repositories
+  project show NAME               show a project's repositories, limits and whether it is applied
+  project add NAME OWNER/REPO...  add a project of one or more repositories
+  project set NAME                change a project's repositories or limits
+  project rename NAME NEW         rename a project
+  project remove NAME             remove a project (its repositories stay)
+  people list                     list the people lists and recent refusals
+  people add NAME ID...           add a person or ids to a list
+  people remove NAME|ID           remove a person or id from a list
+  secret set [OWNER/REPO] [NAME]  set a repository's secret or plain value
+  secret import [OWNER/REPO]      import a repository's values from a dotenv file
+  secret list [OWNER/REPO]        list the repositories' values: names and hosts, never values
+  secret remove [OWNER/REPO] [NAME]
+                                  remove a repository's secret or plain value
+  prompts list                    list the prompts and which are yours
+  prompts show [NAME]             print your prompt's text, or abox's default when you have none
+  prompts diff [NAME]             diff your prompt against abox's default
+  prompts backups [NAME]          list the backups of a prompt of yours
+  prompts edit [NAME]             edit a prompt, check it, then apply
+  prompts reset [NAME]            reset a prompt to abox's default, then apply
+  prompts keep [NAME]             keep your prompt, written against abox's current default
+  prompts restore [NAME] [STAMP]  restore a backup of your prompt, then apply
+
+Data
+  backup                          back up the whole box into one archive
+  restore [ARCHIVE]               put the whole box back from an archive
+  export                          export the configuration without its secrets
+
+Web
+  web                             open the box's web UI and log in
+  web close                       close the box's web tunnel
+  web status                      show the web tunnel and the UI's service
+  web enable                      turn the web UI on and keep it on after reboots
+  web disable                     turn the web UI off and keep it off after upgrades
+  docs                            serve the documentation and open it in a browser
+
+Client
+  add NAME DESTINATION            register a box this machine can reach over SSH
+  list                            list the registered boxes (the default one marked *)
+  show [NAME]                     show a registered box (without NAME, the default box)
+  remove [NAME]                   forget a registered box (the box itself is untouched)
+  purge NAME                      delete the data this machine keeps for a box
+  default [NAME]                  show, set or clear the default box
+  disconnect                      close the shared ssh connection to the box
+  remember [DURATION]             show or set how long abox remembers a sudo password
+  lock [BOX]                      forget the remembered sudo passwords now (all, or BOX's)
+  self version                    show this binary's version, platform and path
+  version                         print the version
+  commands                        list every command with where it runs and its options
+
+abox COMMAND -h shows a command's help and options.
+-v (--verbose) shows more detail. --json prints JSON. Exit codes: 0 done, 1 failed, 2 wrong usage.

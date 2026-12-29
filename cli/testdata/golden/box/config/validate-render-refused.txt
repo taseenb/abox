@@ -1,0 +1,8 @@
+# args: config validate
+# exit: 1
+--- stdout
+✓ Valid · <ROOT>/home/tester/.abox/config.json (schema 4)
+✗ Not valid · the harness's configuration made from it
+--- stderr
+<ROOT>/etc/abox/opencode/opencode.jsonc: OpenCode v2 schema validation failed
+  providers.deepseek.models.flash.name: must be string

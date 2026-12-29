@@ -1,0 +1,78 @@
+# as apply/snap-unchanged
+## opencode.jsonc: changed
+-  "model": "deepseek/deepseek-flash",
++  "model": "deepseek/deepseek-pro",
+     "builder": {
+-      "model": "deepseek/deepseek-flash"
++      "model": "deepseek/deepseek-pro"
+-      "model": "deepseek/deepseek-flash"
++      "model": "deepseek/deepseek-pro"
+## config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [
+    {
+      "slug": "o/r",
+      "base": "main",
+      "setup": [],
+      "test": [],
+      "timeout_min": 61,
+      "enabled": true
+    }
+  ],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        },
+        "pro": {
+          "modelID": "deepseek-pro",
+          "name": "DeepSeek Pro"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-pro",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "github": {
+      "auth": "token"
+    }
+  }
+}
+## backups
+opencode.jsonc.bak: 1
+config.json.bak: 3
+## calls
+systemctl daemon-reload
+systemctl enable abox-firewall.service
+systemctl reload-or-restart abox-firewall.service
+systemctl --version
+systemctl enable --now abox-workspace.socket
+systemctl enable --now abox-backup.timer
+systemctl enable --now abox-restart-owed.path
+systemctl daemon-reload
+systemctl is-active --quiet abox-agentd.service
+systemctl reload abox-agentd.service

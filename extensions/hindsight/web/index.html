@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Memory</title>
+  <link rel="stylesheet" href="/kit/abox.css">
+  <script src="/kit/abox.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <section class="section" aria-labelledby="service-title">
+    <div class="section-header">
+      <div>
+        <span class="icon" data-icon="service"></span>
+        <div>
+          <h2 id="service-title">Service</h2>
+          <p>Long-term memory for the agents: one unit runs Hindsight's API, its web UI and their PostgreSQL in Docker.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="xs" id="again"><span class="icon" data-icon="refresh"></span>Read again</button>
+      </div>
+    </div>
+    <div id="service"></div>
+    <p id="version" class="section-footer"></p>
+  </section>
+  <section class="section" aria-labelledby="model-title">
+    <div class="section-header">
+      <div>
+        <span class="icon" data-icon="model"></span>
+        <div>
+          <h2 id="model-title">Model</h2>
+          <p>Its option <code>llm</code> if set, else the small model, else the default model.</p>
+        </div>
+      </div>
+    </div>
+    <div id="model"></div>
+    <p class="section-footer">Memory's model calls are not counted in abox's costs or limits: check your provider.</p>
+  </section>
+  <section class="section" aria-labelledby="banks-title">
+    <div class="section-header">
+      <div>
+        <span class="icon" data-icon="repository"></span>
+        <div>
+          <h2 id="banks-title">Banks</h2>
+          <p>One bank per repository, shared by every agent that works in it; Memory keeps the enabled ones.</p>
+        </div>
+      </div>
+    </div>
+    <div id="banks"></div>
+  </section>
+  <section class="section" aria-labelledby="backup-title">
+    <div class="section-header">
+      <div>
+        <span class="icon" data-icon="backup"></span>
+        <div>
+          <h2 id="backup-title">Backup</h2>
+          <p>Memory's database is a part of the whole-box backup.</p>
+        </div>
+      </div>
+    </div>
+    <div id="backup"></div>
+    <p class="section-footer"><code>sudo abox ext backup hindsight</code> backs up Memory alone; <code>sudo abox ext restore hindsight</code> puts it back.</p>
+  </section>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# args: run --dry-run --ignore-pause
+# exit: 0
+--- stdout
+   starting one agentd cycle as abox
+agentd-wrapper: --dry-run --ignore-pause
+--- stderr
+--- calls
+systemd-run --wait --pipe --collect --quiet --uid=abox --gid=abox --property=PrivateTmp=yes --property=LoadCredentialEncrypted=provider_deepseek:<ROOT>/etc/credstore.encrypted/abox-provider-deepseek.cred --property=SupplementaryGroups=abox-trigger-1 abox-repo-host-1 abox-agent-harness-1 --property=UMask=0077 --setenv=ABOX_TREE=<ROOT>/opt/abox --setenv=HOME=<ROOT>/home/abox --setenv=ABOX_AGENTD_CONFIG=<ROOT>/etc/abox/config.json --setenv=ABOX_AGENTD_STATE=<ROOT>/home/abox/.local/state/abox --setenv=ABOX_AGENTD_WORKSPACE=<ROOT>/home/abox-agent/workspace --setenv=ABOX_AGENTD_REPOS=<ROOT>/home/abox/repos --setenv=ABOX_AGENTD_WORKSPACE_SOCKET=/run/abox-workspace/socket --setenv=ABOX_AGENTD_PROMPTS=<ROOT>/opt/abox/config/prompts --setenv=ABOX_AGENTD_PROMPT_OVERRIDES=<ROOT>/etc/abox/prompts/run --setenv=ABOX_AGENTD_STANDBY=<ROOT>/etc/abox/STANDBY --setenv=ABOX_SVC_DIR=<ROOT>/run/abox-svc --setenv=NO_COLOR=1 <ROOT>/opt/abox/bin/agentd-wrapper --dry-run --ignore-pause

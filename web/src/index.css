@@ -1,0 +1,183 @@
+/* the classes of src/ only: the automatic scan would read dist/ too, and a build would keep the last build's classes */
+@import "tailwindcss" source(".");
+/* the brand's tokens and its parts' classes: --brand-* (the radii, the font stacks) and the classes of the
+   badge and the wordmark; its --look-* values are the web's own (one source), and the web's file below comes last */
+@import "@brand/css/tokens.css";
+@import "@brand/css/parts.css";
+@import "@brand/atlas/atlas.css";
+/* abox's tokens (generated from cli/internal/look/tokens.json by scripts/tokens.mjs): --look-*, --agent-*, --motion-* */
+@import "./look/tokens.css";
+/* the type scale, the page width, the list and description-list layouts */
+@import "./look/scale.css";
+/* the brand's text and code faces, served from /assets/ */
+@import "./look/fonts.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * The names the components use (the shadcn/ui set, see THIRD_PARTY.md), mapped onto the tokens. Declared on `.light` and
+ * `.dark` as well as `:root`, so a panel of one theme inside the other (the look page) resolves them to its own theme.
+ * The palette is essential: neutrals and three status colours; colour beyond that belongs to the agents.
+ */
+:root,
+.light,
+.dark {
+  --radius: var(--brand-radius-control);
+  --background: var(--look-bg);
+  --foreground: var(--look-ink);
+  --card: var(--look-surface);
+  --card-foreground: var(--look-ink);
+  /* the main button is the ink, its words the page's colour, as the website's */
+  --primary: var(--look-ink);
+  --primary-foreground: var(--look-bg);
+  --secondary: var(--look-raised);
+  --secondary-foreground: var(--look-ink);
+  --muted: var(--look-raised);
+  --muted-foreground: var(--look-muted);
+  --accent: var(--look-raised);
+  --accent-foreground: var(--look-ink);
+  --destructive: var(--look-error);
+  --success: var(--look-ok);
+  --warning: var(--look-warn);
+  --info: var(--look-ink);
+  --border: var(--look-line);
+  /* a control's edge: 3:1 against the page and the cards (WCAG 1.4.11), checked by cli/internal/look and lib/contrast.test.ts */
+  --input: var(--look-edge);
+  --ring: var(--look-focus);
+  --sidebar: var(--look-bg);
+  /* the charts' series: the ink for what went well, the edge for the rest, a status colour for a status
+     (blocked is an error, lib/tones.ts); never a role's colour, which is for its role only. Each 3:1 on the page and
+     the card (WCAG 1.4.11), checked by lib/contrast.test.ts. */
+  --chart-1: var(--look-ink);
+  --chart-2: var(--look-edge);
+  --chart-3: var(--look-error);
+}
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  /* the brand's shape: small parts and controls 3 px (buttons and fields are rounded-lg), cards and
+     panels (rounded-xl), frames and dialogs (rounded-2xl) 4 px */
+  --radius-xs: var(--brand-radius-control);
+  --radius-sm: var(--brand-radius-control);
+  --radius-md: var(--brand-radius-control);
+  --radius-lg: var(--brand-radius-control);
+  --radius-xl: var(--brand-radius-panel);
+  --radius-2xl: var(--brand-radius-frame);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-sidebar: var(--sidebar);
+  --color-ink: var(--look-ink);
+  --color-raised: var(--look-raised);
+  --color-line: var(--look-line);
+  --color-edge: var(--look-edge);
+  --color-agent-triage: var(--agent-triage);
+  --color-agent-lead: var(--agent-lead);
+  --color-agent-builder: var(--agent-builder);
+  --color-agent-reviewer: var(--agent-reviewer);
+  --color-agent-spare1: var(--agent-spare1);
+  --color-agent-spare2: var(--agent-spare2);
+  --color-agent-spare3: var(--agent-spare3);
+  --color-agent-spare4: var(--agent-spare4);
+  --animate-breath: breath var(--motion-breath) ease-in-out infinite;
+  --animate-cell: cell calc(var(--motion-breath) / 2) ease-in-out infinite;
+}
+
+/* The loader: a cell that comes on and goes off. */
+@keyframes cell {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes breath {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    color-scheme: light;
+    /* the sticky header (3.5rem) must not cover the element a keyboard focus or a link scrolls to */
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    overflow-x: clip;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--look-ink) 18%, transparent);
+  }
+  /* code reads as typed: Geist Mono without its ligatures, as the website and the docs site */
+  code,
+  pre,
+  kbd,
+  samp,
+  .font-mono {
+    font-variant-ligatures: none;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2;
+  }
+}
+
+/* The motion switch (lib/motion.tsx) and the system's reduced-motion setting both stop what only decorates. */
+html[data-motion="off"] :is(.animate-breath, .animate-cell) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,21 @@
+/*
+ * The classes of brand/parts/, written by hand (not generated). Colours are the tokens' variables (css/tokens.css):
+ * a part looks right in every consumer that loads that file and this one. Nothing here moves.
+ */
+
+/* a role, in HTML: its square, then its name (brand/parts/role.tsx). The square is a solid of brand/atlas: its neon in
+   both themes, with a hairline in the role's colour for the ground */
+.abox-role { display: inline-flex; align-items: baseline; gap: 0.4em; white-space: nowrap; font-weight: 600; }
+.abox-role-square {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 0.7em;
+  height: 0.7em;
+  border: 1px solid transparent;
+  border-radius: var(--brand-radius-cell);
+  background: var(--look-muted);
+}
+.abox-role-triage .abox-role-square { background: var(--neon-triage); border-color: var(--agent-triage); }
+.abox-role-lead .abox-role-square { background: var(--neon-lead); border-color: var(--agent-lead); }
+.abox-role-builder .abox-role-square { background: var(--neon-builder); border-color: var(--agent-builder); }
+.abox-role-reviewer .abox-role-square { background: var(--neon-reviewer); border-color: var(--agent-reviewer); }

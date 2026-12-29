@@ -1,0 +1,6 @@
+#!/bin/sh
+# id for the golden recorders: the user is always tester; everything else is tests/stubs/id.
+case "$*" in
+  -un | "-u -n" | -nu | "-n -u") echo tester; exit 0 ;;
+esac
+exec "$(cd "$(dirname "$0")/../../../.." && pwd)/tests/stubs/id" "$@"

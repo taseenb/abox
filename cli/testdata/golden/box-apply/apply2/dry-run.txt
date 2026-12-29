@@ -1,0 +1,12 @@
+# args: config sync --dry-run
+# exit: 0
+--- stdout
+   dry run: nothing will be changed
+   deployed config is already identical
+   opencode's configuration is unchanged
+   abox-opencode.service: no change
+   abox-agentd.service: no change
+   abox-web.service: no change
+config: <ROOT>/two/home/tester/.abox and the box are in sync
+--- stderr
+abox: warning: no model is configured, so nothing will start work. Set one with sudo abox model set default <provider/model>

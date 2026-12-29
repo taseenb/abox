@@ -1,0 +1,26 @@
+# as uninstall/help
+# args: uninstall --dry-run --purge-all
+# exit: 0
+--- stdout
+Uninstall plan
+  remove  the accounts abox, abox-agent, abox-dev and abox-web, with their homes
+  remove  the extensions docker, github, hindsight and opencode
+  remove  the tool tree <ROOT>/opt/abox, the configuration <ROOT>/etc/abox and abox's 25 units
+  remove  the credentials abox sealed, but those kept with an extension's data
+  remove  the extensions' data and their credentials
+  remove  the logs <ROOT>/var/log/abox
+  remove  the admin's configuration <ROOT>/home/tester/.abox
+  remove  the packages abox installed: apt-transport-https, ca-certificates, curl, git, gnupg, libatomic1, nftables and rsync
+Dry run: nothing was changed. Add -v to list each removal.
+--- etc/abox/instance.json: changed
+-.apt_sources = []
++.packages[16].name = "docker-ce"
++.packages[16].provenance = "created"
++.packages[17].name = "containerd.io"
++.packages[17].provenance = "created"
++.packages[18].name = "docker.io"
++.packages[18].provenance = "pre-existing"
++.apt_sources[0].path = "<ROOT>/etc/apt/sources.list.d/docker.list"
++.apt_sources[0].provenance = "created"
+-.extensions.github.manifest.ops.set_app.args.app_id.description = "The App's numeric App ID (GitHub \u003e Settings \u003e Developer settings \u003e GitHub Apps \u003e the App \u003e General, \"App ID\"), not its name."
++.extensions.github.manifest.ops.set_app.args.app_id.description = "The App's numeric App ID (GitHub > Settings > Developer settings > GitHub Apps > the App > General, \"App ID\"), not its name."

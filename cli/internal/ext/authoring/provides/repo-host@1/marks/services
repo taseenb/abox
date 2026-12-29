@@ -1,0 +1,1 @@
+"host": { "run": ["{{node}}", "{{ext.dir}}/services/host.ts", "{{provides.__CONTRACT__}}", "/var/lib/__ID__", "{{options.remote_base}}"] }

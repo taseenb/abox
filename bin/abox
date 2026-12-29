@@ -1,0 +1,14 @@
+#!/bin/sh
+# abox, as a release tree names it (`bash SOURCE/bin/abox upgrade --source S` is how an older release hands an upgrade
+# to the release it installs): a POSIX bootstrap that finds this tree's abox binary (lib/bootstrap.sh) and hands it the
+# command.
+set -eu
+
+SELF=$(readlink -f -- "$0" 2>/dev/null || printf '%s' "$0")
+HERE=$(cd "$(dirname "$SELF")/.." && pwd)
+. "$HERE/lib/bootstrap.sh"
+abox_bootstrap_find "$HERE" || exit 1
+# an older upgrader hands over with its own ABOX_SRC in the environment; this tree is the one to install
+ABOX_SRC=$HERE
+export ABOX_SRC
+exec "$ABOX_BOOTSTRAP_BIN" "$@"

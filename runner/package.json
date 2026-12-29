@@ -1,0 +1,28 @@
+{
+  "name": "@abox/runner",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=26" },
+  "description": "agentd - deterministic orchestrator for the abox coding agent",
+  "bin": {
+    "agentd": "./src/agentd.ts"
+  },
+  "scripts": {
+    "start": "tsx src/agentd.ts",
+    "test": "tsx --test --test-force-exit --test-timeout=120000 --import ./test/isolate-host.ts test/*.test.ts ../examples/*/test/*.test.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.pages.json",
+    "web:seed": "tsx dev/seed-state.ts",
+    "web:fixture": "tsx dev/fixture.ts",
+    "web:mint": "tsx dev/mint-grant.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "jsonc-parser": "^3.3.1",
+    "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@opencode/client": "2.4.1",
+    "@types/node": "^26.6.6",
+    "typescript": "^5.7.0"
+  }
+}

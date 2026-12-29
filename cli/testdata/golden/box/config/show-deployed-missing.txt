@@ -1,0 +1,5 @@
+# args: config show --deployed
+# exit: 1
+--- stdout
+--- stderr
+abox: the box has no deployed configuration at <ROOT>/etc/abox/config.json

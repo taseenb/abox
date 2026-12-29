@@ -1,0 +1,17 @@
+# as doctor/healthy
+# args: doctor
+# exit: 0
+--- stdout: changed
+   [ok]   OpenCode config — <ROOT>/etc/abox/opencode (its checks pass)
++  [warn] OpenCode drift — the managed config differs from the deployed config. Run sudo abox config sync
+-  [ok]   extension hindsight — abox-hindsight.service is active
+-  [warn] extension hindsight — checks.memory: not checked. Run sudo abox doctor to check it
+-  [warn] extension hindsight — plugin hindsight-claude-code: not checked. Run sudo abox doctor to check it
+-  [warn] extension hindsight — plugin hindsight-opencode2: not checked. Run sudo abox doctor to check it
+-  [ok]   extension hindsight — provides memory@1: http://127.0.0.1:8888 answers /health
+-  [ok]   agentd — on standby (<ROOT>/etc/abox/STANDBY; the service stays up)
++  [ok]   agentd — idle (last cycle <N>s ago)
+-  [ok]   standby — the box is on standby (<ROOT>/etc/abox/STANDBY)
++  [ok]   standby — the box is not on standby
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 45 ok, 0 planned, 7 warning(s), 0 failure(s)

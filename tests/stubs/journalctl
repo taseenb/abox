@@ -1,0 +1,3 @@
+#!/bin/sh
+printf 'journalctl %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+exit 0

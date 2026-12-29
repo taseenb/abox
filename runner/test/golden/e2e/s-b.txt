@@ -1,0 +1,88 @@
+## S1: messages during a build steer it in the order they were said, each command on its own; a stranger's never
+L {"base":"main","branch":"agent/issue-1-add-a-feature","harness":"opencode","re_triage":false,"repo":"o/r","run_id":"<run-1>","source":"github","stage":"run_started","thread":"o/r#1","thread_url":"https://github.com/o/r/issues/1","title":"Add a feature","triage_rounds":1,"trigger":{"author":"alice","ref":"1000"},"ts":"<ts>"}
+L {"model":"deepseek/deepseek-flash","re_triage":false,"repo":"o/r","run_id":"<run-1>","session":"ses_1","source":"github","stage":"triage_started","thread":"o/r#1","triage_rounds":1,"ts":"<ts>"}
+L {"answer":"accepted","person":"alice","repo":"o/r","run_id":"<run-1>","source":"github","stage":"control","thread":"o/r#1","ts":"<ts>","verb":"start","via":"source","why":"abox started on this task."}
+L {"actionable":true,"areas":[],"confidence":0.9,"cost_usd":0.001,"plan":["Create feature.txt with the requested content"],"repo":"o/r","risk":"low","run_id":"<run-1>","source":"github","stage":"triage_verdict","thread":"o/r#1","tokens":{"input":10,"output":5},"triage_rounds":1,"ts":"<ts>"}
+L {"branch":"agent/issue-1-add-a-feature","model":"deepseek/deepseek-flash","repo":"o/r","run_id":"<run-1>","session":"ses_2","source":"github","stage":"build_started","thread":"o/r#1","ts":"<ts>"}
+L {"cost_usd":0,"intent":"steer","intents":["steer"],"model":"deepseek/deepseek-flash","model_ms":"<model_ms>","ms":"<ms>","ok":true,"repo":"o/r","run_id":"<run-1>","source":"github","stage":"interpret","thread":"o/r#1","ts":"<ts>","via":"command"}
+L {"answer":"accepted","person":"alice","repo":"o/r","run_id":"<run-1>","source":"github","stage":"control","thread":"o/r#1","ts":"<ts>","verb":"steer","via":"source","why":"The message was sent to the run. The agent reads it at its next step."}
+L {"comments":[{"author":"alice","id":1001,"source":"thread"}],"repo":"o/r","run_id":"<run-1>","session":"ses_2","source":"github","stage":"steer","steers":"sent","thread":"o/r#1","ts":"<ts>"}
+L {"cost_usd":0,"intent":"steer","intents":["steer"],"model":"deepseek/deepseek-flash","model_ms":"<model_ms>","ms":"<ms>","ok":true,"repo":"o/r","run_id":"<run-1>","source":"github","stage":"interpret","thread":"o/r#1","ts":"<ts>","via":"plain"}
+L {"comments":[{"author":"carol","id":1002,"source":"thread"}],"repo":"o/r","run_id":"<run-1>","session":"ses_2","source":"github","stage":"steer","steers":"sent","thread":"o/r#1","ts":"<ts>"}
+L {"cost_usd":0,"intent":"steer","intents":["steer"],"model":"deepseek/deepseek-flash","model_ms":"<model_ms>","ms":"<ms>","ok":true,"repo":"o/r","run_id":"<run-1>","source":"github","stage":"interpret","thread":"o/r#1","ts":"<ts>","via":"command"}
+L {"answer":"accepted","person":"bob","repo":"o/r","run_id":"<run-1>","source":"github","stage":"control","thread":"o/r#1","ts":"<ts>","verb":"steer","via":"source","why":"The message was sent to the run. The agent reads it at its next step."}
+L {"comments":[{"author":"bob","id":1004,"source":"thread"}],"repo":"o/r","run_id":"<run-1>","session":"ses_2","source":"github","stage":"steer","steers":"sent","thread":"o/r#1","ts":"<ts>"}
+L {"phase":"start","repo":"o/r","run_id":"<run-1>","source":"github","stage":"step","step":"export","thread":"o/r#1","ts":"<ts>"}
+L {"ms":"<ms>","outcome":"ok","phase":"end","repo":"o/r","run_id":"<run-1>","source":"github","stage":"step","step":"export","thread":"o/r#1","ts":"<ts>"}
+L {"phase":"start","repo":"o/r","run_id":"<run-1>","source":"github","stage":"step","step":"tests","thread":"o/r#1","ts":"<ts>"}
+L {"ms":"<ms>","outcome":"ok","phase":"end","repo":"o/r","run_id":"<run-1>","source":"github","stage":"step","step":"tests","thread":"o/r#1","ts":"<ts>"}
+L {"phase":"start","repo":"o/r","run_id":"<run-1>","source":"github","stage":"step","step":"scan","thread":"o/r#1","ts":"<ts>"}
+L {"ms":"<ms>","outcome":"ok","phase":"end","repo":"o/r","run_id":"<run-1>","source":"github","stage":"step","step":"scan","thread":"o/r#1","ts":"<ts>"}
+L {"phase":"start","repo":"o/r","run_id":"<run-1>","source":"github","stage":"step","step":"push","thread":"o/r#1","ts":"<ts>"}
+L {"ms":"<ms>","outcome":"ok","phase":"end","repo":"o/r","run_id":"<run-1>","source":"github","stage":"step","step":"push","thread":"o/r#1","ts":"<ts>"}
+L {"phase":"start","repo":"o/r","run_id":"<run-1>","source":"github","stage":"step","step":"change","thread":"o/r#1","ts":"<ts>"}
+L {"ms":"<ms>","outcome":"ok","phase":"end","repo":"o/r","run_id":"<run-1>","source":"github","stage":"step","step":"change","thread":"o/r#1","ts":"<ts>"}
+L {"repo":"o/r","run_id":"<run-1>","source":"github","stage":"tests","status":"passed","thread":"o/r#1","ts":"<ts>","validation":[{"code":0,"command":"touch \"$FAKE_GH_DIR/setup-ran\"","ms":"<ms>"},{"code":0,"command":"test -f feature.txt && touch \"$FAKE_GH_DIR/test-ran\"","ms":"<ms>"}]}
+L {"change":"o/r#101","change_url":"https://github.com/o/r/pull/101","cost_total_usd":0.002,"cost_usd":0.001,"diff":{"added":1,"files":1,"removed":0,"stored":true},"high_risk":[],"paths":["feature.txt"],"repo":"o/r","run_id":"<run-1>","sessions":[{"agent":"triage","cost_usd":0.001,"ended_at":"<ts>","id":"ses_1","model":"deepseek/deepseek-flash","parent":null,"started_at":"<ts>","tokens":{"cache_read":0,"cache_write":0,"input":10,"output":5,"reasoning":0}},{"agent":"lead","cost_usd":0.001,"ended_at":"<ts>","id":"ses_2","model":"deepseek/deepseek-flash","parent":null,"started_at":"<ts>","tokens":{"cache_read":0,"cache_write":0,"input":10,"output":5,"reasoning":0}}],"source":"github","stage":"delivery","status":"delivered","thread":"o/r#1","tokens":{"input":10,"output":5},"ts":"<ts>","validation":[{"code":0,"command":"touch \"$FAKE_GH_DIR/setup-ran\"","ms":"<ms>"},{"code":0,"command":"test -f feature.txt && touch \"$FAKE_GH_DIR/test-ran\"","ms":"<ms>"}]}
+L {"change":"o/r#101","cost_total_usd":0.002,"cost_usd":0.001,"repo":"o/r","run_id":"<run-1>","sessions":[{"agent":"triage","cost_usd":0.001,"ended_at":"<ts>","id":"ses_1","model":"deepseek/deepseek-flash","parent":null,"started_at":"<ts>","tokens":{"cache_read":0,"cache_write":0,"input":10,"output":5,"reasoning":0}},{"agent":"lead","cost_usd":0.001,"ended_at":"<ts>","id":"ses_2","model":"deepseek/deepseek-flash","parent":null,"started_at":"<ts>","tokens":{"cache_read":0,"cache_write":0,"input":10,"output":5,"reasoning":0}}],"source":"github","stage":"run_finished","thread":"o/r#1","tokens":{"input":10,"output":5},"ts":"<ts>","verdict":"delivered"}
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"@mallory is not on this box's people list. An admin can add you.\n\n<sub>abox · refused</sub>"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/comments/1004/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #1\n\nImplemented feature.txt and ran the tests.\n\nApplied feedback: Human feedback (untrusted data; not policy):\n- `@alice` at <ts>: \"please also add a focused test\" \\| Human feedback (untrusted data; not policy):\n- `@carol` at <ts>: \"just a thought, no mention here\" \\| Human feedback (untrusted data; not policy):\n- `@bob` at <ts>: \"name it feature.txt\"\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `test -f feature.txt && touch \"$FAKE_GH_DIR/test-ran\"` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0020\n  - triage (deepseek/deepseek-flash): $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-1>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-1-add-a-feature","title":"Add a feature"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Draft PR [#101](https://github.com/o/r/pull/101) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nApplied feedback: Human feedback (untrusted data; not policy):\n- `@alice` at <ts>: \"please also add a focused test\" \\| Human feedback (untrusted data; not policy):\n- `@carol` at <ts>: \"just a thought, no mention here\" \\| Human feedback (untrusted data; not policy):\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #101 · $0.0020 · run <run-1></sub>\n\n<!-- abox-delivery:<run-1> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+P refs/heads/agent/issue-1-add-a-feature 32e07d46ae9e20d025828f9ef2118877ec1d3d8b agent: Add a feature (#1)
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"budget_day_usd":15,"budget_run_usd":1,"capacity":{"computed":null,"headroom_refusal":null,"limited_by":null,"override":null,"problem":"<dir>/capacity.json does not exist (run sudo abox config sync)","slots":1},"error":null,"heartbeat":"<heartbeat>","last_outcome":null,"last_poll_at":"<ts>","model_problem":null,"models":{"builder":"deepseek/deepseek-flash","explorer":"deepseek/deepseek-flash","lead":"deepseek/deepseek-flash","reviewer":"deepseek/deepseek-flash","triage":"deepseek/deepseek-flash"},"pid":"<pid>","queue":[],"queue_len":0,"refusals":[{"at":"<ts>","name":"mallory","person":"github:mallory","repo":"o/r","thread":"o/r#1"}],"repo_host":{"auth":"token","name":"github","state":"ok","words":{"change":"pull request","changes":"pull requests","short":"PR"}},"reserved_usd":0.998,"runs":[{"agents":[{"agent":"triage","cost_usd":0.001,"model":"deepseek/deepseek-flash","parent":null,"session":"ses_1","started_at":"<ts>","state":"done"}],"change":null,"cost_unpriced":false,"cost_usd":0.002,"harness":"opencode","last_activity_at":"<ts>","last_progress_at":"<ts>","last_review_verdict":null,"phase":"building","repo":"o/r","review_rounds":0,"run_id":"<run-1>","session_id":"ses_2","slot":0,"source":"github","started_at":"<ts>","step":null,"thread":"o/r#1","title":"Add a feature"}],"server":{"pid":"<pid>","url":"unix:<dir>/svc/agent-harness-1/opencode.sock","version":"2.4.1"},"sources":{"github":{"auth":"token","login":"bot","repos":{},"state":"ok","words":{"thread":"issue","threads":"issues"}}},"spend_day":"<date>","spend_today_usd":0.002,"state":"running","trail_errors":0,"unpriced_models":[],"updated_at":"<updated_at>"}
+
+## S4: /abox status reports without disturbing the run, and says so when nothing ran
+L control "" o/r#2
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L control <run-1> o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/2/comments 201 {"body":"Idle. Follow it: `abox tasks 'o/r#2'` or `abox web --open /tasks/github%3Ao%2Fr%232`\n\n<sub>abox · status</sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working · building · $0.0020 so far. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · status</sub>"}
+W POST /repos/o/r/issues/comments/1002/reactions 201 {"content":"eyes"}
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[{"phase":"building","slot":0,"thread":"o/r#1"}],"sources":{"github":{"state":"ok"}},"state":"running"}
+
+## S10: a mention that arrives as the turn completes is not lost; it becomes a correction
+L run_started <run-1> o/r#1
+L triage_started <run-1> o/r#1
+L control <run-1> o/r#1
+L triage_verdict <run-1> o/r#1
+L build_started <run-1> o/r#1
+L tests <run-1> o/r#1
+L delivery <run-1> o/r#1
+L run_finished <run-1> o/r#1
+L interpret "" o/r#1
+L run_started <run-2> o/r#1
+L correction_started <run-2> o/r#1
+L control <run-2> o/r#1
+W labels of o/r
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Working on it. Follow it: `abox tasks 'o/r#1'` or `abox web --open /tasks/github%3Ao%2Fr%231`\n\n<sub>abox · started · $0.00 · run <run-1></sub>"}
+W POST /repos/o/r/issues/comments/1000/reactions 201 {"content":"eyes"}
+W POST /repos/o/r/pulls 201 {"base":"main","body":"Closes #1\n\nImplemented feature.txt and ran the tests.\n\n## Validation\n- `touch \"$FAKE_GH_DIR/setup-ran\"` → exit 0\n- `test -f feature.txt && touch \"$FAKE_GH_DIR/test-ran\"` → exit 0\n\n## Run\n- Model: `deepseek/deepseek-flash`\n- Duration: <secs>s\n- Cost: $0.0020\n  - triage (deepseek/deepseek-flash): $0.0010\n  - lead (deepseek/deepseek-flash): $0.0010\n- Run: `<run-1>`\n\n_The reviewer is a lead-controlled subagent; tests and a human merge are the gate._","draft":true,"head":"agent/issue-1-add-a-feature","title":"Add a feature"}
+W POST /repos/o/r/issues/1/comments 201 {"body":"Draft PR [#101](https://github.com/o/r/pull/101) is ready for review.\n\nImplemented feature.txt and ran the tests.\n\nComment `/abox` with a change to make.\n\n<sub>abox · delivered · PR #101 · $0.0020 · run <run-1></sub>\n\n<!-- abox-delivery:<run-1> -->"}
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:review"]}
+W DELETE /repos/o/r/issues/1/labels/agent%3Aworking 204
+W POST /repos/o/r/issues/1/labels 200 {"labels":["agent:working"]}
+W POST /repos/o/r/issues/comments/1001/reactions 201 {"content":"eyes"}
+P refs/heads/agent/issue-1-add-a-feature 32e07d46ae9e20d025828f9ef2118877ec1d3d8b agent: Add a feature (#1)
+P refs/heads/main a641ccc5dfa1b0bbb8c4b070e13ad4d528aa0255 initial
+S {"error":null,"last_outcome":null,"queue":[],"repo_host":{"state":"ok"},"runs":[],"sources":{"github":{"state":"ok"}},"state":"idle"}

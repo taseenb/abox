@@ -1,0 +1,1 @@
+| `compose.yaml` | the Compose project abox runs (its unit, images and data folder follow from it): Redis on `127.0.0.1`, its data in `/var/lib/__ID__/data`, owned by the image's uid 999 (`data.owners`); the agents find it at `$__ENV___URL` |

@@ -1,0 +1,36 @@
+=== results at 60 columns
+abox models · box-1 · Claude                       2 unsaved
+  ROLE       MODEL                        VARIANT  KEY
+  default    anthropic/claude-sonnet-5-5  medium   sign-in
+  small      anthropic/claude-sonnet-5-5  low      sign-in
+  triage   ● deepseek/deepseek-flash      low      sealed
+  lead     ● = default
+▸ builder    anthropic/claude-opus-5-5    high     sign-in
+  reviewer   deepseek/deepseek-flash               no key
+────────────────────────────────────────────────────────────
+Search for builder: ▌a name, alias or provider
+  MODEL                        $ IN/OUT  CONTEXT  KEY
+▸ anthropic/claude-opus-5-5        4/20  1M       sign-in
+  anthropic/claude-sonnet-5-5      3/15  1M       sign-in
+  deepseek/deepseek-flash      0.15/0.6  1M       sealed
+  more models match: type to narrow
+
+↑↓ move · enter choose · esc roles · ctrl+c quit
+=== results at 100 columns
+abox models · box-1 · Claude                                                               2 unsaved
+  ROLE       MODEL                        VARIANT  $ IN/OUT  KEY
+  default    anthropic/claude-sonnet-5-5  medium       3/15  sign-in
+  small      anthropic/claude-sonnet-5-5  low          3/15  sign-in
+  triage   ● deepseek/deepseek-flash      low      0.15/0.6  sealed
+  lead     ● = default
+▸ builder    anthropic/claude-opus-5-5    high         4/20  sign-in
+  reviewer   deepseek/deepseek-flash               0.15/0.6  no key
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Search for builder: ▌a name, alias or provider
+  MODEL                        $ IN/OUT  CONTEXT  KEY      VARIANTS
+▸ anthropic/claude-opus-5-5        4/20  1M       sign-in  5
+  anthropic/claude-sonnet-5-5      3/15  1M       sign-in  5
+  deepseek/deepseek-flash      0.15/0.6  1M       sealed   4
+  more models match: type to narrow
+
+↑↓ move · enter choose · esc roles · ctrl+c quit

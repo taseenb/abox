@@ -1,0 +1,245 @@
+# as install/fresh
+# args: --admin-user tester --credential github_token=<WORK>/github_token --option github.auth=token --credential provider_deepseek=<WORK>/provider_deepseek --verbose
+# exit: 0
+--- stdout
+   verbose mode (xtrace is disabled: it would trace secrets)
+
+== preflight (read-only)
+  [ok]   privileges — root
+  [ok]   admin account — tester, home <ROOT>/home/tester
+  [ok]   distribution — debian 12
+  [ok]   architecture — <UNAME>
+  [ok]   abox binary — <REPO>/dist/abox-testhooks_<VERSION>_linux_<ARCH>
+  [ok]   systemd — systemd 255 (255.4-1ubuntu8)
+  [ok]   apt — apt-get present
+  [ok]   commands — host and credential tools present
+  [ok]   runtime tools — curl, git, rsync and nftables already present
+  [ok]   firewall — the kernel has nf_tables
+  [plan] OpenCode — will install v2.4.1
+  [plan] instance manifest — will create <ROOT>/etc/abox/instance.json
+  [plan] service account — will create abox with marker abox-service-account
+  [plan] agents account — will create abox-agent with marker abox-agent-account
+  [plan] dev account — will create abox-dev with marker abox-dev-account
+  [plan] web account — will create abox-web with marker abox-web-account
+  [plan] deployed config — will create <ROOT>/etc/abox/config.json from the admin source
+  [ok]   disk space — <DISK>
+  [ok]   code-host login — no code-host login in the service account's home
+
+preflight: 12 ok, 7 planned, 0 warning(s), 0 failure(s)
+✓ Preflight · 12 ok, 7 to do
+   log: <ROOT>/var/log/abox/install-<STAMP>.log
+   preflight passed
+
+== instance manifest
+   done in <N>s
+
+== service account
+
+== creating service account abox
+   service account abox (uid 1001), home <ROOT>/home/abox, no password, nologin
+
+== creating the agents' account abox-agent
+   agents' account abox-agent (uid 1002), home <ROOT>/home/abox-agent, no password, nologin
+
+== creating the person's account abox-dev
+   person's account abox-dev (uid 1003), home <ROOT>/home/abox-dev, no password, nologin
+
+== creating the web account abox-web
+   web account abox-web (uid 1004), no home, no password, nologin
+   done in <N>s
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+
+== directory manifest
+   tool and service directories converged
+   done in <N>s
+
+== host packages
+   installed the packages ca-certificates curl git rsync gnupg apt-transport-https libatomic1 nftables
+   done in <N>s
+✓ Host packages
+
+== tool tree (Node 26.15.1, runner, CLI, the harness's packages)
+   test mode: linking the host Node as 26.15.1
+   test mode: reusing the checkout node_modules
+   test mode: installing the opencode 2.4.1 shim
+   test mode: installing the opencode 2.4.1 shim
+   done in <N>s
+✓ Tool tree · Node 26.15.1
+
+== runtime smoke
+v26.15.1
+usage: agentd [--check] [--once] [--dry-run] [--ignore-pause] [--repo SLUG] [--thread THREAD]
+
+   done in <N>s
+✓ Runtime check
+   installed <ROOT>/opt/abox and <ROOT>/usr/local/bin/abox
+
+== models
+   default model: deepseek/deepseek-flash (seeded)
+   done in <N>s
+✓ Models
+
+== credentials
+   the test of github_token did not pass (no answer from GitHub), which does not say that it is wrong, so it is sealed
+   github_token sealed (abox-github-token.cred)
+llm: ok (deepseek-flash)
+   provider_deepseek sealed (abox-provider-deepseek.cred)
+  Provider deepseek key (provider_deepseek)     sealed  abox-provider-deepseek.cred
+  Sealing key                                   host
+   done in <N>s
+✓ Credentials
+
+== agent services and linger
+
+== agent wrappers and units
+   created the group abox-agent-harness-1
+   created the group abox-repo-host-1
+   created the group abox-run-state-1
+   created the group abox-trigger-1
+   created the group abox-harness-claude-code
+   created the group abox-harness-opencode
+   made the git gateway's secret: sealed for abox-gateway.service and in <ROOT>/home/abox-dev/.git-credentials
+
+== control directory and standby file
+   created <ROOT>/etc/abox/STANDBY (the box is on standby until sudo abox standby off)
+
+== linger so user services survive logout
+   linger enabled for abox
+   abox-agent's user manager sees no harness's own files: <ROOT>/etc/systemd/system/user@1002.service.d/abox-wall.conf
+   linger enabled for abox-agent
+
+== enable the daemon
+active
+   done in <N>s
+   done in <N>s
+✓ Agent services
+
+== web UI
+
+== web UI
+   the web UI is listening on 127.0.0.1:49381. Get a login link with sudo abox web
+   done in <N>s
+   done in <N>s
+✓ Web UI · 127.0.0.1:49381
+
+== admin configuration
+   wrote <ROOT>/home/tester/.abox/config.json (0600, no secrets)
+   no repositories are configured, so the daemon stays paused. Add one with sudo abox repos add, then run sudo abox config sync
+   extensions: github
+   adds github (GitHub), with this consent:
+   Risk     elevated
+            the network for its service github
+            the network for its ops app_begin, app_convert, app_reach, app_status, set_app, set_token, status, test, use, whoami
+            a web page that may ask the admin helper: github.set_token, github.set_app, github.use, github.app_begin
+            holds code-host credentials
+            can start agent runs
+   adds opencode (OpenCode), with this consent:
+   Risk     elevated
+            npm tarballs (2) unpacked by root into /opt/abox/opencode/, pinned by their integrity
+            a web page that may ask the admin helper: harness.files_write, harness.files_remove
+            runs the agents
+   opencode: valid: <ROOT>/etc/abox/opencode/opencode.jsonc (OpenCode v2 schema)
+   deployed <ROOT>/home/tester/.abox/config.json -> <ROOT>/etc/abox/config.json
+   extension github 1.11.0: install
+   extension opencode 1.10.0: install
+   @opencode/cli-linux-x64 2.4.1 is already installed
+   @opencode/client 2.4.1 is already installed
+   abox-agentd.service: reload (configuration, provider-env)
+   abox-agentd.service reloaded
+   config applied: <ROOT>/home/tester/.abox/config.json -> <ROOT>/etc/abox/config.json
+   done in <N>s
+✓ Admin configuration
+
+== finalize instance manifest
+   inventory written to <ROOT>/etc/abox/instance.json
+   done in <N>s
+
+== credential validation
+✗ github: token: no answer from GitHub
+abox: warning: extension github: its credentials did not pass the test (above). If they are wrong, seal others (sudo abox github token, or the extension's page), then run sudo abox auth test github
+   model key present
+   done in <N>s
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+
+== final verification
+  [ok]   distribution — debian 12
+  [ok]   architecture — <UNAME>
+  [ok]   instance manifest — <UUID>
+  [ok]   manifest drift — every recorded object exists
+  [ok]   service account — abox (marker, nologin, no supplementary groups)
+  [ok]   agents account — abox-agent (marker, nologin, no supplementary groups, its own home)
+  [ok]   dev account — abox-dev (marker, nologin, no supplementary groups, its own home)
+  [ok]   web account — abox-web (marker, nologin, its own uid and group, no supplementary groups)
+  [ok]   manifest — ownership and modes match
+  [ok]   tool tree — <ROOT>/opt/abox
+  [ok]   abox binary — abox <VERSION>
+  [ok]   cli — <ROOT>/usr/local/bin/abox
+  [ok]   admin config — <ROOT>/home/tester/.abox/config.json
+  [ok]   deployed config — <ROOT>/etc/abox/config.json
+  [ok]   telemetry — telemetry is disabled; abox-opencode.service holds its manifest's settings
+  [warn] repo host — github provides the repo host, but its socket is not there, so no work starts. Run sudo abox config sync to start it
+  [ok]   provider deepseek — key sealed (provider_deepseek)
+  [warn] model price — no price for deepseek/deepseek-flash: its cost shows as $0 and no cost limit applies to it. Set providers.<id>.models.<m>.cost to give it one
+  [ok]   server credential — opencode_server_password sealed
+  [ok]   credential sealing — key mode host. The key is the file /var/lib/systemd/credential.secret, so the credentials are as safe as that disk
+  [ok]   code-host login — no code-host login in the service account's home
+  [ok]   OpenCode — 2.4.1 pinned in <ROOT>/opt/abox/opencode
+  [ok]   OpenCode — 2.4.1 pinned in <ROOT>/opt/abox/opencode/client
+  [ok]   OpenCode config — <ROOT>/etc/abox/opencode (its checks pass)
+  [ok]   skills store — <ROOT>/var/lib/abox/skills/store
+  [ok]   repositories — none are configured, so the daemon stays paused
+  [warn] people — the people list is empty, so nobody can start a run. Run sudo abox people add NAME github:LOGIN to add someone
+  [ok]   packaged units — not installed (no extension needs one)
+  [ok]   extension github — abox-github.service is active
+  [warn] extension github — provides repo-host@1: abox-github-repo-host-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/repo-host-1/github.sock and its /health
+  [warn] extension github — provides trigger@1: abox-github-trigger-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/trigger-1/github.sock and its /health
+  [ok]   extension opencode — abox-opencode.service is idle (starts on use)
+  [warn] extension opencode — provides agent-harness@1: abox-opencode-agent-harness-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/agent-harness-1/opencode.sock and its /health
+  [ok]   unit files — installed (server, daemon, web)
+  [ok]   units enabled — survive reboot
+  [ok]   units active — running; abox-opencode.service is idle (starts on use)
+  [ok]   workspace helper — test mode
+  [ok]   admin helper — test mode
+  [warn] backup — no archive in <ROOT>/var/backups/abox yet. Run sudo abox backup to take one
+  [ok]   OpenCode server — idle (starts on use): not asked, which would start it. agentd checks its models at its first run
+  [ok]   web grants — <ROOT>/etc/abox/web/grants is closed to others
+  [ok]   web UI — unit installed, live probe skipped (test mode)
+  [ok]   trails — 0 MB of trails (cap 1024 MB), index 0 MB (derived, rebuildable)
+  [ok]   agentd — on standby (<ROOT>/etc/abox/STANDBY; the service stays up)
+  [ok]   gateway — unit active, its secret sealed and the same in the person's .git-credentials (0600); live probe skipped (test mode)
+  [ok]   scratch cleanup — abox-dev-scratch.timer is enabled and active
+  [ok]   firewall — the extensions, the agents and the sessions stay off the local network
+  [ok]   logs — <ROOT>/var/log/abox (4 file(s))
+  [ok]   standby — the box is on standby (<ROOT>/etc/abox/STANDBY)
+
+doctor: 42 ok, 0 planned, 7 warning(s), 0 failure(s)
+   done in <N>s
+! Final check: the doctor found 7 warnings. See them with sudo abox doctor
+
+abox install complete (abox <VERSION>).
+
+  Account:  abox (uid 1001), home <ROOT>/home/abox
+  Tools:    <ROOT>/opt/abox
+  Harness:  OpenCode (the extension opencode)
+  Config:   <ROOT>/home/tester/.abox/config.json (source, admin-owned)
+            <ROOT>/etc/abox/config.json (deployed copy)
+  Managed:  <ROOT>/etc/abox/opencode (root-owned OpenCode config)
+  Services: abox-agentd.service + the harness's (abox ext list)
+  Web UI:   abox-web.service (127.0.0.1:49381): sudo abox web prints a login link
+  Manifest: <ROOT>/etc/abox/instance.json
+  Logs:     <ROOT>/var/log/abox
+
+The box starts on standby (<ROOT>/etc/abox/STANDBY exists).
+Run sudo abox standby off when sudo abox doctor is clean.
+
+  Status:    abox status
+  Doctor:    sudo abox doctor
+  Config:    abox config validate   /   sudo abox config sync
+  Uninstall: sudo abox uninstall --dry-run
+             sudo abox uninstall
+abox <VERSION> is installed in <ROOT>/opt/abox and runs as the service account abox. Open the web UI with sudo abox web.
+No harness was chosen, so the install added OpenCode. Add another with sudo abox ext add claude-code
+The box is on standby until you add a repository. Run sudo abox repos add, then sudo abox standby off
+log: <ROOT>/var/log/abox/install-<STAMP>.log
+--- var/log/abox/install-<STAMP>.log: changed
++   verbose mode (xtrace is disabled: it would trace secrets)

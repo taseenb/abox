@@ -1,0 +1,8 @@
+abox web: prod
+
+  Tunnel      none open
+  Open one    abox -b prod web
+
+  Unit:       abox-web.service is not installed (abox -b prod doctor --fix)
+  Listening:  nothing answers on prod's 127.0.0.1:49381
+  Choice:     on

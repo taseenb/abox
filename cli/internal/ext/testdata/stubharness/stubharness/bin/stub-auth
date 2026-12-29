@@ -1,0 +1,5 @@
+#!/bin/sh
+# the stub harness's sign-in: one line per verb, and a token-looking word status must never show
+echo "stub-auth $1 as $(id -un 2>/dev/null || echo agents)"
+[ "$1" = status ] && echo "token sk-ant-oat01-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+exit 0

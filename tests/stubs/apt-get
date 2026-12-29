@@ -1,0 +1,49 @@
+#!/bin/sh
+# Test stub for apt-get. APT_FAIL_PACKAGES (space-separated) cannot be installed, only on `install`.
+printf 'apt-get %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+# APT_BIN_DIR: a private bin directory earlier on PATH holds the only copy of a tool; the package operation deletes it.
+if [ -n "${APT_BIN_DIR:-}" ]; then
+  case "${1:-}" in
+    install|remove|purge)
+      for arg in "$@"; do
+        case "$arg" in
+          -*) continue ;;
+          install|remove|purge) continue ;;
+        esac
+        rm -f "$APT_BIN_DIR/$arg"
+      done
+      ;;
+  esac
+fi
+if [ "${1:-}" = "install" ] && [ -n "${APT_FAIL_PACKAGES:-}" ]; then
+  seen=0
+  for arg in "$@"; do
+    case "$arg" in
+      -*) continue ;;
+      install) seen=1; continue ;;
+    esac
+    [ "$seen" = "1" ] || continue
+    case " ${APT_FAIL_PACKAGES} " in
+      *" $arg "*)
+        echo "E: Unable to locate package $arg" >&2
+        exit 100
+        ;;
+    esac
+  done
+fi
+# DPKG_STATE: a file of the packages apt "installed" (one per line), which the dpkg-query stub reads as installed too
+if [ -n "${DPKG_STATE:-}" ]; then
+  case "${1:-}" in
+    install|remove|purge)
+      op=$1
+      for arg in "$@"; do
+        case "$arg" in -*|install|remove|purge) continue ;; esac
+        touch "$DPKG_STATE"
+        grep -vxF "$arg" "$DPKG_STATE" > "$DPKG_STATE.new" || true
+        [ "$op" = install ] && printf '%s\n' "$arg" >> "$DPKG_STATE.new"
+        mv "$DPKG_STATE.new" "$DPKG_STATE"
+      done
+      ;;
+  esac
+fi
+exit 0

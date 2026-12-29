@@ -1,0 +1,91 @@
+@layer base, starlight, theme, components, utilities;
+
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* A figure (src/figures.ts): one still a theme, each in its fixed colours with no ground, and the player over it where
+   it plays (brand/atlas/atlas.css). The narrow stills are no wider than they are drawn. */
+.sl-markdown-content .figure {
+  display: block;
+}
+
+.sl-markdown-content .figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* hidden, but still read aloud, under the player */
+.figure.atlas-on img {
+  opacity: 0;
+}
+
+:root[data-theme="light"] .figure-dark,
+:root:not([data-theme="light"]) .figure-light {
+  display: none;
+}
+
+@media (max-width: 62rem) {
+  .sl-markdown-content .figure {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+}
+
+/* The four moments of a request that needs a secret, two by two: each a step of a list, its caption over it. */
+.sl-markdown-content ol:has(> li .figure) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: moment;
+}
+
+.sl-markdown-content ol:has(> li .figure) > li {
+  max-width: 24rem;
+  margin: 0;
+  font-size: var(--sl-text-sm);
+  counter-increment: moment;
+}
+
+.sl-markdown-content ol:has(> li .figure) > li > p:first-child::before {
+  content: counter(moment) ". ";
+}
+
+/* The footer's link to the page's Markdown twin (src/components/Footer.astro), in the links' colour. */
+.md-twin a {
+  color: var(--sl-color-text-accent);
+}
+
+/* The current page in the sidebar: a ground, not a solid block of ink. */
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:is(:hover, :focus) {
+  color: var(--sl-color-white);
+  background-color: var(--sl-color-gray-5);
+}
+
+/* The chrome under the page: the wordmark 24 px high, as the website's; the menu button (narrow screens) square-cornered
+   with no shadow, as every control (radius 3 px, no glow). */
+.site-title img {
+  height: 1.5rem;
+}
+
+.sl-menu-button {
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+/* The header's title (src/components/SiteTitle.astro): the logo, and "Docs" beside it. */
+.abox-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.abox-title > a:last-child {
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+}

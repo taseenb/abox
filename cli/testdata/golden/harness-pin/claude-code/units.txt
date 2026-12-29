@@ -1,0 +1,89 @@
+## abox-claude-code-agent-harness-1.socket
+# Written by abox from extension claude-code's manifest (provides.agent-harness@1): edit the manifest.
+[Unit]
+Description=claude-code: agent-harness@1 (its socket)
+
+[Socket]
+ListenStream=/run/abox-svc/agent-harness-1/claude-code.sock
+SocketUser=root
+SocketGroup=abox-agent-harness-1
+SocketMode=0660
+DirectoryMode=0750
+Service=abox-claude-code.service
+FileDescriptorName=agent-harness-1
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target
+## abox-claude-code.service
+# Written by abox from extension claude-code's manifest (services.claude-code): edit the manifest.
+[Unit]
+Description=claude-code: claude-code
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/bin/mkdir "-p" "-m" "0755" "/run/claude-code/contracts"
+ExecStart=/opt/abox/node/current/bin/node "/opt/abox/extensions/claude-code/src/server.ts" "/run/claude-code/contracts/agent-harness-1.sock"
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+Sockets=abox-claude-code-agent-harness-1.socket
+KillMode=mixed
+SyslogIdentifier=abox-claude-code
+UMask=0077
+Environment="AGENT_WORKSPACE=/home/abox-agent/workspace"
+Environment="CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1"
+Environment="CLAUDE_PLUGINS=/etc/abox/claude-code/managed-plugins.json"
+Environment="CLAUDE_POLICY=/etc/abox/claude-code/managed-settings.json"
+Environment="DISABLE_AUTOUPDATER=1"
+Environment="DISABLE_ERROR_REPORTING=1"
+Environment="DISABLE_TELEMETRY=1"
+Environment="DO_NOT_TRACK=1"
+Environment="HARNESS_STATE_DIR=/home/abox-agent/.local/share/abox/claude-code"
+Environment="NO_COLOR=1"
+Environment="OTEL_SDK_DISABLED=true"
+Environment="ABOX_PROVIDE_AGENT_HARNESS_1=/run/claude-code/contracts/agent-harness-1.sock"
+User=abox-agent
+Group=abox-harness-claude-code
+SupplementaryGroups=abox-agent
+WorkingDirectory=/home/abox-agent/workspace
+Environment="ABOX_TREE=/opt/abox"
+Environment="HOME=/home/abox-agent"
+Environment="XDG_RUNTIME_DIR=/run/user/1002"
+Environment="PATH=/opt/abox/bin:/opt/abox/node/current/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="EXT_X=1"
+Environment="ABOX_PROVIDER_ENV=/etc/abox/provider-env"
+RuntimeDirectory=claude-code
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+LoadCredentialEncrypted=provider_deepseek:/etc/credstore.encrypted/abox-provider-deepseek.cred
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/abox-agent
+InaccessiblePaths=-/home/abox
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RemoveIPC=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryMax=6G
+TasksMax=1024
+CPUQuota=300%
+SocketBindDeny=ipv4:tcp:49380-49384
+SocketBindDeny=ipv6:tcp:49380-49384
+InaccessiblePaths=-/home/abox-dev

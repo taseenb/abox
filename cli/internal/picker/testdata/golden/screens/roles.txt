@@ -1,0 +1,22 @@
+=== roles at 60 columns
+abox models · box-1 · Claude                       2 unsaved
+  ROLE       MODEL                        VARIANT  KEY
+  default    anthropic/claude-sonnet-5-5  medium   sign-in
+  small      anthropic/claude-sonnet-5-5  low      sign-in
+  triage   ● deepseek/deepseek-flash      low      sealed
+▸ lead     ● = default
+  builder    anthropic/claude-opus-5-5    high     sign-in
+  reviewer   deepseek/deepseek-flash               no key
+
+↑↓ move · enter search · c clear · s save · q quit · ? help
+=== roles at 100 columns
+abox models · box-1 · Claude                                                               2 unsaved
+  ROLE       MODEL                        VARIANT  $ IN/OUT  KEY
+  default    anthropic/claude-sonnet-5-5  medium       3/15  sign-in
+  small      anthropic/claude-sonnet-5-5  low          3/15  sign-in
+  triage   ● deepseek/deepseek-flash      low      0.15/0.6  sealed
+▸ lead     ● = default
+  builder    anthropic/claude-opus-5-5    high         4/20  sign-in
+  reviewer   deepseek/deepseek-flash               0.15/0.6  no key
+
+↑↓ move · enter search · c clear · s save · q quit · ? help

@@ -1,0 +1,9 @@
+# args: config validate --file <OUT>/fixtures/config/bad-model.json
+# exit: 1
+--- stdout
+✗ Not valid · <ROOT>/fixtures/bad-model.json
+--- stderr
+<ROOT>/fixtures/bad-model.json: schema 4 validation failed
+  extensions.opencode.models.default: must be provider/model
+  extensions.opencode.models.roles.lead: must be provider/model
+  extensions.opencode.models.roles.judge: is not a role (expected triage, lead, builder, reviewer, explorer)

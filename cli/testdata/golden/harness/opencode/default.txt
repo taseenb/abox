@@ -1,0 +1,6 @@
+# args: harness default
+# exit: 0
+--- stdout
+Runs that name no harness use OpenCode (opencode).
+--- stderr
+--- calls

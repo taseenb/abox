@@ -1,0 +1,1 @@
+"source": { "run": ["{{node}}", "{{ext.dir}}/services/source.ts", "{{provides.__CONTRACT__}}", "/var/lib/__ID__"] }

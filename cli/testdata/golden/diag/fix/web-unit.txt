@@ -1,0 +1,44 @@
+# as doctor/healthy
+# args: doctor --fix
+# exit: 0
+--- stdout: changed
++✓ Fixed: ownership and modes
++✓ Fixed: the units and the harness's configuration
+--- calls
+systemctl show -p ActiveState -p UnitFileState abox-firewall.service
+nft list table inet abox
+systemctl daemon-reload
+systemctl enable --now abox-workspace.socket
+systemctl enable --now abox-backup.timer
+systemctl enable --now abox-restart-owed.path
+systemctl daemon-reload
+systemctl enable --now abox-admin.socket
+systemctl daemon-reload
+systemctl enable abox-agentd.service
+systemctl enable abox-web.service
+systemctl show -p ActiveState -p UnitFileState abox-opencode-agent-harness-1.socket
+systemctl is-active --quiet abox-agentd.service
+systemctl is-active --quiet abox-web.service
+github GET /user
+github GET /user/repos?per_page=100&page=1&sort=full_name
+systemctl is-active --quiet docker.service
+systemctl is-active docker.service
+systemctl is-active abox-github.service
+systemctl is-active abox-github-repo-host-1.socket
+systemctl is-active abox-github-trigger-1.socket
+systemctl is-active abox-hindsight.service
+dpkg-query -W -f=${Status}\t${Version}\n docker-ce
+systemctl is-active abox-opencode.service
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl is-active abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket abox-agentd.service abox-web.service abox-workspace.socket abox-admin.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl is-enabled --quiet abox-gateway.service
+systemctl is-active --quiet abox-gateway.service
+systemctl is-enabled --quiet abox-gateway.socket
+systemctl is-active --quiet abox-gateway.socket
+systemctl is-enabled --quiet abox-dev-scratch.timer
+systemctl is-active --quiet abox-dev-scratch.timer
+systemctl show -p ActiveState -p UnitFileState abox-firewall.service
+nft list table inet abox

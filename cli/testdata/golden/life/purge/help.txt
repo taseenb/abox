@@ -1,0 +1,21 @@
+# as uninstall/yes
+# args: purge-retained --help
+# exit: 0
+--- stdout
+usage: abox purge-retained [options]
+
+remove what a default uninstall kept
+
+Deletes what abox uninstall kept (/var/lib/abox/retained.json), then /var/lib/abox. Works only after
+an uninstall, from the release tree: sudo ./uninstall.sh --purge-retained.
+
+examples:
+  sudo ./uninstall.sh --purge-retained --dry-run
+
+options:
+  --dry-run      print what would be removed; change nothing
+  --yes          do not ask
+  -v, --verbose  print more detail (files, checks, restarts)
+  -h, --help     show this help
+--- stderr
+--- calls

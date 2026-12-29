@@ -1,0 +1,6 @@
+# args: config sync --yes
+# exit: 0
+--- stdout
+✓ Applied · github restarted
+config: <ROOT>/home/tester/.abox and the box are in sync
+--- stderr

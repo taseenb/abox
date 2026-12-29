@@ -1,0 +1,5 @@
+# args: history --repo o/none
+# exit: 0
+--- stdout
+no runs of o/none in <ROOT>/home/abox/.local/state/abox/runs.jsonl
+--- stderr

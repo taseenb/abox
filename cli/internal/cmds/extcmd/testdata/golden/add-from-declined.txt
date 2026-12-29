@@ -1,0 +1,41 @@
+Outside extension outside-hello 1.0.0: Outside hello
+         An example extension from outside abox: a data folder, and a service that waits.
+Source   dir outside-hello
+Tree     <DIGEST> (3 files, 9 KiB)
+Icon     icon.png (256 × 256, 8 KiB)
+Risk     low
+As root  services: abox-outside-hello.service (as its own account, no network)  written by abox, sandboxed: no abox state, writes /var/lib/outside-hello
+         data: /var/lib/outside-hello  (kept on remove; purge deletes it)
+── the other files ─────────────────────────────────────────────
+  README.md (508 bytes)
+── config sync's plan, with it added ───────────────────────────
+   would deploy a new config to <ROOT>/etc/abox/config.json
+   opencode's configuration would change (<ROOT>/etc/abox/opencode):
+    add AGENTS.md
+    add agents/ask.md
+    add agents/builder.md
+    add agents/explorer.md
+    add agents/lead.md
+    add agents/reviewer.md
+    add agents/triage.md
+    add ask/agents/ask.md
+    add ask/opencode.jsonc
+    add opencode.jsonc
+    add plugins/abox-repo-env.js
+    add session/AGENTS.md
+    add session/opencode.jsonc
+    add session/plugins/abox-repo-env.js
+   extensions:
+    + install opencode 1.10.0
+      + file /etc/abox/pages/opencode/app.js
+      + file /etc/abox/pages/opencode/index.html
+      + file /etc/abox/pages/opencode/page.css
+      + credential opencode_server_password
+      + unit abox-opencode-agent-harness-1.socket
+      + unit abox-opencode.service
+      + the agents' PATH /opt/abox/opencode/bin
+    + install outside-hello 1.0.0
+      + unit abox-outside-hello.service
+This is code from outside abox. abox limits where it writes and what it can read; it cannot judge what it does.
+Inside its sandbox it can still read the rest of the system.
+nothing was added

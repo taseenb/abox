@@ -1,0 +1,6 @@
+# args: config sync --bogus
+# exit: 2
+--- stdout
+--- stderr
+abox: unknown option: --bogus
+usage: abox config sync [options]

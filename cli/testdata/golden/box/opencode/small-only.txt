@@ -1,0 +1,13 @@
+# as opencode/model-only
+# fixture: render-small-only.json
+# exit: 0
+--- stdout: changed
+-  "model": "vendor/a/b",
+-      "model": "vendor/a/b"
+-    },
+-    "builder": {
+-      "model": "vendor/a/b"
+-    },
+-    "reviewer": {
+-      "model": "vendor/a/b"
++      "model": "vendor/small"

@@ -1,0 +1,8 @@
+# args: provider list
+# exit: 0
+--- stdout
+Model providers (each has one sealed API key; the harness's catalog names its variable):
+  none: no model is configured and no key is sealed
+  Run sudo abox model set default <provider/model> to set one
+--- stderr
+abox: warning: no model is configured, so nothing will start work. Set one with sudo abox model set default <provider/model>

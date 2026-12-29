@@ -1,0 +1,5 @@
+# args: web --json
+# exit: 0
+--- stdout
+{"tunnel":"ssh -N -L 49381:127.0.0.1:49381 tester@<HOST>","url":"http://127.0.0.1:49381/#grant=<TOKEN>","expires_at":"<TIME>"}
+--- stderr

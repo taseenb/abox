@@ -1,0 +1,6 @@
+# as upgrade/help
+# args: upgrade --source <WORK>/release-nobinary
+# exit: 1
+--- stdout
+--- stderr
+abox: there is no abox binary for linux/<ARCH> in <WORK>/release-nobinary/dist (abox-testhooks_0.0.4-golden_linux_<ARCH>). Install from a release tree, or build one with scripts/build.sh on a machine with Go and copy its dist/ here. Nothing was changed

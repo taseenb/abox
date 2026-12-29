@@ -1,0 +1,13 @@
+## Add a repository
+
+Run `abox repos add OWNER/NAME`, then:
+
+- **sync** the configuration
+- check it with `abox config validate`
+
+```sh
+abox repos add acme/web
+abox config sync
+```
+
+model acme/big · $0.0123

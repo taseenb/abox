@@ -1,0 +1,3 @@
+| `services/host.ts` | the repo host, a stub: it serves `__CONTRACT__` on its socket, the repositories of `/var/lib/__ID__/repos.json`, each one's remote under the option `remote_base`, the changes it opens kept in `/var/lib/__ID__/changes.json` |
+| `test/host.test.ts` | runs `__CONTRACT__`'s conformance check against the host |
+| `contracts/trigger@1/types.ts` | trigger@1's types, which `__CONTRACT__`'s `types.ts` imports (a copy of abox's) |

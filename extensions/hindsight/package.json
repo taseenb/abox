@@ -1,0 +1,6 @@
+{
+  "name": "hindsight",
+  "private": true,
+  "type": "module",
+  "description": "Memory's TypeScript (main.ts, compose.ts, pg.ts) is ES modules, run by the box's Node as it is; runner/tsconfig.json checks its types. The box never runs npm."
+}

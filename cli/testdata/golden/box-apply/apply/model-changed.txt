@@ -1,0 +1,7 @@
+# args: config sync --yes
+# exit: 0
+--- stdout
+✓ Applied · agentd reloaded
+config: sent 1 file to the box and brought 0 to <ROOT>/home/tester/.abox
+the box's replaced copies are backed up in <ROOT>/var/backups/abox/config-<STAMP>
+--- stderr

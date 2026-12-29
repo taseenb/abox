@@ -1,0 +1,14 @@
+# The dependencies site/package.json may have, one name per line. The site ships nothing to a box, so every dependency
+# is a build tool and all of them are listed: tests/web-deps.test.sh fails on one that is not, so growth is a reviewed
+# decision (name it here with its reason, run npm audit).
+# the site generator and its documentation theme
+astro
+@astrojs/starlight
+# abox's identity through Tailwind
+tailwindcss
+@tailwindcss/vite
+@astrojs/starlight-tailwind
+# llms.txt and llms-full.txt for agents
+starlight-llms-txt
+# the build fails on a broken internal link or anchor
+starlight-links-validator

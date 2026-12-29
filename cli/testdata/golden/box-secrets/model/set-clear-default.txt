@@ -1,0 +1,5 @@
+# args: model set default --clear
+# exit: 1
+--- stdout
+--- stderr
+abox: only the small model, the abox model and a role's model can be cleared. Run sudo abox model set default <provider/model> to replace the default model

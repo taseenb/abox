@@ -1,0 +1,9 @@
+$ abox opencode files new config x
+exit 2
+config sync: false
+editor: []
+questions: []
+--- stdout
+--- stderr
+abox: opencode files new: "config" is not a kind. It takes agent|command|plugin NAME
+usage: abox harness files [options] [list|new|edit|remove] [KIND] [NAME]

@@ -1,0 +1,25 @@
+# The functions `deadcode ./cmd/abox` may report as unreachable, in the test build (tag aboxtesthooks, whose hidden
+# `abox internal ...` verbs reach what only the shell suites drive) and in the release build alike (tests/go.test.sh; on
+# each target OS: a function reached on one is not dead; a function only a test hook reaches moves behind the tag). One `FILE: SYMBOL` per line, as the guard prints them (no line numbers, so a moved function still
+# matches); the reason sits in the comment above each group. The guard fails on a dead function not listed here, and on
+# a line here whose function is no longer dead: the list only shrinks. Any new line is a reviewed decision.
+
+# A test hook behind the tag that a test in another package reads (engine/catalogloads_test.go counts apply's catalog
+# loads): no command reaches it, and a _test.go file cannot export it across packages.
+internal/apply/testhooks_on.go: CatalogLoads
+# The same, for opverb's config sync: the project and repository verbs' tests (cmds/project, cmds/repos) apply with a
+# fake.
+internal/opverb/testhooks_on.go: SetApplyStep
+# The same, for a contract's revision: the tests of ext validate, the consent, the upgrade's check and
+# the doctor (cmds/extcmd, extflow, diag) plant the registry at another revision; every contract is at revision 1.
+internal/ext/testhooks_on.go: PlantRegistryRevision
+# The same, for the values' waiting warning's words: cmds/repos changes them to prove repos add drops the warning by
+# Values.Adding, not by its text.
+internal/repoflow/testhooks_on.go: SetNotYetWords
+# The same, for the ask's proposals: cmds/askcmd holds the flags each proposal verb declares to the registered verb's.
+internal/ops/testhooks_on.go: ProposalFlags
+# The same, for the task ops' control socket: cmds/task's tests point the task ops at their own socket.
+internal/ops/testhooks_on.go: SetControlSocket
+# The same, for box's harness set: ext/harnessset_deadlock_test.go reads the set afresh, as a new
+# process does, to prove its load never asks the set.
+internal/box/harnesses_testhooks.go: ForgetHarnessSets

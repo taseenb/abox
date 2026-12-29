@@ -1,0 +1,25 @@
+{
+  "name": "repo-host@1",
+  "summary": "A code host's repositories: their remote, short-lived git credentials, and the changes (pull requests) the agents open, with their diff and review feedback",
+  "binding": "single",
+  "transport": "socket",
+  "group": "abox-repo-host-1",
+  "revision": 4,
+  "operations": {
+    "health": [["GET", "/health"]],
+    "repo": [["GET", "/repos"], ["GET", "/repo"], ["GET", "/repo/files"]],
+    "access": [["GET", "/repo/access"]],
+    "remote": [["GET", "/repo/remote"]],
+    "credential": [["POST", "/repo/credential"]],
+    "changes": [["GET", "/changes"]],
+    "draft": [["POST", "/changes"]],
+    "change": [["GET", "/change"], ["GET", "/change/diff"]],
+    "feedback": [["GET", "/change/feedback"]],
+    "checks": [["GET", "/checks"]],
+    "account": [["GET", "/account"]]
+  },
+  "optional": ["access", "account"],
+  "risk": {
+    "provide": { "level": "elevated", "text": "holds code-host credentials" }
+  }
+}

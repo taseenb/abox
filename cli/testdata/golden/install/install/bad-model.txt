@@ -1,0 +1,6 @@
+# as install/help
+# args: --admin-user tester --model nope --check
+# exit: 1
+--- stdout
+--- stderr
+abox: --model must be provider/model, got 'nope'

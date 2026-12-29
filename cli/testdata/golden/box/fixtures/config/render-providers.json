@@ -1,0 +1,49 @@
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "zeta": {
+      "env": [
+        "Z_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://z.example/v1"
+      },
+      "models": {
+        "z-1": {
+          "modelID": "z-1",
+          "name": "Zé <1> & \"q\"",
+          "limit": {
+            "context": 128000,
+            "output": 4096
+          },
+          "cost": {
+            "input": 0.25,
+            "output": 1.5,
+            "cache": {
+              "read": 0.025
+            }
+          }
+        }
+      }
+    },
+    "deepseek": {}
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "zeta/z-1",
+        "small": "deepseek/deepseek-flash"
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+| `test/` | its tests, on your machine (`npm test`, below); `test/run.ts` is what they share |

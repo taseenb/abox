@@ -1,0 +1,50 @@
+# as upgrade/help
+# args: upgrade --source <WORK>/release-1 --dry-run
+# exit: 1
+--- stdout
+--- stderr
+abox: the configuration schema 5 is newer than this release supports (4). abox does not downgrade
+--- etc/abox/config.json
+{
+  "schema_version": 5,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "docker": {},
+    "hindsight": {},
+    "github": {
+      "auth": "token"
+    }
+  }
+}

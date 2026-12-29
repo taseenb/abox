@@ -1,0 +1,58 @@
+# args: --help
+# exit: 0
+--- stdout
+usage: sudo ./install.sh [options]
+
+Installs abox on this machine: its accounts, the tool tree under /opt/abox, sealed credentials,
+~/.abox/config.json, the agentd daemon (paused until you resume it), the agents' harness and the
+release's default extensions. It prints a line per step; the log in /var/log/abox has every line.
+
+  --check                 check the host and print the plan; change nothing
+  --admin-user USER       the sudo-capable admin account (default: SUDO_USER)
+  --repos LIST            owner/repo slugs, comma-separated: the repositories the agents work on
+  --credential NAME=PATH  seal NAME from the file PATH (- once: standard input); repeatable.
+                          NAME: a credential an added extension declares, or provider_<id>
+  --option ID.KEY=VALUE   set an option of an extension the install adds; repeatable
+  --model PROVIDER/MODEL  the default model (without one, no work starts)
+  --small-model P/M       the small model (session titles)
+  --ext ID                add the extension ID and what it requires; repeatable.
+                          none: add no extension but the harness, not even the release's defaults.
+                          --harness none leaves the harness out too. Add one later with
+                          sudo abox ext add ID
+  --harness ID[,ID]       the harnesses to add, of the release's (none: no work starts).
+                          Runs that name no harness use the first. Without the flag, the
+                          install asks which; with no terminal, it adds the release's fallback
+  --non-interactive       never ask
+  --log PATH              write the install log to PATH
+  -v, --verbose           print every line of the log here too
+  -h, --help              show this help
+
+Hosts: Ubuntu 24.04/26.04 or Debian 12/13, with systemd and apt, on x86_64 or aarch64.
+Examples:
+  sudo ./install.sh --check
+  sudo ./install.sh --repos acme/api --ext docker
+  sudo ./install.sh --non-interactive --repos acme/api,acme/web
+--- stderr
+--- calls
+--- tree
+etc d 755
+etc/group f 644
+etc/passwd f 644
+home d 755
+home/tester d 755
+--- etc/abox/instance.json
+(absent)
+--- etc/abox/config.json
+(absent)
+--- home/tester/.abox/config.json
+(absent)
+--- etc/passwd
+root:x:0:0:root:/root:/bin/bash
+tester:x:1000:1000::<ROOT>/home/tester:/bin/bash
+--- etc/group
+root:x:0:
+tester:x:1000:
+--- var/lib/abox/retained.json
+(absent)
+--- opt/abox/VERSION
+(absent)

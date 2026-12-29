@@ -1,0 +1,5 @@
+# args: auth test
+# exit: 1
+--- stdout
+✗ github: token: no answer from GitHub
+--- stderr

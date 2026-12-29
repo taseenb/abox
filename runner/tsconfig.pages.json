@@ -1,0 +1,22 @@
+{
+  // The extensions' pages: classic scripts (`// @ts-check`) on the page kit's global `abox` (web/kit/abox.d.ts), in a
+  // browser. A second project beside tsconfig.json: a page's scripts share one global scope and need the DOM's types,
+  // which the runner's code must not see. web/kit/reads.check.ts holds the kit's AboxReads equal to the web's types.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "preserve",
+    "moduleDetection": "legacy",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["../extensions/*/web/**/*.js", "../web/kit/abox.d.ts", "../web/kit/reads.check.ts",
+    // the examples' pages (examples/NAME/page.ts, each a module)
+    "../examples/*/page.ts"]
+}

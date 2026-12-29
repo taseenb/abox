@@ -1,0 +1,20 @@
+usage: abox opencode [OWNER/REPO|PROJECT] [FLAGS]
+usage: abox opencode <command> [options]
+
+Opens OpenCode (the opencode harness) in a session folder of a repository or a project. OpenCode
+runs on the box under your own account, so it can commit and push through the gateway. With no
+repository or project named, abox lists them to choose from. Flags go to the harness as they are.
+Run abox opencode acme/web -c to continue the last conversation in acme/web. Run abox push --pr in
+the session's folder, or abox push OWNER/REPO|PROJECT --pr on your computer, to push the work and
+open draft changes.
+
+abox opencode COMMAND runs abox harness COMMAND opencode.
+
+commands:
+  opencode login   sign the harness in with its own account
+  opencode logout  sign the harness out
+  opencode status  show whether the harness is signed in
+  opencode files [list|new|edit|remove] [KIND] [NAME]
+                   list or change your files for a harness
+
+abox opencode COMMAND -h shows a command's help and options.

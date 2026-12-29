@@ -1,0 +1,49 @@
+Outside extension hello 1.0.0: Hello
+Source   dir hello
+Tree      (0 files, 0 bytes)
+Risk     elevated
+         the harness plugin hello for opencode (https://registry.test/hello-1.0.0.tgz, pinned by its sha256): code the harness runs, as the agents, with what it holds, the model providers' keys included
+As root  nothing
+Agents   harness plugin: hello for opencode from https://registry.test/hello-1.0.0.tgz (pinned by its sha256) in ~/.hello/runtime  (the harness runs it as the agents, with what it holds, the model providers' keys included)
+This is code from outside abox. abox limits where it writes and what it can read; it cannot judge what it does.
+Inside its sandbox it can still read the rest of the system.
+--- json
+{
+  "ok": true,
+  "id": "hello",
+  "version": "1.0.0",
+  "name": "Hello",
+  "source": {
+    "kind": "dir",
+    "location": "hello"
+  },
+  "risk": {
+    "level": "elevated",
+    "reasons": [
+      {
+        "level": "elevated",
+        "text": "the harness plugin hello for opencode (https://registry.test/hello-1.0.0.tgz, pinned by its sha256): code the harness runs, as the agents, with what it holds, the model providers' keys included"
+      }
+    ]
+  },
+  "as_root": {
+    "packages": [],
+    "units": [],
+    "units_network": false,
+    "hooks": [],
+    "files": [],
+    "data": [],
+    "credentials": []
+  },
+  "agents": {
+    "path": [],
+    "env": [],
+    "dirs": [],
+    "prepare": [],
+    "skills": [],
+    "units": [],
+    "plugins": [
+      "hello for opencode from https://registry.test/hello-1.0.0.tgz (pinned by its sha256) in ~/.hello/runtime"
+    ]
+  }
+}

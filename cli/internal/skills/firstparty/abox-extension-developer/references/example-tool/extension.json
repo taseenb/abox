@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema.json",
+  "id": "example-tool",
+  "version": "1.0.0",
+  "name": "Example tool",
+  "description": "A release binary, pinned per architecture, on the agents' PATH, with a skill on using it.",
+  "icon": "icon.png",
+  "files": [
+    {
+      "url": {
+        "amd64": "https://downloads.example.com/example-tool/v1.0.0/example-tool-linux-amd64",
+        "arm64": "https://downloads.example.com/example-tool/v1.0.0/example-tool-linux-arm64"
+      },
+      "sha256": {
+        "amd64": "027aee4e2f380500d194eaa5795026417a959d62ea8d0460685aa9a75256bc9d",
+        "arm64": "f6083ed187ac5da9aafa9ee3781552431c71dfbc628f42d9839bacbd36c725b3"
+      },
+      "target": "/opt/abox/tools/example-tool/1.0.0/example-tool",
+      "mode": "0755"
+    }
+  ],
+  "agents": { "path": ["/opt/abox/tools/example-tool/1.0.0"] }
+}

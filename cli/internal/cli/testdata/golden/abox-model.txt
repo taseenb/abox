@@ -1,0 +1,20 @@
+usage: abox model [options]
+
+choose each role's model and variant on a terminal
+
+Keys: Enter chooses a model and variant, c clears a role, s saves, q quits. Without a terminal, it
+prints the models and how to set one.
+
+examples:
+  abox -b prod model
+
+options:
+  --harness ID   the harness ID or alias
+  -v, --verbose  print more detail (files, checks, restarts)
+  -h, --help     show this help
+
+commands:
+  model show  show each role's model, its key, price and variants
+  model set [default|small|abox] [PROVIDER/MODEL[#VARIANT]]
+              choose a model, asking for its key if needed
+  model list  list the models the harness knows, with their prices

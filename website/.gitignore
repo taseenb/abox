@@ -1,0 +1,9 @@
+# built: npm run build
+dist/
+dist-ssr/
+# written by scripts/assets.mjs at each build and `npm run dev`, from brand/
+public/licenses/
+public/favicon.svg
+public/social-card.svg
+public/social-card.png
+public/figures/

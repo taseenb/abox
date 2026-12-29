@@ -1,0 +1,25 @@
+# args: status
+# exit: 0
+--- stdout
+BOX  box1 (this machine) · abox <VERSION>
+  Harness     OpenCode · no key
+  Agents      ● idle
+  Runs        0 running
+  Spend       unlimited · deepseek/deepseek-flash has no price
+  Models      default   deepseek/deepseek-flash
+              small     deepseek/deepseek-flash
+              abox      = default
+              triage    = default
+              lead      = default
+              builder   = default
+              reviewer  = default
+              explorer  = default
+  Extensions  OpenCode · Docker · GitHub · Memory
+  Config      ~/.abox/config.json (valid)
+
+✗ No key for provider deepseek, which the default model uses. Run sudo abox provider login deepseek
+! No key for provider deepseek, which the small model uses. Run sudo abox provider login deepseek
+Next: sudo abox doctor
+More detail: sudo abox status -v
+--- stderr
+abox: warning: the default model's provider deepseek has no key, so nothing will start work. Seal one with sudo abox provider login deepseek

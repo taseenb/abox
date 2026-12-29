@@ -1,0 +1,19 @@
+{
+  "name": "run-state@1",
+  "summary": "The box's runs, read-only: the runs in flight (phase, start, last activity, stalled), the tasks (each one's state) and the moments (a run started, a phase, stalled, ended; a task's state)",
+  "binding": "single",
+  "provided_by": "core",
+  "transport": "socket",
+  "group": "abox-run-state-1",
+  "revision": 1,
+  "operations": {
+    "health": [["GET", "/health"]],
+    "runs": [["GET", "/runs"]],
+    "tasks": [["GET", "/tasks"]],
+    "events": [["GET", "/events"]]
+  },
+  "optional": [],
+  "risk": {
+    "consume": { "level": "low", "text": "reads the box's runs: their repositories, threads, phases and times" }
+  }
+}

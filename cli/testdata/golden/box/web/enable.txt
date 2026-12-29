@@ -1,0 +1,5 @@
+# args: web enable
+# exit: 0
+--- stdout
+the web UI is on. Get a login link with sudo abox web
+--- stderr

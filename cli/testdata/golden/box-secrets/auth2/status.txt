@@ -1,0 +1,9 @@
+# args: auth status
+# exit: 0
+--- stdout
+  Extension github's github_app_key             not used (auth token)
+  Extension github's github_token               sealed  abox-github-token.cred
+  Extension opencode's opencode_server_password sealed  abox-opencode-server-password.cred
+  Sealing key                                   host
+--- stderr
+abox: warning: no model is configured, so nothing will start work. Set one with sudo abox model set default <provider/model>

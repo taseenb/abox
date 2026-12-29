@@ -1,0 +1,3 @@
+# as uninstall/yes
+# args: uninstall
+# exit: 0

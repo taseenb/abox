@@ -1,0 +1,173 @@
+# abox Memory: Hindsight and its PostgreSQL. abox-hindsight.service runs compose.ts, which runs `docker compose up -d
+# --remove-orphans` on this file and sets each ${NAME} below in its environment: the images (pinned in the manifest),
+# the two ports, the network's bridge, Memory's model, and the secrets, which are in no file.
+#
+# Data is a bind mount under /var/lib/hindsight: easy to see and to back up, and it outlives the containers. The API and
+# the UI listen on the box's loopback only, with no key: the UI serves the whole API too.
+
+name: abox-hindsight
+
+# The one network, on the bridge that abox names (ABOX_BRIDGE, in the unit's environment). By that name abox's firewall
+# keeps the containers off the box and the local network, so a model server there cannot be reached.
+networks:
+  default:
+    driver_opts:
+      com.docker.network.bridge.name: ${ABOX_BRIDGE:?abox sets it}
+
+services:
+  db:
+    image: ${ABOX_IMAGE_DB:?the database image missing}
+    container_name: abox-hindsight-db
+    restart: unless-stopped
+    shm_size: 1g
+    stop_grace_period: 60s
+    environment:
+      POSTGRES_USER: hindsight
+      POSTGRES_PASSWORD: ${HINDSIGHT_DB_PASSWORD:?database password missing}
+      POSTGRES_DB: hindsight
+    volumes:
+      - /var/lib/hindsight/postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    # No security_opt here: the image changes user through gosu, which hangs
+    # under no-new-privileges.
+    logging:
+      driver: journald
+    # Not published on purpose: only containers on this compose network can
+    # reach PostgreSQL.
+
+  # Hindsight needs pgvector before its first migration. A one-shot service
+  # makes that a dependency instead of an installer side effect.
+  db-init:
+    image: ${ABOX_IMAGE_DB:?the database image missing}
+    container_name: abox-hindsight-db-init
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${HINDSIGHT_DB_PASSWORD:?database password missing}
+      POSTGRES_USER: hindsight
+      POSTGRES_DB: hindsight
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        psql -h db -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -v ON_ERROR_STOP=1
+        -c 'CREATE EXTENSION IF NOT EXISTS vector'
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: journald
+
+  hindsight:
+    image: ${ABOX_IMAGE_HINDSIGHT:?the Hindsight image missing}
+    container_name: abox-hindsight
+    restart: unless-stopped
+    shm_size: 1g
+    stop_grace_period: 75s
+    depends_on:
+      db:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    ports:
+      # The UI and the API, on the box's loopback (the agents' plugin, the
+      # admin's SSH tunnel); their ports the options'. Inside, the UI listens
+      # on 9999 and the API on 8888, each on every address of the container
+      # (Docker publishes to its address in the network; their defaults: the
+      # environment sets neither).
+      - "127.0.0.1:${HINDSIGHT_UI_PORT:?the UI port missing}:9999"
+      - "127.0.0.1:${HINDSIGHT_API_PORT:?the API port missing}:8888"
+    # A bare name is passed only when the program's environment has it.
+    environment:
+      # The API's callers inside the container's network namespace (the UI's
+      # server side, start-all.sh's wait for /health, the healthcheck below) are each pinned to 127.0.0.1, not localhost (the
+      # image's default, resolved to ::1 first, where nothing listens).
+      - HINDSIGHT_API_HEALTH_URL=http://127.0.0.1:8888/health
+      - HINDSIGHT_CP_DATAPLANE_API_URL=http://127.0.0.1:8888
+      - HINDSIGHT_API_DATABASE_URL=${HINDSIGHT_API_DATABASE_URL:?database URL missing}
+      - HINDSIGHT_API_LLM_API_KEY=${HINDSIGHT_API_LLM_API_KEY:?LLM key missing}
+      - HINDSIGHT_API_LLM_PROVIDER=${HINDSIGHT_API_LLM_PROVIDER:?LLM provider missing}
+      - HINDSIGHT_API_LLM_MODEL=${HINDSIGHT_API_LLM_MODEL:?LLM model missing}
+      - HINDSIGHT_API_LLM_BASE_URL
+      - HINDSIGHT_API_LLM_REASONING_EFFORT
+      - HF_HOME=/home/hindsight/.cache/huggingface
+
+      # The static settings, none of them a secret, a port or an address.
+      # Telemetry is disabled end to end. Hindsight never exports traces, metrics or
+      # logs, and no OTLP target is defined anywhere in this file or the compose
+      # service. OTEL_SDK_DISABLED is the OpenTelemetry SDK's own hard off-switch;
+      # HINDSIGHT_API_OTEL_TRACES_ENABLED is Hindsight's (default-off) tracing flag.
+      # Keep both: the first guards SDK-level auto-instrumentation, the second guards
+      # Hindsight's own GenAI span exporter.
+      - OTEL_SDK_DISABLED=true
+      - OTEL_TRACES_EXPORTER=none
+      - OTEL_METRICS_EXPORTER=none
+      - OTEL_LOGS_EXPORTER=none
+      - HINDSIGHT_API_OTEL_TRACES_ENABLED=false
+
+      # The LLM provider, model, base URL and reasoning effort are not set here: abox
+      # resolves Memory's model from ~/.abox/config.json (extensions.hindsight.llm,
+      # else the small model, else the default model), and compose.ts's environment
+      # passes them.
+
+      # The pinned image is the published slim+ONNX variant, so PyTorch and the
+      # bundled models are absent. Embeddings and reranking run in-process through
+      # ONNX Runtime and download once into the hf-cache bind mount. The embedding
+      # model stays the same, or the vectors in the database cannot be compared. The
+      # prefixes are empty because
+      # BGE does not use the E5 query/passage instructions.
+      - HINDSIGHT_API_EMBEDDINGS_PROVIDER=onnx
+      - HINDSIGHT_API_EMBEDDINGS_ONNX_MODEL_ID=BAAI/bge-small-en-v1.5
+      - HINDSIGHT_API_EMBEDDINGS_ONNX_DIMENSIONS=384
+      - HINDSIGHT_API_EMBEDDINGS_ONNX_QUERY_PREFIX=
+      - HINDSIGHT_API_EMBEDDINGS_ONNX_PASSAGE_PREFIX=
+      - HINDSIGHT_API_RERANKER_PROVIDER=onnx
+      - HINDSIGHT_API_RERANKER_ONNX_MODEL_ID=cross-encoder/ms-marco-MiniLM-L-6-v2
+
+      # Sampling temperatures. Documented range is 0.0-2.0, or "none" to omit.
+      # Built-in defaults are: verification 0.0, retain 0.1, reflect 0.9,
+      # consolidation 0.0. Raising retain/consolidation to 1.0 increases variance in
+      # fact extraction and dedup; lower them if memories become inconsistent.
+      - HINDSIGHT_API_LLM_TEMPERATURE=1.0
+      - HINDSIGHT_API_LLM_TEMPERATURE_VERIFICATION=1.0
+      - HINDSIGHT_API_LLM_TEMPERATURE_RETAIN=1.0
+      - HINDSIGHT_API_LLM_TEMPERATURE_REFLECT=1.0
+      - HINDSIGHT_API_LLM_TEMPERATURE_CONSOLIDATION=1.0
+
+      # HINDSIGHT_API_LLM_REASONING_VERBOSITY is not a Hindsight setting (verified
+      # against the configuration reference). The reasoning effort is
+      # extensions.hindsight.llm.reasoning (the OpenAI class's; `none` when not set);
+      # for a raw provider parameter use HINDSIGHT_API_LLM_EXTRA_BODY='{"key": value}'.
+
+      # Stable worker identity: the container hostname changes on every restart and
+      # strands in-flight operations under the old ID.
+      - HINDSIGHT_API_WORKER_ID=abox-hindsight
+
+      # Expose POST /v1/default/banks/{bank_id}/health/llm so an operator can verify
+      # the provider, model and key with one deliberate call (from the box, as root:
+      # curl -X POST http://127.0.0.1:8888/v1/default/banks/BANK/health/llm, the
+      # port Memory's ports.api). The endpoint is off by default upstream; it is
+      # never polled and returns status only (no provider, model, endpoint or key).
+      # It is reachable where the API's port is: on the box's loopback.
+      - HINDSIGHT_API_ENABLE_BANK_LLM_HEALTH=true
+    volumes:
+      - /var/lib/hindsight/hf-cache:/home/hindsight/.cache
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8888/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 180s
+    logging:
+      driver: journald

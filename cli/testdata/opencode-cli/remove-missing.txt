@@ -1,0 +1,8 @@
+$ abox opencode files remove agent lead
+exit 1
+config sync: false
+editor: []
+questions: []
+--- stdout
+--- stderr
+abox: you have no agent lead. Run abox opencode files to see yours

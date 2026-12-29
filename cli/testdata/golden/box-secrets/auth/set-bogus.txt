@@ -1,0 +1,5 @@
+# args: auth set github
+# exit: 1
+--- stdout
+--- stderr
+abox: github is not a credential of an installed extension. Run abox ext list to see the installed extensions

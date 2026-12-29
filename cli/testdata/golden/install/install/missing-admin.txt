@@ -1,0 +1,6 @@
+# as install/help
+# args: --admin-user nobody2 --credential github_token=<WORK>/github_token --option github.auth=token --credential provider_deepseek=<WORK>/provider_deepseek
+# exit: 1
+--- stdout
+--- stderr
+abox: admin account nobody2 does not exist

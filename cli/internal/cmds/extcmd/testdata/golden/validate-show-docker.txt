@@ -1,0 +1,54 @@
+ok docker 1.3.0 <DIGEST>
+note: whether its id is one of abox's own extensions': checked when it is added
+== risk ========================================================
+root-equivalent
+  an apt repository (https://download.docker.com/linux/{{os.id}}): its packages' scripts run as root, now and at every upgrade (root-equivalent)
+  packaged units enabled: docker.service (elevated)
+== the consent that abox ext add shows, without a plan =========
+Outside extension docker 1.3.0: Docker
+         The root Docker engine the box's services run on, and rootless Docker for the agents' own containers.
+Source   folder ../../../../extensions/docker
+Tree     <DIGEST> (2 files, 7 KiB)
+Icon     icon.png (256 × 256, 5 KiB)
+Risk     root-equivalent
+         an apt repository (https://download.docker.com/linux/{{os.id}}): its packages' scripts run as root, now and at every upgrade
+         packaged units enabled: docker.service (elevated)
+As root  packages (apt): docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras uidmap slirp4netns  (installed from this box's apt sources; their scripts run as root)
+         files: ~/.config/docker/daemon.json, /etc/subuid and /etc/subgid (65536 ids for the agents' rootless containers, kept on remove)
+         data: /var/lib/docker /var/lib/containerd ~/.local/share/docker  (kept on remove; purge deletes it)
+Agents   variables DOCKER_HOST=unix:///run/user/{{agents.uid}}/docker.sock
+         folders: .config/docker .local/share/docker
+         services as the agents, in their own manager: docker.service
+This is root code from outside abox. abox limits where it writes and what it can read; it cannot judge what it does.
+Inside its sandbox it can still read the rest of the system.
+== docker.service (in the agents' user manager) ================
+# Written by abox from extension docker's manifest (services.docker): edit the manifest.
+[Unit]
+Description=docker: docker
+After=dbus.socket
+Wants=dbus.socket
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=notify
+NotifyAccess=all
+ExecStart=/usr/bin/dockerd-rootless.sh
+Restart=always
+RestartSec=2
+KillMode=mixed
+SyslogIdentifier=docker
+UMask=0077
+Delegate=yes
+
+[Install]
+WantedBy=default.target
+== the page ====================================================
+none (no web/index.html, page.ts or page.js)
+== defaults: the box values this output assumes ================
+  the release tree /opt/abox (its Node, {{node}})
+  the extension's folder /var/lib/abox/extensions/docker/tree (an outside extension's, {{ext.dir}})
+  the agents' account: uid 1001, home /home/abox-agents
+  the credential store /etc/credstore.encrypted, every credential sealed
+  the options at their defaults
+  systemd 257 (PrivatePIDs=)

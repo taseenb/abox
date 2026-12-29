@@ -1,0 +1,130 @@
+{
+  "id": "claude-code",
+  "version": "1.8.0",
+  "name": "Claude",
+  "description": "The Claude harness: Anthropic's Claude Code driven through the Claude Agent SDK, run as the agents, serving agent-harness@1 to agentd.",
+  "icon": "icon.png",
+  "options": {
+    "models": {
+      "type": "object",
+      "description": "The model choice: the default model, the small one and each role's own, anthropic/MODEL (abox model list shows Claude's); a role without one takes the default.",
+      "properties": {
+        "default": {
+          "type": "string",
+          "format": "model-ref",
+          "description": "The default model."
+        },
+        "small": {
+          "type": "string",
+          "format": "model-ref",
+          "description": "The small model."
+        },
+        "abox": {
+          "type": "string",
+          "format": "model-ref",
+          "description": "The abox agent's model: `abox ask`'s answers; unset: the default model."
+        },
+        "roles": {
+          "type": "object",
+          "description": "A role's own model.",
+          "properties": {
+            "triage": {
+              "type": "string",
+              "format": "model-ref",
+              "description": "The triage role's model."
+            },
+            "lead": {
+              "type": "string",
+              "format": "model-ref",
+              "description": "The lead role's model."
+            },
+            "builder": {
+              "type": "string",
+              "format": "model-ref",
+              "description": "The builder role's model."
+            },
+            "reviewer": {
+              "type": "string",
+              "format": "model-ref",
+              "description": "The reviewer role's model."
+            },
+            "explorer": {
+              "type": "string",
+              "format": "model-ref",
+              "description": "The explorer role's model: the answers to questions."
+            }
+          }
+        }
+      }
+    }
+  },
+  "packages": {
+    "npm": [
+      {
+        "name": "@anthropic-ai/claude-agent-sdk",
+        "version": "0.3.331",
+        "integrity": { "any": "sha512-ml/MPqgO95tG5zcApBFxEyoDk57d9htP09R8AtPbKPUCHpsobf84IjkN4zhGvQgk8zsA9dXoeMGrQcCc8gQE/w==" },
+        "to": "/opt/abox/claude-code/sdk/"
+      },
+      {
+        "name": "@anthropic-ai/claude-agent-sdk-{target}",
+        "version": "0.3.331",
+        "integrity": {
+          "linux-x64": "sha512-nfHSiLJdkpsVAFsXTriyW3r64gS1sp5zxvaoF2dmNqKixR4rf9ISDDi81gF9L1uk/bAEcBGRx34U6Itw+NYIEg==",
+          "linux-arm64": "sha512-xiRxBxoM8Qa5fnjCFk5iFheL5GUroLuHPJ7UnD4v2Sv1tWxGoSL67AYnMZ6OdjMguZK09X4WlgOn1nL1m6NEOA=="
+        },
+        "to": "/opt/abox/claude-code/bin/"
+      }
+    ]
+  },
+  "services": {
+    "claude-code": {
+      "as": "agents",
+      "run": ["{{node}}", "{{ext.dir}}/src/server.ts", "{{provides.agent-harness@1}}"],
+      "env": {
+        "CLAUDE_POLICY": "/etc/abox/claude-code/managed-settings.json",
+        "CLAUDE_PLUGINS": "/etc/abox/claude-code/managed-plugins.json",
+        "HARNESS_STATE_DIR": "{{agents.home}}/.local/share/abox/claude-code",
+        "AGENT_WORKSPACE": "{{agents.home}}/workspace",
+        "DISABLE_AUTOUPDATER": "1",
+        "DISABLE_TELEMETRY": "1",
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+        "NO_COLOR": "1",
+        "DO_NOT_TRACK": "1",
+        "DISABLE_ERROR_REPORTING": "1",
+        "OTEL_SDK_DISABLED": "true"
+      }
+    }
+  },
+  "provides": {
+    "agent-harness@1": {
+      "service": "claude-code",
+      "revision": 2,
+      "reserved_home": ["~/.claude", "~/.claude.json", "~/.local/share/abox/claude-code"],
+      "env_prefixes": ["CLAUDE_", "ANTHROPIC_"],
+      "skills_link": ".claude/skills",
+      "subscription": {
+        "provider": "anthropic",
+        "signin": { "file": ".claude/.credentials.json", "ends_at": "claudeAiOauth.refreshTokenExpiresAt" }
+      },
+      "auth": {
+        "login": ["bin/claude-auth", "login"],
+        "logout": ["bin/claude-auth", "logout"],
+        "status": ["bin/claude-auth", "status"]
+      },
+      "alias": "claude",
+      "session": {
+        "tui": { "run": "bin/claude-tui-wrapper" },
+        "bind": "/etc/claude-code",
+        "key": "anthropic",
+        "cost": { "home_json": { "file": ".claude.json", "at": ["projects", "{folder}", "lastCost"] } }
+      }
+    }
+  },
+  "checks": [{ "name": "policy", "timeout": 10 }, { "name": "binary", "timeout": 10 }, { "name": "settings", "timeout": 10, "reads": ["~/.claude/settings.json"] }],
+  "repo": {
+    "prepare": ["if [ -d .agents/skills ] && [ ! -e .claude/skills ] && [ ! -L .claude/skills ]; then mkdir -p .claude && ln -s ../.agents/skills .claude/skills && x=$(git rev-parse --git-path info/exclude) && mkdir -p \"$(dirname \"$x\")\" && { grep -qxF /.claude/skills \"$x\" 2>/dev/null || printf '/.claude/skills\\n' >> \"$x\"; }; fi"]
+  },
+  "data": { "dirs": ["~/.local/share/abox/claude-code", "~/.claude/projects"], "backup": true, "restore": true, "scheduled": true },
+  "web": { "ops": ["harness.signin", "harness.status", "provider.login"] }
+}

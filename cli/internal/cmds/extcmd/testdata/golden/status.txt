@@ -1,0 +1,6 @@
+docker 1.0.0: installed
+  the agents' unit docker.service: unknown. Run sudo abox ext status to see it
+hindsight 1.0.0: installed
+  unit abox-hindsight.service: active
+  health GET http://127.0.0.1:8888/health: ok
+  provides memory@1 on http://127.0.0.1:8888

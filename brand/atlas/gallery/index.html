@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>abox atlas</title>
+  <link rel="icon" href="../../marks/gen/favicon.svg" />
+  <link rel="stylesheet" href="../../css/tokens.css" />
+  <link rel="stylesheet" href="../../css/fonts.css" />
+  <link rel="stylesheet" href="../atlas.css" />
+  <link rel="stylesheet" href="./gallery.css" />
+  <body>
+    <header>
+      <h1>atlas</h1>
+      <p>One set of parts and one data format, drawn at three distances: one box, one run in it, and many boxes.</p>
+      <div class="bar"><button data-set="theme">Light</button><button data-set="states" aria-pressed="true">State colours</button><button data-set="status" aria-pressed="true">Status</button><button data-set="labels" aria-pressed="false">All labels</button></div>
+    </header>
+
+    <section id="world">
+      <h2>One box, its runs, and the boxes round you</h2>
+      <p>It opens on one box. Point at anything, or tap it, to read what it is. A strong border is round a project, and a lighter one round each of its repositories. Their names keep one place outside the computer, the project's farther out and larger, each with a line to its border. Point at a name or a border for the branch and what goes on there. What starts a run is one card on the road in: the task, typed as a person writes it, and its type (bug, feature, plan, question). It leaves as a message, for the lane that takes it. Press a run to go into it, or "All boxes" to step out. Escape goes back. The status is always at the top right, and "Example data" at the bottom left: a drawing says it by itself unless its data came from a real box.</p>
+      <div class="bar"><nav></nav><i></i><button data-set="angle">From above</button><button data-set="hold">Pause</button></div>
+      <div class="atlas tall"></div>
+    </section>
+
+    <section id="replay">
+      <h2>One run, played again</h2>
+      <p>A finished run is a list of events. Drag the bar to any moment. A blocked run stops where it was blocked. The task is typed first. Its type comes when the triager has read it, or at once where the person asked for a plan or a question.</p>
+      <div class="bar"><nav></nav></div>
+      <div class="bar"><span>Drawn from</span><button data-says="new" aria-pressed="true">every fact of the format</button><button data-says="today" aria-pressed="false">what a box keeps today</button></div>
+      <div class="atlas wide"></div>
+      <div class="time"><button>Play</button><div class="track" role="slider" tabindex="0" aria-label="The moment of the run"><div class="parts"></div><div class="head"></div></div><output></output></div>
+      <details><summary>The events</summary><ol></ol></details>
+    </section>
+
+    <section id="live">
+      <h2>Live, from a box of today</h2>
+      <p>Four written answers, in the form a box's web server gives today, one every four seconds. That form has no list of files, so the code is one plain block. The rest is left out, not guessed.</p>
+      <div class="pair"><div class="atlas mid"></div><pre></pre></div>
+    </section>
+
+    <section id="figures">
+      <h2>The figures of each surface</h2>
+      <p>What the website, the docs, the README and the web UI are to show, each at the sizes it has there. What plays here plays there. The rest are stills.</p>
+    </section>
+
+    <section id="states">
+      <h2>A run's states</h2>
+      <p>Each has its own shape, so it reads without colour. A state that needs you has a framed sign, tied by a line to where the run stopped. "State colours", at the top, adds the web UI's.</p>
+      <div class="grid three"></div>
+    </section>
+
+    <section id="boxes">
+      <h2>A box's states</h2>
+      <div class="grid three"></div>
+    </section>
+
+    <section id="parts">
+      <h2>The parts, at three distances</h2>
+      <p>Far: among many boxes. Middle: in one box. Near: in one run. An empty place: that distance does not draw it.</p>
+      <div class="part heads"><p></p><span>far</span><span>middle</span><span>near</span></div>
+      <div class="sheet"></div>
+    </section>
+
+    <section id="icons">
+      <h2>The icons</h2>
+      <p>In a drawing, what moves, comes or goes is on a plate with a border, which stands in the scene as a road sign does. GitHub's mark and the event listener never move, so they have no border. Only GitHub's mark faces the reader: it may not be skewed. All are sized as text is: about the same in a small figure and near by. GitHub is its own mark. The bot's head is the event listener: it sees a new trigger and starts the run. Each is also a file, in brand/atlas/icons/.</p>
+      <div class="icons"></div>
+      <h3>The badge</h3>
+      <p>abox's own small mark, a box from its corner: the browser tab's icon, and the sign in the terminal.</p>
+      <div class="badges">
+        <figure><img src="../../marks/badge.svg" alt=""><img class="small" src="../../marks/badge.svg" alt=""></figure>
+      </div>
+    </section>
+
+    <section id="still">
+      <h2>As a still</h2>
+      <p>The same drawings as SVG, for a page with no script.</p>
+      <div class="grid three"></div>
+    </section>
+    <script type="module" src="./gallery.ts"></script>
+  </body>
+</html>

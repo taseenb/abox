@@ -1,0 +1,6 @@
+# as install/help
+# args: --admin-user root --credential github_token=<WORK>/github_token --option github.auth=token --credential provider_deepseek=<WORK>/provider_deepseek
+# exit: 1
+--- stdout
+--- stderr
+abox: the admin account must be a user who can run sudo, not root. Pass --admin-user

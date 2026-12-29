@@ -1,0 +1,124 @@
+{
+  "plan": {
+    "source": "/home/charlie/.abox/config.json",
+    "base_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "valid": true,
+    "problems": [],
+    "deployed": "/etc/abox/config.json",
+    "state": "identical",
+    "diff": [],
+    "repos": {
+      "added": [],
+      "removed": []
+    },
+    "projects": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "harness": {
+      "id": "opencode",
+      "state": "unchanged",
+      "dir": "/etc/abox/opencode",
+      "lines": [],
+      "diff": [],
+      "more": 0,
+      "problems": []
+    },
+    "units": [
+      {
+        "unit": "abox-opencode.service",
+        "action": "none",
+        "why": []
+      },
+      {
+        "unit": "abox-agentd.service",
+        "action": "none",
+        "why": []
+      },
+      {
+        "unit": "abox-web.service",
+        "action": "none",
+        "why": []
+      }
+    ],
+    "extensions": []
+  },
+  "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "consent": {
+    "ok": true,
+    "id": "notes",
+    "version": "0.3.0",
+    "name": "Notes",
+    "description": "A notes service for the agents.",
+    "source": {
+      "kind": "zip",
+      "location": "notes-main.zip"
+    },
+    "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "files": 5,
+    "bytes": 10112,
+    "as_root": {
+      "packages": [],
+      "units": [
+        {
+          "name": "abox-notes.service",
+          "user": "dynamic",
+          "network": true,
+          "docker": false
+        }
+      ],
+      "units_network": true,
+      "hooks": [
+        "up",
+        "down"
+      ],
+      "files": [],
+      "data": [
+        "/var/lib/notes"
+      ],
+      "credentials": []
+    },
+    "agents": {
+      "path": [],
+      "env": [
+        "NOTES_URL=http://127.0.0.1:8700"
+      ],
+      "dirs": [],
+      "prepare": [],
+      "skills": [
+        "notes"
+      ],
+      "units": []
+    },
+    "texts": [
+      {
+        "path": "systemd/abox-notes.service",
+        "kind": "unit",
+        "text": "[Service]\nExecStart=/usr/bin/notes serve\nDynamicUser=yes\n"
+      },
+      {
+        "path": "hooks/up",
+        "kind": "hook",
+        "text": "#!/bin/sh\nset -eu\necho \"\u003cb\u003enotes\u003c/b\u003e: up\"\n"
+      }
+    ],
+    "others": [
+      {
+        "path": "lib/notes.min.js",
+        "bytes": 48400,
+        "text": true,
+        "review": "a line of 48,211 characters"
+      },
+      {
+        "path": "skills/notes/\u003cb\u003eSKILL\u003c/b\u003e.md",
+        "bytes": 1312,
+        "text": true
+      }
+    ],
+    "warnings": [
+      "this box resolves names through 127.0.0.1, on its loopback, which the sandbox closes: the extension's hooks and services with the network resolve no name (only systemd-resolved's 127.0.0.53 and 127.0.0.54 are open)"
+    ]
+  }
+}

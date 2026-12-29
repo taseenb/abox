@@ -1,0 +1,17 @@
+# The dependencies website/package.json may have, one name per line. Nothing of the website ships, and React runs only
+# at the build (the page is prerendered, never hydrated), so every dependency is a build tool and all of them are
+# listed: tests/web-deps.test.sh fails on one that is not, so growth is a reviewed decision (name it here with its
+# reason, run npm audit). The versions are the web UI's (web/package.json).
+# React renders the page to HTML at the build
+react
+react-dom
+# the build: Vite, its React transform, Tailwind 4
+vite
+@vitejs/plugin-react
+tailwindcss
+@tailwindcss/vite
+# the typecheck
+typescript
+@types/react
+@types/react-dom
+@types/node

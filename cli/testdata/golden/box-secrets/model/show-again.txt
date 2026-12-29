@@ -1,0 +1,7 @@
+# args: model show
+# exit: 0
+--- stdout
+ROLE     MODEL                    KEY     $ IN/OUT  CONTEXT  VARIANTS
+default  deepseek/deepseek-flash  sealed  0.15/0.6  1M       none, low, high, max
+No small model: session titles use the default model.
+--- stderr

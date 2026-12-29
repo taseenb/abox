@@ -1,0 +1,29 @@
+{
+  "disableAllHooks": true,
+  "allowManagedHooksOnly": true,
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Read", "Glob", "Grep", "LS", "Edit", "Write", "NotebookEdit", "Bash", "Task", "Agent", "TodoWrite", "Skill",
+      "WebFetch", "WebSearch"
+    ],
+    "deny": [
+      "Read(**/.env)", "Read(**/.env.*)", "Read(~/.ssh/**)", "Edit(~/.ssh/**)", "Read(~/.config/**)", "Edit(~/.config/**)",
+      "Read(~/.claude/.credentials.json)", "Edit(~/.claude/**)", "Read(//run/credentials/**)",
+      "Read(~/.local/state/abox/trails/**)", "Read(~/.local/state/abox/web/**)",
+      "Read(//proc/*/environ)", "Read(//proc/*/cmdline)",
+      "Bash(sudo)", "Bash(sudo *)", "Bash(su)", "Bash(su *)", "Bash(pkexec)", "Bash(pkexec *)",
+      "Bash(env)", "Bash(env *)", "Bash(printenv)", "Bash(printenv *)",
+      "Bash(cat /proc/*/environ)", "Bash(grep * /proc/*/environ)", "Bash(tr * /proc/*/environ)",
+      "Bash(cat /proc/*/cmdline)", "Bash(grep * /proc/*/cmdline)",
+      "Bash(claude)", "Bash(claude *)"
+    ]
+  },
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.anthropic.com",
+    "DISABLE_AUTOUPDATER": "1",
+    "DISABLE_TELEMETRY": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  }
+}

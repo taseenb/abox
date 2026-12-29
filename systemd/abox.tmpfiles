@@ -1,0 +1,10 @@
+# abox's providers' sockets: installed as
+# /usr/lib/tmpfiles.d/abox.conf. Each provided contract's socket unit listens in its folder, /run/abox-svc/NAME/ID.sock;
+# the folder is root's and the contract's group's, which the core's units that read it are in.
+d /run/abox-svc 0755 root root -
+d /run/abox-svc/trigger-1 0750 root abox-trigger-1 -
+d /run/abox-svc/repo-host-1 0750 root abox-repo-host-1 -
+d /run/abox-svc/agent-harness-1 0750 root abox-agent-harness-1 -
+# the core's own contract (run-state@1, agentd's): agentd's socket unit, abox-agentd.socket, listens here as
+# core.sock; the consuming extension's service is in the group.
+d /run/abox-svc/run-state-1 0750 root abox-run-state-1 -

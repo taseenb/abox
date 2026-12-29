@@ -1,0 +1,60 @@
+{
+  "about": "agentd's reload digest: for each input in the order config, capacity, provider-env, providers, its name and \"\\n\", then its byte length in decimal, \"\\n\", its bytes and \"\\n\", or \"-\\n\" for a missing file; digest = \"sha256:\" + lowercase hex of the SHA-256 of all of it. files: each input's text, as UTF-8 bytes (providers: the listing of the providers' sockets, SLUG/ID.sock a line, sorted; none is a missing input); a missing key is a missing file. runner/test/reload.test.ts computes each (ABOX_GOLDEN_UPDATE=1 rewrites the digests); the Go side reads the same file.",
+  "cases": [
+    {
+      "name": "every input",
+      "files": {
+        "config": "{\"schema_version\":3,\"admin_user\":\"admin\",\"repos\":[]}\n",
+        "capacity": "{\"slots\":2,\"computed\":2,\"limited_by\":\"cpu\"}\n",
+        "provider-env": "ZAI_API_KEY\n",
+        "providers": "repo-host-1/github.sock\ntrigger-1/github.sock\n"
+      },
+      "digest": "sha256:c1279c70d90a4bf7b442f52dc3b4a8aaa0e41ebd7720f7f4ff213cafd3fe4745"
+    },
+    {
+      "name": "no file",
+      "files": {},
+      "digest": "sha256:13716a4fc54e94e5a0f1a6467fb821d447e6c5795c8eb0b29add73ab4c47b8ff"
+    },
+    {
+      "name": "empty files",
+      "files": {
+        "config": "",
+        "capacity": "",
+        "provider-env": ""
+      },
+      "digest": "sha256:4d9b622ac9e4173c1269be729aef0ced143b279f5b12c4d6daa3809298902662"
+    },
+    {
+      "name": "missing inputs between present ones",
+      "files": {
+        "config": "{\"schema_version\":3,\"admin_user\":\"admin\",\"repos\":[]}\n",
+        "providers": "repo-host-1/github.sock\n"
+      },
+      "digest": "sha256:00d30f944aa16747d31746f4d6803180356aed26aca5b153c951417e12c741be"
+    },
+    {
+      "name": "the same bytes under another input",
+      "files": {
+        "provider-env": "{\"schema_version\":3,\"admin_user\":\"admin\",\"repos\":[]}\n"
+      },
+      "digest": "sha256:eca12ad5ef0104c52447234230118fa9e5e7d65802c164bf844e20a13d12c0f5"
+    },
+    {
+      "name": "non-ASCII bytes: the length counts bytes, not characters",
+      "files": {
+        "config": "{\"schema_version\":3,\"admin_user\":\"José\",\"repos\":[],\"note\":\"€ 😀\"}\n",
+        "provider-env": "ÄÖ_KEY\nZAI_API_KEY\n"
+      },
+      "digest": "sha256:bbeb72a3764c33f1b9696ad744f8373eb97549002c67eba2384dd330c2b3c9ef"
+    },
+    {
+      "name": "no trailing newline, CRLF and a NUL",
+      "files": {
+        "config": "{\"a\":1}\r\n{\"b\":2}",
+        "capacity": "x\u0000y"
+      },
+      "digest": "sha256:c3fb8efc9367aa8e2c3dcc0f5dd3792b92aff3ec2fc4b883d5e65ef2fa6ec557"
+    }
+  ]
+}

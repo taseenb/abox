@@ -1,0 +1,72 @@
+{
+  "config": {
+    "admin_user": "tester",
+    "extensions": {
+      "github": {
+        "auth": "token"
+      },
+      "hindsight": {},
+      "opencode": {
+        "models": {
+          "default": "deepseek/deepseek-pro",
+          "small": "deepseek/deepseek-flash"
+        }
+      }
+    },
+    "limits": {
+      "max_cost_per_day_usd": 15,
+      "max_cost_per_run_usd": 2,
+      "max_fix_loops": 2
+    },
+    "mentions": {
+      "prefix": "/abox"
+    },
+    "providers": {
+      "deepseek": {
+        "env": [
+          "DEEPSEEK_API_KEY"
+        ],
+        "models": {
+          "flash": {
+            "modelID": "deepseek-flash",
+            "name": "DeepSeek Flash"
+          },
+          "pro": {
+            "modelID": "deepseek-pro",
+            "name": "DeepSeek Pro"
+          }
+        },
+        "settings": {
+          "baseURL": "https://api.deepseek.com"
+        }
+      }
+    },
+    "repos": [
+      {
+        "base": "main",
+        "enabled": true,
+        "setup": [],
+        "slug": "o/r",
+        "test": [],
+        "timeout_min": 60
+      }
+    ],
+    "schema_version": 4
+  },
+  "credentials": [
+    "provider_deepseek"
+  ],
+  "layer_a": {
+    "agents/docs-writer.md": "---\ndescription: writes the docs\nmode: subagent\n---\nYou write docs.\n",
+    "commands/deploy.md": "---\ndescription: deploy the preview\n---\nDeploy $ARGUMENTS\n",
+    "opencode.jsonc": "{\n  // the admin's settings\n  \"mcp\": {\"servers\": {\"files\": {\"type\": \"local\", \"command\": [\"npx\", \"files-mcp\"]}}},\n  \"instructions\": [\"agents/docs-writer.md\", \"https://example.com/style.md\"],\n}\n",
+    "plugins/notify.js": "export default { id: \"notify\", setup: async () => ({}) }\n"
+  },
+  "plugins": [
+    {
+      "dir": "~/.hindsight/coding-agents",
+      "ext": "hindsight",
+      "name": "hindsight-opencode2"
+    }
+  ]
+}

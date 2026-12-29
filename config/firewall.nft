@@ -1,0 +1,56 @@
+# abox's own nftables table: the extensions, the agents and the sessions stay off the local network.
+# abox-firewall.service loads it whole, in one step, and gives $held: the ids of the agents' account, the person's and the
+# service account, with their subordinate ids (/etc/subuid). A bridge named abx-* is an extension's.
+# The doctor counts the rules by their "abox:" comments.
+table inet abox
+delete table inet abox
+define local4 = { 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 255.255.255.255 }
+define local6 = { ::1, fc00::/7, fe80::/10, ff00::/8 }
+table inet abox {
+  # a forged source would make a connection look begun by the local network (:: and fe80::/10 are never routed)
+  chain prerouting {
+    type filter hook prerouting priority filter - 10; policy accept;
+    iifname != "abx-*" accept
+    ip6 saddr { ::, fe80::/10 } accept
+    fib saddr . iif oif missing drop comment "abox: an extension's container sends from its own network's addresses"
+  }
+  chain input {
+    type filter hook input priority filter - 10; policy accept;
+    ip daddr { 127.0.0.53, 127.0.0.54 } meta l4proto { tcp, udp } th dport != 53 reject comment "abox: the stubs answer names only"
+    iifname != "abx-*" accept
+    ct direction reply accept
+    icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } accept
+    reject comment "abox: no extension's container reaches the box"
+  }
+  chain forward {
+    type filter hook forward priority filter - 10; policy accept;
+    iifname != "abx-*" accept
+    ct direction reply accept
+    ct status dnat reject comment "abox: nor a published port of the box"
+    oifname "abx-*" accept
+    ip daddr $local4 reject comment "abox: nor the local network"
+    ip6 daddr $local6 reject comment "abox: nor the local network, IPv6"
+  }
+  # a held account's answers are closed too, so the local network opens no connection to its programs. A name lookup is
+  # open only as a question: an answer to a machine that asks from port 53 is not one
+  chain held {
+    oifname { "lo", "abx-*" } accept
+    ct direction original meta l4proto { tcp, udp } th dport 53 accept
+    ip daddr $local4 reject comment "abox: nor the agents and the sessions"
+    ip6 daddr $local6 reject comment "abox: nor the agents and the sessions, IPv6"
+  }
+  # a program of another account may answer; a held one's may not, and nor may an answer that names no account (the
+  # kernel sends such ones for a busy port)
+  chain pages {
+    meta skuid != $held accept
+    drop comment "abox: nor do the held accounts answer there"
+  }
+  # the kernel's own packets (neighbour discovery) have no account and match only the first rule. Its ports are those
+  # where the web UI opens on a person's computer (cli/internal/box/ports.go). When the box is a VM there, the VM's tool
+  # forwards its ports to the same ones, and a page that is still open must find abox or nobody
+  chain output {
+    type filter hook output priority filter - 10; policy accept;
+    tcp sport 49390-49399 tcp flags & (syn | ack) == (syn | ack) goto pages comment "abox: the web UI's ports on a computer"
+    meta skuid $held goto held comment "abox: the held accounts"
+  }
+}

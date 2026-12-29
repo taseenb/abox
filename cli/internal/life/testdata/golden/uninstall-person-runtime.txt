@@ -1,0 +1,25 @@
+## dry run
+commands:
+printed:
+  would: systemctl stop abox-dev-*
+  would remove: <ROOT>/run/abox/dev-opencode
+  would: rmdir <ROOT>/etc/claude-code
+left:
+  <ROOT>/run/abox/dev-opencode
+  <ROOT>/run/abox/dev-opencode/password
+  <ROOT>/etc/claude-code
+
+## empty mount point
+commands:
+  systemctl stop abox-dev-*
+printed:
+left:
+
+## mount point holding a file
+commands:
+  systemctl stop abox-dev-*
+printed:
+left:
+  <ROOT>/etc/claude-code
+  <ROOT>/etc/claude-code/managed-settings.json
+

@@ -1,0 +1,13 @@
+# as opencode/model-only
+# fixture: render-roles-no-default.json
+# exit: 0
+--- stdout: changed
+-  "model": "vendor/a/b",
+-    "title": {
+-      "model": "vendor/a/b"
+-    },
+-      "model": "vendor/a/b"
+-    },
+-    "reviewer": {
+-      "model": "vendor/a/b"
++      "model": "b/x"

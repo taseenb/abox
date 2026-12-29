@@ -1,0 +1,8 @@
+# as upgrade/help
+# args: upgrade --source <WORK>/release-1
+# exit: 1
+--- stdout
+--- stderr
+abox: <ROOT>/etc/abox/instance.json is not a valid abox/instance@1 manifest (not a JSON object), so the upgrade stopped. Nothing was changed
+--- etc/abox/instance.json
+not json

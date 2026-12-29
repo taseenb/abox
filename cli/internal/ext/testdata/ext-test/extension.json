@@ -1,0 +1,47 @@
+{
+  "id": "ext-test",
+  "version": "1.0.0",
+  "name": "Test extension",
+  "description": "Every section, for the engine's tests (never shipped).",
+  "icon": "icon.png",
+  "notice": "The test service's costs are not included.",
+  "options": {
+    "greeting": { "type": "string", "default": "hello", "description": "A word the rendered file carries." },
+    "level": { "type": "string", "enum": ["low", "high"], "default": "low", "description": "One of two." },
+    "verbose": { "type": "boolean", "default": false, "description": "A flag." },
+    "ports": {
+      "type": "object",
+      "description": "Two ports.",
+      "properties": {
+        "api": { "type": "number", "default": 18888, "description": "The API's." },
+        "ui": { "type": "number", "default": 19999, "description": "The UI's." }
+      }
+    }
+  },
+  "packages": { "apt": ["ext-test-pkg"] },
+  "files": [
+    { "source": "files/conf.tmpl", "target": "/etc/abox/ext/ext-test/ext-test.conf", "mode": "0644", "render": true },
+    { "source": "files/agent.json", "target": "~/.config/ext-test/agent.json", "mode": "0600" }
+  ],
+  "credentials": {
+    "ext_test_secret": { "generate": "hex32" },
+    "ext_test_db": { "generate": "hex32", "keep_with_data": true }
+  },
+  "services": {
+    "ext-test": { "run": ["/bin/true"], "type": "oneshot" },
+    "worker": { "run": ["/bin/true"], "type": "oneshot" },
+    "agent": { "run": ["/bin/sleep", "infinity"], "as": "agents" },
+    "echo": { "run": ["/bin/sleep", "infinity"], "env": { "ECHO_SOCKET": "{{provides.trigger@1}}" } }
+  },
+  "provides": { "trigger@1": { "service": "echo" } },
+  "checks": [{ "command": ["{{ext.dir}}/hooks/check", "{{options.greeting}}", "{{agents.home}}"], "timeout": 5 }],
+  "data": { "dirs": ["/var/lib/ext-test"], "backup": "hooks/backup", "restore": "hooks/restore" },
+  "agents": {
+    "path": ["/opt/abox/tools/ext-test"],
+    "env": { "EXT_TEST_HOME": "{{agents.home}}/.config/ext-test", "EXT_TEST_LEVEL": "{{options.level}}" },
+    "dirs": [".config/ext-test"]
+  },
+  "repo": {
+    "prepare": ["ext-test prepare"]
+  }
+}

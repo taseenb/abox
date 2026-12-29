@@ -1,0 +1,25 @@
+### Providing __CONTRACT__: a repo host
+
+- **`extension.json`**: `provides.__CONTRACT__` names the service that serves it, `host`; the apply
+  waits for its `GET /health` after it starts the units, and `sudo abox doctor` asks it. Providing `__CONTRACT__`
+  is `elevated` (a repo host holds code-host credentials: the consent says so). A box has one repo host: where GitHub's
+  is there too, `ext add` refuses yours (remove github first).
+- **`services/host.ts`** listens on the socket systemd hands it (named `__SLUG__`: on a box,
+  `/run/abox-svc/__SLUG__/__ID__.sock`, root's and the group `abox-__SLUG__`'s, which agentd is in), else on `{{provides.__CONTRACT__}}`,
+  its first argument (`/run/__ID__/contracts/__SLUG__.sock`), through `contracts/lib/listen.ts`. It is a stub: the repositories it knows are `/var/lib/__ID__/repos.json`, its
+  second argument, `{"OWNER/NAME": {"default_branch": "main", "private": false, "files": {"README.md": "…"}}}` (a
+  repository's root files: none, an empty repository), and it keeps the changes the core opens in
+  `/var/lib/__ID__/changes.json`. `/var/lib/__ID__` is the service's state folder (`data.dirs` holds it: abox gives an
+  own service `StateDirectory=`, which systemd keeps at `/var/lib/private/__ID__`, `/var/lib/__ID__` its link); write
+  `repos.json` there as root.
+- **A real host serves git over HTTPS.** agentd clones, fetches and pushes a repository from the `remote` its host
+  answers, an `https://` URL with no user or password in it (it refuses anything else), and asks a `credential` before
+  each git operation. The stub answers the option `remote_base` (its third argument; `--set remote_base=URL`, by
+  default `https://git.example.com/`) with `SLUG.git` after it, and no credential: an empty user and the password
+  `none`, which a git server that asks for none never reads. Yours answers its code host's clone URL and a short-lived
+  token for the one operation (`expires_at` when it stops working), opens a pull request from the pushed branch
+  (`draft`), says its state (`change`: merged or closed ends the agent's work on it), its diff and its review feedback; a host that reaches the network declares `services.host.network`. Each operation is in
+  `/opt/abox/contracts/__CONTRACT__/README.md` on a box.
+- **`test/host.test.ts`** runs `contracts/__CONTRACT__/check.ts` against it on a socket of this machine. On a box you can
+  wipe, as root (it opens a draft change from the branch `abox-check`):
+  `sudo /opt/abox/node/current/bin/node /opt/abox/contracts/__CONTRACT__/check.ts /run/abox-svc/__SLUG__/__ID__.sock SLUG`.

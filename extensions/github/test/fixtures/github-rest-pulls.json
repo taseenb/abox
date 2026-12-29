@@ -1,0 +1,7 @@
+[
+{"number":22,"html_url":"https://github.com/acme/widgets/pull/22","state":"closed","draft":false,"merged_at":"2026-01-05T17:30:00Z","updated_at":"2026-01-05T17:30:00Z","head":{"ref":"feature/change-12","repo":{"full_name":"acme/widgets"}},"base":{"ref":"main","repo":{"full_name":"acme/widgets"}}},
+{"number":21,"html_url":"https://github.com/acme/widgets/pull/21","state":"closed","draft":false,"merged_at":"2026-01-05T08:15:00Z","updated_at":"2026-01-05T08:15:00Z","head":{"ref":"feature/change-11","repo":{"full_name":"acme/widgets"}},"base":{"ref":"main","repo":{"full_name":"acme/widgets"}}},
+{"number":20,"html_url":"https://github.com/acme/widgets/pull/20","state":"closed","draft":false,"merged_at":"2026-01-05T06:08:00Z","updated_at":"2026-01-05T06:08:00Z","head":{"ref":"feature/change-10","repo":{"full_name":"acme/widgets"}},"base":{"ref":"main","repo":{"full_name":"acme/widgets"}}},
+{"number":18,"html_url":"https://github.com/acme/widgets/pull/18","state":"closed","draft":false,"merged_at":"2026-01-04T07:45:00Z","updated_at":"2026-01-04T07:45:00Z","head":{"ref":"feature/change-8","repo":{"full_name":"acme/widgets"}},"base":{"ref":"main","repo":{"full_name":"acme/widgets"}}},
+{"number":17,"html_url":"https://github.com/acme/widgets/pull/17","state":"closed","draft":false,"merged_at":"2026-01-04T04:10:00Z","updated_at":"2026-01-04T04:10:00Z","head":{"ref":"feature/change-7","repo":{"full_name":"acme/widgets"}},"base":{"ref":"main","repo":{"full_name":"acme/widgets"}}}
+]

@@ -1,0 +1,5 @@
+# args: CREDENTIALS_DIRECTORY=<CREDS> cred-probe llm --credential provider_deepseek --base-url https://api.deepseek.com --model deepseek-max
+# exit: 1
+--- stdout
+llm: model deepseek-max is not listed by the provider
+--- stderr

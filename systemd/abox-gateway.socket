@@ -1,0 +1,18 @@
+[Unit]
+Description=abox git gateway (the gateway's port)
+Documentation=file://__ABOX_TREE__/README.md
+
+# systemd, as root, holds the git gateway's loopback port and hands it to abox-gateway.service as fd 3, so the port is
+# never free for an agent to take while the gateway restarts or is down. The gateway checks the socket is on
+# 127.0.0.1:49383 before it serves, and never binds the port itself. A connection while the gateway is stopped starts it.
+[Socket]
+ListenStream=127.0.0.1:49383
+Service=abox-gateway.service
+Accept=no
+NoDelay=true
+# The same network fence as the web's port: nothing but this machine.
+IPAddressDeny=any
+IPAddressAllow=127.0.0.0/8 ::1
+
+[Install]
+WantedBy=sockets.target

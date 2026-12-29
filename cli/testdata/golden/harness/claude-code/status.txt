@@ -1,0 +1,23 @@
+# args: status
+# exit: 0
+--- stdout
+BOX  box1 (this machine) · abox <VERSION>
+  Harness     Claude · signed in (subscription)
+  Agents      ● no status yet
+  Spend       unlimited · the harness reports no cost on a sign-in
+  Models      default   anthropic/claude-sonnet-5-5
+              small     = default
+              abox      = default
+              triage    = default
+              lead      = default
+              builder   = default
+              reviewer  = default
+              explorer  = default
+  Extensions  Claude · GitHub
+  Config      ~/.abox/config.json (valid)
+
+More detail: sudo abox status -v · checks: sudo abox doctor
+--- stderr
+--- calls
+systemctl show -p ActiveState -p UnitFileState abox-claude-code.service abox-agentd.service abox-web.service
+systemctl show -p ActiveState -p UnitFileState abox-claude-code.service abox-claude-code-agent-harness-1.socket

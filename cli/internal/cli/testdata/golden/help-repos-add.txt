@@ -1,0 +1,17 @@
+usage: abox repos add [options] SLUG
+
+add a repository
+
+The repository must exist.
+It is cloned on the next apply.
+
+examples:
+  abox repos add owner/repo
+  abox -b prod repos add owner/repo --base dev
+
+options:
+  --base BRANCH  the base branch BRANCH (default main)
+  --json         print JSON
+  -n int         a number
+  -v, --verbose  print more detail (files, checks, restarts)
+  -h, --help     show this help

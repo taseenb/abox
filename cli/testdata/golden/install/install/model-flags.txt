@@ -1,0 +1,29 @@
+# as install/fresh
+# args: --admin-user tester --credential github_token=<WORK>/github_token --option github.auth=token --credential provider_deepseek=<WORK>/provider_deepseek --model deepseek/deepseek-flash --small-model deepseek/deepseek-flash
+# exit: 0
+--- stdout
+✓ Preflight · 12 ok, 7 to do
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models · deepseek/deepseek-flash
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 7 warnings. See them with sudo abox doctor
+abox <VERSION> is installed in <ROOT>/opt/abox and runs as the service account abox. Open the web UI with sudo abox web.
+No harness was chosen, so the install added OpenCode. Add another with sudo abox ext add claude-code
+The box is on standby until you add a repository. Run sudo abox repos add, then sudo abox standby off
+log: <ROOT>/var/log/abox/install-<STAMP>.log
+--- stderr
+abox: warning: deepseek/deepseek-flash has no price; its cost counts as $0 and the cost limits do not apply.
+abox: warning: deepseek/deepseek-flash has no price; its cost counts as $0 and the cost limits do not apply.
+--- var/log/abox/install-<STAMP>.log: changed
+-   default model: deepseek/deepseek-flash (seeded)
++   default model deepseek/deepseek-flash: no price
++abox: warning: deepseek/deepseek-flash has no price; its cost counts as $0 and the cost limits do not apply.
++   small model deepseek/deepseek-flash: no price
++abox: warning: deepseek/deepseek-flash has no price; its cost counts as $0 and the cost limits do not apply.

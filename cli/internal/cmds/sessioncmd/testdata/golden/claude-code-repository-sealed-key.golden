@@ -1,0 +1,95 @@
+# the verb's result: <nil>
+
+## command 1
+getent
+  passwd
+  abox-web
+unit environment (sorted):
+process environment (sorted):
+
+## command 2
+getent
+  group
+  abox-web
+unit environment (sorted):
+process environment (sorted):
+
+## command 3
+systemd-run
+  --unit=abox-dev-session-claude-code-<SUFFIX>.service
+  --pty
+  --quiet
+  --collect
+  --uid=abox-dev
+  --gid=abox-dev
+  --working-directory=<ROOT>/home/abox-dev/work/acme__docs
+  -p ProtectSystem=strict
+  -p ProtectHome=read-only
+  -p ReadWritePaths=<ROOT>/home/abox-dev
+  -p InaccessiblePaths=-/home/abox-agent
+  -p InaccessiblePaths=-/home/abox
+  -p NoNewPrivileges=yes
+  -p PrivateTmp=yes
+  -p PrivateDevices=yes
+  -p ProtectKernelTunables=yes
+  -p ProtectKernelModules=yes
+  -p ProtectControlGroups=yes
+  -p ProtectProc=invisible
+  -p RestrictSUIDSGID=yes
+  -p RestrictRealtime=yes
+  -p LockPersonality=yes
+  -p RestrictNamespaces=yes
+  -p SystemCallArchitectures=native
+  -p CapabilityBoundingSet=
+  -p AmbientCapabilities=
+  -p RemoveIPC=yes
+  -p RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+  -p TemporaryFileSystem=<ROOT>/run/credentials:ro
+  -p BindReadOnlyPaths=-<ROOT>/run/credentials/abox-dev-session-claude-code-<SUFFIX>.service
+  -p ExecStopPost=+/bin/rm -f <ROOT>/run/abox-sessions/abox-dev-session-claude-code-<SUFFIX>.service.json
+  -p BindReadOnlyPaths=<ROOT>/etc/abox/claude-code/session:/etc/claude-code
+  -p LoadCredentialEncrypted=provider_anthropic:<ROOT>/etc/credstore.encrypted/abox-provider-anthropic.cred
+  -E HOME=<ROOT>/home/abox-dev
+  -E USER=abox-dev
+  -E PATH=/usr/bin:/bin
+  -E ABOX_EXAMPLE=on
+  -E ABOX_TREE=<ROOT>/opt/abox
+  -E TERM=xterm-256color
+  -E LANG=C.UTF-8
+  --
+  <ROOT>/opt/abox/extensions/claude-code/bin/claude-tui-wrapper
+  -c
+unit environment (sorted):
+  ABOX_EXAMPLE=on
+  ABOX_TREE=<ROOT>/opt/abox
+  HOME=<ROOT>/home/abox-dev
+  LANG=C.UTF-8
+  PATH=/usr/bin:/bin
+  TERM=xterm-256color
+  USER=abox-dev
+process environment (sorted):
+
+## command 4
+id
+  -un
+unit environment (sorted):
+process environment (sorted):
+
+## the port check (dial)
+  (none)
+
+## the port check (owners)
+  (none)
+
+## the server's stats requests
+  (none)
+
+## the server's warnings
+  (none)
+
+## the files
+  -rw------- <ROOT>/home/abox-dev/.claude.json "{\"projects\":{\"<ROOT>/home/abox-dev/work/acme__docs\":{\"lastCost\":2.5}}}"
+
+## printed
+  This session cost $2.50.
+  Continue with abox claude acme/docs -c

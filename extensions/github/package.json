@@ -1,0 +1,6 @@
+{
+  "name": "github",
+  "private": true,
+  "type": "module",
+  "description": "GitHub's trigger@1 and repo-host@1 (src/, lib/) are ES modules, run by the box's Node as they are (its own type stripping); runner/tsconfig.json checks them with the runner. The box never runs npm."
+}

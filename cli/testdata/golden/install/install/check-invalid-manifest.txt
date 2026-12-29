@@ -1,0 +1,31 @@
+# as install/fresh
+# args: --admin-user tester --check
+# exit: 1
+--- stdout
+  [ok]   privileges — root
+  [ok]   admin account — tester, home <ROOT>/home/tester
+  [ok]   distribution — debian 12
+  [ok]   architecture — <UNAME>
+  [ok]   abox binary — <REPO>/dist/abox-testhooks_<VERSION>_linux_<ARCH>
+  [ok]   systemd — systemd 255 (255.4-1ubuntu8)
+  [ok]   apt — apt-get present
+  [ok]   commands — host and credential tools present
+  [ok]   runtime tools — curl, git, rsync and nftables already present
+  [ok]   firewall — the kernel has nf_tables
+  [ok]   OpenCode — v2.4.1 in <ROOT>/opt/abox/opencode
+  [fail] instance manifest — <ROOT>/etc/abox/instance.json is not a valid abox/instance@1 file
+  [plan] service account — will create abox-2 with marker abox-service-account
+  [plan] agents account — will create abox-2-agent with marker abox-agent-account
+  [plan] dev account — will create abox-2-dev with marker abox-dev-account
+  [plan] web account — will create abox-2-web with marker abox-web-account
+  [ok]   deployed config — <ROOT>/etc/abox/config.json
+  [ok]   disk space — <DISK>
+  [ok]   code-host login — no code-host login in the service account's home
+
+preflight: 14 ok, 4 planned, 0 warning(s), 1 failure(s)
+--- stderr
+abox: the preflight failed. Fix the failures above and run the install again
+--- calls
+systemctl --version
+--- etc/abox/instance.json
+{"schema":"something/else"}

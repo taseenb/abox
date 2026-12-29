@@ -1,0 +1,8 @@
+{
+  "id": "ext-dep",
+  "version": "0.1.0",
+  "name": "Dependent test extension",
+  "description": "Requires ext-test, for the order and removal tests (never shipped).",
+  "icon": "icon.png",
+  "requires": ["ext-test"]
+}

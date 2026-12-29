@@ -1,0 +1,6 @@
+# args: model set deepseek/deepseek-flash
+# exit: 2
+--- stdout
+--- stderr
+abox: model set needs default, small or abox and a model, such as sudo abox model set default PROVIDER/MODEL
+usage: abox model set [options] [default|small|abox] [PROVIDER/MODEL[#VARIANT]]

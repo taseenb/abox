@@ -1,0 +1,42 @@
+{
+  "name": "memory@1",
+  "summary": "The agents' long-term memory: recall, retain and reflect over memory banks (Hindsight's HTTP API)",
+  "binding": "single",
+  "transport": "url",
+  "revision": 1,
+  "operations": {
+    "health": [["GET", "/health"]],
+    "recall": [
+      ["POST", "/v1/default/banks/*/memories/recall"],
+      ["GET", "/v1/default/banks/*/documents"],
+      ["GET", "/v1/default/banks/*/knowledge-base/tree"],
+      ["GET", "/v1/default/banks/*/knowledge-base/pages/*"],
+      ["GET", "/v1/default/banks/*/knowledge-base/search"],
+      ["GET", "/v1/default/banks/*/pages/tree"],
+      ["GET", "/v1/default/banks/*/pages/search"],
+      ["GET", "/v1/default/banks/*/pages/*"]
+    ],
+    "retain": [
+      ["POST", "/v1/default/banks/*/memories"],
+      ["GET", "/v1/default/banks/*/operations"],
+      ["GET", "/v1/default/banks/*/operations/*"]
+    ],
+    "reflect": [["POST", "/v1/default/banks/*/reflect"]],
+    "banks": [
+      ["GET", "/version"],
+      ["GET", "/v1/version"],
+      ["GET", "/v1/default/banks/*/config"],
+      ["POST", "/v1/default/banks/*/import"],
+      ["POST", "/v1/default/banks/*/knowledge-base/folders"],
+      ["POST", "/v1/default/banks/*/knowledge-base/pages"],
+      ["PATCH", "/v1/default/banks/*/knowledge-base/nodes/*"],
+      ["POST", "/v1/default/banks/*/pages/folders"],
+      ["POST", "/v1/default/banks/*/pages"],
+      ["PATCH", "/v1/default/banks/*/pages/nodes/*"]
+    ]
+  },
+  "optional": [],
+  "risk": {
+    "provide": { "level": "low", "text": "serves memory@1, the agents' long-term memory" }
+  }
+}

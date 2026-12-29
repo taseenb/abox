@@ -1,0 +1,6 @@
+{"ts":"2020-11-01T10:00:00.000Z","run_id":"s1","source":"github","thread":"o/a#1","repo":"o/a","stage":"run_started","thread_url":"https://github.com/o/a/issues/1"}
+{"ts":"2020-11-01T10:01:00.000Z","run_id":"s1","source":"github","thread":"o/a#1","repo":"o/a","stage":"run_finished","verdict":"delivered","sessions":["x",7,null,{"model":5},{"model":"o/m"}]}
+{"ts":"2020-11-01T11:00:00.000Z","run_id":"s2","source":"github","thread":"o/b#2","repo":"o/b","stage":"run_started","thread_url":"https://github.com/o/b/issues/2"}
+{"ts":"2020-11-01T11:01:00.000Z","run_id":"s2","source":"github","thread":"o/b#2","repo":"o/b","stage":"run_finished","verdict":"delivered","sessions":{"a":{"model":"p/q"}}}
+{"ts":"2020-11-01T12:00:00.000Z","run_id":"s3","source":"github","thread":"o/c#3","repo":"o/c","stage":"run_started","thread_url":"https://github.com/o/c/issues/3"}
+{"ts":"2020-11-01T12:01:00.000Z","run_id":"s3","source":"github","thread":"o/c#3","repo":"o/c","stage":"run_finished","verdict":"delivered","sessions":"none"}

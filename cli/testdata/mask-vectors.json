@@ -1,0 +1,925 @@
+{
+ "about": "Shared vectors of the journal's pattern masking: runner/src/mask.ts maskText(text, []) (the reference) and cli/internal/mask Text (Go) must give `out` for each text, its `in` parts joined (no whole token-shaped string sits in this file; none is a real credential). Generated once from mask.ts; a case added later is added with mask.ts's answer.",
+ "vectors": [
+  {
+   "name": "plain text with a tab and a newline",
+   "in": [
+    "line one\n\tline two"
+   ],
+   "out": "line one\n\tline two"
+  },
+  {
+   "name": "a commit SHA",
+   "in": [
+    "commit 2b5ea42bd54aa500fdd9f5c2b1ade43520a87356"
+   ],
+   "out": "commit 2b5ea42bd54aa500fdd9f5c2b1ade43520a87356"
+  },
+  {
+   "name": "three upper-case assignments are a dotenv block, whatever their names",
+   "in": [
+    "PATH=/usr/bin:/bin\nNAME=value\nLANG=en_US.UTF-8"
+   ],
+   "out": "PATH=[MASKED]\nNAME=[MASKED]\nLANG=[MASKED]"
+  },
+  {
+   "name": "near misses: one plain assignment",
+   "in": [
+    "PATH=/usr/bin:/bin and LANG=en_US.UTF-8"
+   ],
+   "out": "PATH=/usr/bin:/bin and LANG=en_US.UTF-8"
+  },
+  {
+   "name": "near misses: YAML and prose",
+   "in": [
+    "host: db.test\nthe key to this is a short test\nrotate your token regularly\nsee password policy: it is in the wiki"
+   ],
+   "out": "host: db.test\nthe key to this is a short test\nrotate your token regularly\nsee password policy: it is in the wiki"
+  },
+  {
+   "name": "near miss: JSON without a sensitive key",
+   "in": [
+    "{\"name\":\"x\",\"count\":3}"
+   ],
+   "out": "{\"name\":\"x\",\"count\":3}"
+  },
+  {
+   "name": "names that only look like secret names",
+   "in": [
+    "tests passed=12\nbypass=on\nauthor: bob\nsudo -u abox ls\ngit push -u origin main\ncompass=north\nauthority=local"
+   ],
+   "out": "tests passed=12\nbypass=on\nauthor: bob\nsudo -u abox ls\ngit push -u origin main\ncompass=north\nauthority=local"
+  },
+  {
+   "name": "a repository name is not a key",
+   "in": [
+    "repo o/task-manager-frontend-extra"
+   ],
+   "out": "repo o/task-manager-frontend-extra"
+  },
+  {
+   "name": "the known key patterns",
+   "in": [
+    "a gh",
+    "p_abcdefghijklmnopqrstuvwx b s",
+    "k-abcdefghijklmnopq c AK",
+    "IAABCDEFGHIJKLMNOP"
+   ],
+   "out": "a [MASKED] b [MASKED] c [MASKED]"
+  },
+  {
+   "name": "a fine-grained GitHub token",
+   "in": [
+    "x github",
+    "_pat_",
+    "11ABCDEFG0123456789_abcdefghij y"
+   ],
+   "out": "x [MASKED] y"
+  },
+  {
+   "name": "a Slack token",
+   "in": [
+    "slack xo",
+    "xb-1234567890-abcdefABCDEF end"
+   ],
+   "out": "slack [MASKED] end"
+  },
+  {
+   "name": "a Google API key",
+   "in": [
+    "g AI",
+    "za",
+    "SyA-0123456789abcdefghijklmnopqrstuv end"
+   ],
+   "out": "g [MASKED]v end"
+  },
+  {
+   "name": "a stateless installation token",
+   "in": [
+    "GH_TOKEN=ghs",
+    "_1234567_",
+    "eyJhbGciOiJSUzI1NiJ9.",
+    "eyJhcHBfaWQiOjEyMzQ1Njd9.",
+    "c2lnbmF0dXJlLXNpZ25hdHVyZQ and then"
+   ],
+   "out": "GH_TOKEN=[MASKED] and then"
+  },
+  {
+   "name": "an sk- key with a word boundary",
+   "in": [
+    "key s",
+    "k-abcdefghijklmnopq here"
+   ],
+   "out": "key [MASKED] here"
+  },
+  {
+   "name": "an sk- key after an equals sign",
+   "in": [
+    "OPENAI=s",
+    "k-abcdefghijklmnopq"
+   ],
+   "out": "OPENAI=[MASKED]"
+  },
+  {
+   "name": "an sk- key after a digit is part of a word",
+   "in": [
+    "x9s",
+    "k-abcdefghijklmnopq"
+   ],
+   "out": "x9sk-abcdefghijklmnopq"
+  },
+  {
+   "name": "an exported assignment",
+   "in": [
+    "export GITHUB_TOKEN=abc123"
+   ],
+   "out": "export GITHUB_TOKEN=[MASKED]"
+  },
+  {
+   "name": "a password assignment",
+   "in": [
+    "DB_PASSWORD=hunter2"
+   ],
+   "out": "DB_PASSWORD=[MASKED]"
+  },
+  {
+   "name": "passwd with text after",
+   "in": [
+    "passwd=x y"
+   ],
+   "out": "passwd=[MASKED] y"
+  },
+  {
+   "name": "every sensitive word, in any case",
+   "in": [
+    "API_KEY=v4lu3 apikey=v4lu3 AUTH_TOKEN=v4lu3 client_secret=v4lu3 DB_PASSWD=v4lu3 AWS_CREDENTIALS=v4lu3 PRIVATE_KEY=v4lu3 ApiKey=v4lu3"
+   ],
+   "out": "API_KEY=[MASKED] apikey=[MASKED] AUTH_TOKEN=[MASKED] client_secret=[MASKED] DB_PASSWD=[MASKED] AWS_CREDENTIALS=[MASKED] PRIVATE_KEY=[MASKED] ApiKey=[MASKED]"
+  },
+  {
+   "name": "an assignment in a command",
+   "in": [
+    "GH_TOKEN=abc123 gh pr list --limit 5"
+   ],
+   "out": "GH_TOKEN=[MASKED] gh pr list --limit 5"
+  },
+  {
+   "name": "a double-quoted value with escapes",
+   "in": [
+    "SECRET=\"a b \\\"c\\\" d\" next"
+   ],
+   "out": "SECRET=[MASKED] next"
+  },
+  {
+   "name": "a single-quoted value",
+   "in": [
+    "SECRET='a b c' next"
+   ],
+   "out": "SECRET=[MASKED] next"
+  },
+  {
+   "name": "an assignment with blanks around =",
+   "in": [
+    "password = S3CRETvalue tail"
+   ],
+   "out": "password = [MASKED] tail"
+  },
+  {
+   "name": "a long name ending in TOKEN",
+   "in": [
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA_TOKEN=abc123"
+   ],
+   "out": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA_TOKEN=[MASKED]"
+  },
+  {
+   "name": "MAX_TOKENS is masked by design",
+   "in": [
+    "MAX_TOKENS=4096 and max_tokens: 4096"
+   ],
+   "out": "MAX_TOKENS=[MASKED] and max_tokens: [MASKED]"
+  },
+  {
+   "name": "a sensitive assignment inside a value",
+   "in": [
+    "curl -d \"user=bob&password=S3CRETvalue\" https://x"
+   ],
+   "out": "curl -d \"user=bob&password=[MASKED] https://x"
+  },
+  {
+   "name": "a query string",
+   "in": [
+    "curl \"https://api/x?format=json&api_key=S3CRETvalue\""
+   ],
+   "out": "curl \"https://api/x?format=json&api_key=[MASKED]"
+  },
+  {
+   "name": "a connection string",
+   "in": [
+    "Server=db;Database=x;Password=S3CRETvalue;"
+   ],
+   "out": "Server=db;Database=x;Password=[MASKED]"
+  },
+  {
+   "name": "a call with a keyword argument",
+   "in": [
+    "client = Client(api_key=\"S3CRETvalue\")"
+   ],
+   "out": "client = Client(api_key=[MASKED])"
+  },
+  {
+   "name": "assignments after a comma",
+   "in": [
+    "FOO=1 BAR=2,token=S3CRETvalue"
+   ],
+   "out": "FOO=1 BAR=2,token=[MASKED]"
+  },
+  {
+   "name": "what is around a nested one is kept",
+   "in": [
+    "user=bob&password=S3CRET"
+   ],
+   "out": "user=bob&password=[MASKED]"
+  },
+  {
+   "name": "a name with a sensitive word inside it, or a dotted one",
+   "in": [
+    "xpassword=S3CRETvalue and a.password=S3CRETvalue"
+   ],
+   "out": "xpassword=[MASKED] and a.password=[MASKED]"
+  },
+  {
+   "name": "a name after a digit is not a head",
+   "in": [
+    "9token=abc and 9token: abc"
+   ],
+   "out": "9token=abc and 9token: abc"
+  },
+  {
+   "name": "a name after an at sign is a head",
+   "in": [
+    "me@token=abc"
+   ],
+   "out": "me@token=[MASKED]"
+  },
+  {
+   "name": "mismatched quotes around a key",
+   "in": [
+    "x \"token': 'abc' y"
+   ],
+   "out": "x \"token': 'abc' y"
+  },
+  {
+   "name": "mismatched quotes around a header",
+   "in": [
+    "curl -H \"X-Api-Key: abc123' x"
+   ],
+   "out": "curl -H \"X-Api-Key: abc123' x"
+  },
+  {
+   "name": "more names: DB_PASS, passphrase, pwd, AUTH, sessionid",
+   "in": [
+    "DB_PASS=S3CRETvalue SSH_PASSPHRASE=S3CRETvalue pwd=S3CRETvalue AUTH=S3CRETvalue sessionid=S3CRETvalue"
+   ],
+   "out": "DB_PASS=[MASKED] SSH_PASSPHRASE=[MASKED] pwd=[MASKED] AUTH=[MASKED] sessionid=[MASKED]"
+  },
+  {
+   "name": "a flag with =",
+   "in": [
+    "tool --password=abc123 --verbose"
+   ],
+   "out": "tool --password=[MASKED] --verbose"
+  },
+  {
+   "name": "a flag with a space",
+   "in": [
+    "tool --api-key abc123 --verbose"
+   ],
+   "out": "tool --api-key [MASKED] --verbose"
+  },
+  {
+   "name": "a flag followed by another flag",
+   "in": [
+    "tool --api-key --verbose"
+   ],
+   "out": "tool --api-key --verbose"
+  },
+  {
+   "name": "a flag followed by two blanks and a flag",
+   "in": [
+    "tool --api-key  -x"
+   ],
+   "out": "tool --api-key  -x"
+  },
+  {
+   "name": "a passphrase flag",
+   "in": [
+    "--passphrase S3CRETvalue"
+   ],
+   "out": "--passphrase [MASKED]"
+  },
+  {
+   "name": "a flag glued to a word",
+   "in": [
+    "x--token abc123"
+   ],
+   "out": "x--token abc123"
+  },
+  {
+   "name": "curl's short user option, with a colon",
+   "in": [
+    "curl -",
+    "u admin:S3CRETvalue https://x"
+   ],
+   "out": "curl -u [MASKED] https://x"
+  },
+  {
+   "name": "curl's long user option, with a colon",
+   "in": [
+    "curl --",
+    "user admin:S3CRETvalue https://x"
+   ],
+   "out": "curl --user [MASKED] https://x"
+  },
+  {
+   "name": "--proxy-user with a colon",
+   "in": [
+    "tool --proxy-user me:S3CRETvalue next"
+   ],
+   "out": "tool --proxy-user [MASKED] next"
+  },
+  {
+   "name": "-u followed by a flag",
+   "in": [
+    "curl -u  -x:y"
+   ],
+   "out": "curl -u  -x:y"
+  },
+  {
+   "name": "a YAML block",
+   "in": [
+    "db:\n  password: hunter2\n  host: db.test"
+   ],
+   "out": "db:\n  password: [MASKED]\n  host: db.test"
+  },
+  {
+   "name": "a YAML list item",
+   "in": [
+    "- token: abc123"
+   ],
+   "out": "- token: [MASKED]"
+  },
+  {
+   "name": "JSON entries",
+   "in": [
+    "{\"api_key\":\"abc123\",\"name\":\"x\",\"n\":1}"
+   ],
+   "out": "{\"api_key\":\"[MASKED]\",\"name\":\"x\",\"n\":1}"
+  },
+  {
+   "name": "a dict with single quotes",
+   "in": [
+    "{'password': 'abc 123', 'ok': true}"
+   ],
+   "out": "{'password': '[MASKED]', 'ok': true}"
+  },
+  {
+   "name": "a number under a sensitive key",
+   "in": [
+    "{\"secret\": 12345}"
+   ],
+   "out": "{\"secret\": [MASKED]}"
+  },
+  {
+   "name": "an object under a sensitive key",
+   "in": [
+    "{\"credentials\": {\"user\":\"u\",\"pass\":\"S3CRETvalue\"}}"
+   ],
+   "out": "{\"credentials\": [MASKED]}"
+  },
+  {
+   "name": "a list under a sensitive key",
+   "in": [
+    "{\"api_keys\": [\"a1\",\"b2\",\"c3\"]}"
+   ],
+   "out": "{\"api_keys\": [MASKED]}"
+  },
+  {
+   "name": "a sensitive key in a nested object",
+   "in": [
+    "{\"db\": {\"password\":\"S3CRETvalue\"}}"
+   ],
+   "out": "{\"db\": {\"password\":\"[MASKED]\"}}"
+  },
+  {
+   "name": "a sensitive key after a plain one",
+   "in": [
+    "{\"name\": \"x\", \"token\": \"S3CRETvalue\"}"
+   ],
+   "out": "{\"name\": \"x\", \"token\": \"[MASKED]\"}"
+  },
+  {
+   "name": "a long list under a sensitive key (over 1000 characters)",
+   "in": [
+    "{\"api_keys\": [a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,\"z\"]}"
+   ],
+   "out": "{\"api_keys\": [MASKED]}"
+  },
+  {
+   "name": "a list longer than 2000 characters",
+   "in": [
+    "{\"api_keys\": [a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,\"z\"]}"
+   ],
+   "out": "{\"api_keys\": [MASKED],a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,\"z\"]}"
+  },
+  {
+   "name": "a list of 1000 astral characters is within the bound",
+   "in": [
+    "{\"api_keys\": [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀]}"
+   ],
+   "out": "{\"api_keys\": [MASKED]}"
+  },
+  {
+   "name": "a list of 1001 astral characters is within the bound too: it counts code points",
+   "in": [
+    "{\"api_keys\": [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀]}"
+   ],
+   "out": "{\"api_keys\": [MASKED]}"
+  },
+  {
+   "name": "a JavaScript object",
+   "in": [
+    "{ password: 'S3CRETvalue', user: 'bob' }"
+   ],
+   "out": "{ password: '[MASKED]', user: 'bob' }"
+  },
+  {
+   "name": "a log line with a token",
+   "in": [
+    "login failed, token: S3CRETvalue next"
+   ],
+   "out": "login failed, token: [MASKED] next"
+  },
+  {
+   "name": "a colon value stops at a semicolon",
+   "in": [
+    "password: abc;def rest"
+   ],
+   "out": "password: [MASKED]"
+  },
+  {
+   "name": "a dotted name before a colon is not a head",
+   "in": [
+    "see x.token: abc here"
+   ],
+   "out": "see x.token: abc here"
+  },
+  {
+   "name": "a colon with nothing after it",
+   "in": [
+    "token:\nnext"
+   ],
+   "out": "token:\nnext"
+  },
+  {
+   "name": "a dotenv block",
+   "in": [
+    "NODE_ENV=production\nPORT=8080\nexport DATABASE_URL=postgres://db/app\nDEBUG=1"
+   ],
+   "out": "NODE_ENV=[MASKED]\nPORT=[MASKED]\nexport DATABASE_URL=[MASKED]\nDEBUG=[MASKED]"
+  },
+  {
+   "name": "two dotenv lines are not a block",
+   "in": [
+    "NODE_ENV=production\nPORT=8080"
+   ],
+   "out": "NODE_ENV=production\nPORT=8080"
+  },
+  {
+   "name": "lower-case assignments are not a block",
+   "in": [
+    "a=1\nb=2\nc=3\nd=4"
+   ],
+   "out": "a=1\nb=2\nc=3\nd=4"
+  },
+  {
+   "name": "an indented script is not a block",
+   "in": [
+    "  X=1\n  Y=2\n  Z=3"
+   ],
+   "out": "  X=1\n  Y=2\n  Z=3"
+  },
+  {
+   "name": "a dotenv block inside other output",
+   "in": [
+    "$ cat .env\nA=1\nB=2\nC=3\n$ echo done"
+   ],
+   "out": "$ cat .env\nA=[MASKED]\nB=[MASKED]\nC=[MASKED]\n$ echo done"
+  },
+  {
+   "name": "a dotenv block behind line numbers",
+   "in": [
+    "1: DB_HOST=db\n2: DB_USER=me\n3: DB_PORT=5432"
+   ],
+   "out": "1: DB_HOST=[MASKED]\n2: DB_USER=[MASKED]\n3: DB_PORT=[MASKED]"
+  },
+  {
+   "name": "a YAML line behind a line number",
+   "in": [
+    "3:   password: S3CRETvalue"
+   ],
+   "out": "3:   password: [MASKED]"
+  },
+  {
+   "name": "a YAML line behind grep -n",
+   "in": [
+    "src/app.yml:12:  api_key: S3CRETvalue"
+   ],
+   "out": "src/app.yml:12:  api_key: [MASKED]"
+  },
+  {
+   "name": "a YAML line behind a grep context line",
+   "in": [
+    "src/app.yml-13-  token: S3CRETvalue"
+   ],
+   "out": "src/app.yml-13-  token: [MASKED]"
+  },
+  {
+   "name": "an Authorization header in a command",
+   "in": [
+    "curl -H \"Authorization: Bearer abc12345\" https://x.test"
+   ],
+   "out": "curl -H \"Authorization: [MASKED]\" https://x.test"
+  },
+  {
+   "name": "a lower-case authorization header",
+   "in": [
+    "> authorization: Basic dXNlcjpwYXNz"
+   ],
+   "out": "> authorization: [MASKED]"
+  },
+  {
+   "name": "a Proxy-Authorization header",
+   "in": [
+    "Proxy-Authorization: Basic dXNlcjpwYXNz"
+   ],
+   "out": "Proxy-Authorization: [MASKED]"
+  },
+  {
+   "name": "a quoted API key header",
+   "in": [
+    "curl -H 'X-Api-Key: abc123' https://x.test"
+   ],
+   "out": "curl -H 'X-Api-Key: [MASKED]' https://x.test"
+  },
+  {
+   "name": "a quoted cookie header",
+   "in": [
+    "curl -H \"Cookie: sid=abc123; theme=dark\" https://x.test"
+   ],
+   "out": "curl -H \"Cookie: [MASKED]\" https://x.test"
+  },
+  {
+   "name": "a quoted plain header",
+   "in": [
+    "curl -H 'Accept: application/json' https://x.test"
+   ],
+   "out": "curl -H 'Accept: application/json' https://x.test"
+  },
+  {
+   "name": "a Bearer token in prose",
+   "in": [
+    "token is Bearer abcdefgh12345.x-y_z, ok"
+   ],
+   "out": "token is Bearer [MASKED], ok"
+  },
+  {
+   "name": "a lower-case bearer",
+   "in": [
+    "bearer abcdefgh12345"
+   ],
+   "out": "bearer [MASKED]"
+  },
+  {
+   "name": "near misses: the word Bearer",
+   "in": [
+    "Bearer of bad news\na Bearer\nwith a newline\nbearer: short"
+   ],
+   "out": "Bearer of bad news\na Bearer\nwith a newline\nbearer: short"
+  },
+  {
+   "name": "a JWT",
+   "in": [
+    "id_token ey",
+    "JhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NSJ9.c2lnbmF0dXJlMTIzNA end"
+   ],
+   "out": "id_token [MASKED] end"
+  },
+  {
+   "name": "near misses: eyJ without three parts, a version",
+   "in": [
+    "eyJhbGciOiJIUzI1NiJ9\neyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NSJ9\nversion 1.2.3.4"
+   ],
+   "out": "eyJhbGciOiJIUzI1NiJ9\neyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NSJ9\nversion 1.2.3.4"
+  },
+  {
+   "name": "a JWT whose first part is over 512 characters",
+   "in": [
+    "x ey",
+    "Jaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.eyJzdWIiOiIxMjM0NSJ9.c2ln end"
+   ],
+   "out": "x eyJaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.eyJzdWIiOiIxMjM0NSJ9.c2ln end"
+  },
+  {
+   "name": "a JWT whose third part is over 1024 characters",
+   "in": [
+    "x ey",
+    "JhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NSJ9.ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss end"
+   ],
+   "out": "x [MASKED]ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss end"
+  },
+  {
+   "name": "a JWT after a hyphen",
+   "in": [
+    "x-ey",
+    "JhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NSJ9.c2lnbmF0dXJl"
+   ],
+   "out": "x-[MASKED]"
+  },
+  {
+   "name": "URL user-info",
+   "in": [
+    "git clone https://me:s3cr3t@github.test/org/repo.git"
+   ],
+   "out": "git clone https://[MASKED]@github.test/org/repo.git"
+  },
+  {
+   "name": "URL user-info with an @ in the password",
+   "in": [
+    "DB at postgres://app:p@ss@db:5432/x"
+   ],
+   "out": "DB at postgres://[MASKED]@db:5432/x"
+  },
+  {
+   "name": "an empty user in a Redis URL",
+   "in": [
+    "redis://:S3CRETvalue@localhost:6379/0"
+   ],
+   "out": "redis://[MASKED]@localhost:6379/0"
+  },
+  {
+   "name": "a Redis URL with a user",
+   "in": [
+    "redis://default:S3CRETvalue@h"
+   ],
+   "out": "redis://[MASKED]@h"
+  },
+  {
+   "name": "near misses: a port, scp, no user-info",
+   "in": [
+    "http://localhost:8080/path\ngit@github.com:org/repo.git\nhttps://github.test/a/b\nssh://git@github.test/a/b"
+   ],
+   "out": "http://localhost:8080/path\ngit@github.com:org/repo.git\nhttps://github.test/a/b\nssh://git@github.test/a/b"
+  },
+  {
+   "name": "a private key keeps its line count",
+   "in": [
+    "before\n",
+    "-----BEGIN ",
+    "RSA PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ00\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ01\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ02\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ03\n-----END RSA PRIVATE KEY-----",
+    "\nafter"
+   ],
+   "out": "before\n[MASKED]\n\n\n\n\n\nafter"
+  },
+  {
+   "name": "an OpenSSH private key",
+   "in": [
+    "x\n",
+    "-----BEGIN ",
+    "OPENSSH PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ00\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ01\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ02\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ03\n-----END OPENSSH PRIVATE KEY-----",
+    "\ny"
+   ],
+   "out": "x\n[MASKED]\n\n\n\n\n\ny"
+  },
+  {
+   "name": "a PGP private key block",
+   "in": [
+    "x\n",
+    "-----BEGIN ",
+    "PGP PRIVATE KEY BLOCK-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ00\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ01\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ02\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ03\n-----END PGP PRIVATE KEY BLOCK-----",
+    "\ny"
+   ],
+   "out": "x\n[MASKED]\n\n\n\n\n\ny"
+  },
+  {
+   "name": "a private key never closed",
+   "in": [
+    "$ cat key\n-----BEGIN ",
+    "PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ00\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ01\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ02\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ03"
+   ],
+   "out": "$ cat key\n[MASKED]\n\n\n\n"
+  },
+  {
+   "name": "a private key inside JSON",
+   "in": [
+    "{\"content\":\"-----BEGIN ",
+    "RSA PRIVATE KEY-----\\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ00\\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ01\\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ02\\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ03\\n-----END RSA PRIVATE KEY-----\",\"n\":1}"
+   ],
+   "out": "{\"content\":\"[MASKED]\",\"n\":1}"
+  },
+  {
+   "name": "a public key is not a secret",
+   "in": [
+    "-----BEGIN PUBLIC KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ00\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ01\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ02\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ03\n-----END PUBLIC KEY-----"
+   ],
+   "out": "-----BEGIN PUBLIC KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ00\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ01\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ02\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQ03\n-----END PUBLIC KEY-----"
+  },
+  {
+   "name": "an invisible character inside a key",
+   "in": [
+    "gh",
+    "p_​abcdefghijklmnopqrstuvwx"
+   ],
+   "out": "[MASKED]"
+  },
+  {
+   "name": "control characters go, tabs and newlines stay",
+   "in": [
+    "a\u0000b\u001b[31mc\td\ne"
+   ],
+   "out": "ab[31mc\td\ne"
+  },
+  {
+   "name": "CRLF, a zero-width space and a line separator",
+   "in": [
+    "a\r\nb​c d\re"
+   ],
+   "out": "a\nbc\nd\ne"
+  },
+  {
+   "name": "a no-break space ends a value",
+   "in": [
+    "API_KEY=abc def"
+   ],
+   "out": "API_KEY=[MASKED] def"
+  },
+  {
+   "name": "an ideographic space after a colon is not a value",
+   "in": [
+    "token:　value"
+   ],
+   "out": "token:　value"
+  },
+  {
+   "name": "a byte-order mark inside a value is removed first",
+   "in": [
+    "password=﻿value"
+   ],
+   "out": "password=[MASKED]"
+  },
+  {
+   "name": "a variation selector and a tag character",
+   "in": [
+    "ok️ token=abc󠁁def"
+   ],
+   "out": "ok token=[MASKED]"
+  },
+  {
+   "name": "agentd's JSON line",
+   "in": [
+    "{\"ts\":\"2026-11-18T09:58:23.454Z\",\"level\":\"info\",\"msg\":\"paused\",\"file\":\"/etc/abox/PAUSED\"}"
+   ],
+   "out": "{\"ts\":\"2026-11-18T09:58:23.454Z\",\"level\":\"info\",\"msg\":\"paused\",\"file\":\"/etc/abox/PAUSED\"}"
+  },
+  {
+   "name": "agentd's JSON line with a token and a URL",
+   "in": [
+    "{\"ts\":\"2026-11-18T10:00:00.000Z\",\"level\":\"warn\",\"msg\":\"probe failed\",\"token\":\"S3CRETvalue\",\"url\":\"https://x:S3CRET@h/\"}"
+   ],
+   "out": "{\"ts\":\"2026-11-18T10:00:00.000Z\",\"level\":\"warn\",\"msg\":\"probe failed\",\"token\":\"[MASKED]\",\"url\":\"https://[MASKED]@h/\"}"
+  },
+  {
+   "name": "systemd's line about a unit",
+   "in": [
+    "abox-agentd.service: Consumed 735ms CPU time over 1min 1.392s wall clock time, 74.3M memory peak."
+   ],
+   "out": "abox-agentd.service: Consumed 735ms CPU time over 1min 1.392s wall clock time, 74.3M memory peak."
+  },
+  {
+   "name": "a provider's error with a bearer",
+   "in": [
+    "{\"msg\":\"provider said 401\",\"request\":\"POST /v1/chat Authorization: Bearer abcdefgh12345678\"}"
+   ],
+   "out": "{\"msg\":\"provider said 401\",\"request\":\"POST /v1/chat Authorization: [MASKED]\"}"
+  },
+  {
+   "name": "the web's listening line",
+   "in": [
+    "{\"ts\":\"2026-11-18T09:58:25.153Z\",\"level\":\"info\",\"msg\":\"web listening\",\"address\":\"127.0.0.1:49381\",\"socket\":\"stdin\"}"
+   ],
+   "out": "{\"ts\":\"2026-11-18T09:58:25.153Z\",\"level\":\"info\",\"msg\":\"web listening\",\"address\":\"127.0.0.1:49381\",\"socket\":\"stdin\"}"
+  },
+  {
+   "name": "an sk- key of 15 characters is not one (16 at least)",
+   "in": [
+    "key sk-",
+    "abcdefghijklmno",
+    " end"
+   ],
+   "out": "key sk-abcdefghijklmno end"
+  },
+  {
+   "name": "an sk- key with hyphens in it",
+   "in": [
+    "key sk-",
+    "proj-abcdefghijklmnopqrst",
+    " end"
+   ],
+   "out": "key [MASKED] end"
+  },
+  {
+   "name": "an sk- key that starts with a hyphen",
+   "in": [
+    "key sk-",
+    "-abcdefghijklmnopqrst",
+    " end"
+   ],
+   "out": "key [MASKED] end"
+  },
+  {
+   "name": "a no-break space after a sensitive colon is not a value",
+   "in": [
+    "password:  ",
+    "hunter2hunter2 end"
+   ],
+   "out": "password:  hunter2hunter2 end"
+  },
+  {
+   "name": "a vertical tab after a sensitive colon",
+   "in": [
+    "password: \u000b",
+    "hunter2hunter2 end"
+   ],
+   "out": "password: [MASKED]"
+  },
+  {
+   "name": "a form feed after a sensitive colon",
+   "in": [
+    "password:\f",
+    "hunter2hunter2 end"
+   ],
+   "out": "password:[MASKED]"
+  },
+  {
+   "name": "a carriage return after a sensitive colon",
+   "in": [
+    "password: \r",
+    "hunter2hunter2 end"
+   ],
+   "out": "password: \nhunter2hunter2 end"
+  },
+  {
+   "name": "a line separator after a sensitive colon",
+   "in": [
+    "password:  ",
+    "hunter2hunter2 end"
+   ],
+   "out": "password: \nhunter2hunter2 end"
+  },
+  {
+   "name": "a byte order mark after a sensitive colon",
+   "in": [
+    "password: ﻿",
+    "hunter2hunter2 end"
+   ],
+   "out": "password: [MASKED]"
+  },
+  {
+   "name": "astral: a line number's path of 200 code points (400 UTF-16 units) is still one",
+   "in": [
+    "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀:12: password: correct horse battery"
+   ],
+   "out": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀:12: password: [MASKED]"
+  },
+  {
+   "name": "astral: a line number's path of 201 code points is none",
+   "in": [
+    "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀:12: password: correct horse battery"
+   ],
+   "out": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀:12: password: [MASKED] horse battery"
+  },
+  {
+   "name": "astral: a bracketed entry of 2000 code points is masked whole",
+   "in": [
+    "{\"api_key\": [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀]}"
+   ],
+   "out": "{\"api_key\": [MASKED]}"
+  },
+  {
+   "name": "astral: a bracketed entry of 2001 code points is not one",
+   "in": [
+    "{\"api_key\": [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀]}"
+   ],
+   "out": "{\"api_key\": [MASKED]]}"
+  }
+ ]
+}

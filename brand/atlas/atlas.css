@@ -1,0 +1,52 @@
+/* A figure of the atlas: the canvas and its captions. In the tokens' variables only. The page sets the figure's size. */
+.atlas { position: relative; overflow: hidden; isolation: isolate; }
+.atlas > svg { display: block; width: 100%; height: 100%; }
+.atlas-on > svg { visibility: hidden; }
+.atlas-canvas, .atlas-words { position: absolute; inset: 0; width: 100%; height: 100%; }
+.atlas-words { pointer-events: none; }
+.atlas-plate { position: absolute; top: 0; left: 0; box-sizing: border-box; padding: 4px 7px; border: 1px solid color-mix(in srgb, var(--look-ink) 20%, transparent); border-radius: 2px; background: color-mix(in srgb, var(--look-bg) 94%, transparent); color: var(--look-ink); font: 500 11px / 16px var(--brand-font-mono); letter-spacing: 0; text-align: left; white-space: pre; }
+.atlas-plate[hidden] { display: none; }
+.atlas-plate b, .atlas-plate span { display: block; font-weight: 500; }
+.atlas-plate span { color: color-mix(in srgb, var(--look-ink) 66%, transparent); }
+.atlas-plate .atlas-row { color: var(--look-ink); }
+.atlas-plate svg { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+.atlas-bare { padding: 0 2px; border-color: transparent; }
+.atlas-bare b { color: color-mix(in srgb, var(--look-ink) 66%, transparent); }
+.atlas-plate { transform-origin: 0 0; }
+button.atlas-bare { background: none; }
+.atlas-ink b { color: var(--look-ink); }
+.atlas-large { font-size: 13px; }
+.atlas-small { font-size: 10px; line-height: 14px; background: none; }
+.atlas-of { pointer-events: auto; cursor: default; }
+.atlas-opens { cursor: pointer; }
+.atlas-words a { pointer-events: auto; color: inherit; text-decoration: underline color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
+.atlas-words a:hover { color: var(--look-ink); text-decoration-color: currentColor; }
+.atlas-link { position: absolute; top: 0; left: 0; border-radius: 3px; }
+.atlas-link[hidden] { display: none; }
+.atlas-status { transition: transform 0.25s ease-out, height 0.25s ease-out, border-color 0.25s; padding: 0; overflow: hidden; }
+.atlas-scrolls { pointer-events: auto; }
+.atlas-body { box-sizing: border-box; height: 100%; padding: 4px 7px; overflow: hidden auto; scrollbar-width: none; }
+.atlas-body::-webkit-scrollbar { display: none; }
+.atlas-bar { position: absolute; top: 0; right: 2px; width: 3px; border-radius: 2px; background: color-mix(in srgb, var(--look-ink) 45%, transparent); touch-action: none; }
+.atlas-bar[hidden] { display: none; }
+.atlas-bar::before { content: ""; position: absolute; inset: 0 -3px 0 -6px; }
+.atlas-bar:hover, .atlas-bar:active { background: var(--look-ink); }
+@media (prefers-reduced-motion: reduce) { .atlas-status { transition: none; } }
+.atlas-card { padding: 4px 7px; font-size: 10px; line-height: 14px; border-color: color-mix(in srgb, var(--look-ink) 60%, transparent); border-radius: 3px; background: var(--look-bg); }
+.atlas-card b { display: flex; justify-content: space-between; color: color-mix(in srgb, var(--look-ink) 66%, transparent); }
+.atlas-card span { min-height: 14px; color: var(--look-ink); }
+.atlas-card i { font-style: normal; }
+.atlas-card b i { align-self: center; padding: 0 4px; font-size: 8px; text-transform: uppercase; border-radius: 2px; background: color-mix(in srgb, var(--look-ink) 20%, transparent); color: var(--look-ink); line-height: 11px; }
+.atlas-card span i { display: inline-block; width: 5px; height: 10px; margin-left: 1px; background: var(--look-ink); vertical-align: -2px; }
+button.atlas-plate { pointer-events: auto; cursor: pointer; }
+button.atlas-plate:not(.atlas-bare):hover, button.atlas-plate:focus-visible { border-color: var(--look-ink); }
+@media (hover: hover) { .atlas-plate[data-asked="true"] { pointer-events: none; } }
+.atlas-plate[data-asked="true"]:not(button.atlas-bare) { z-index: 2; border-color: var(--look-ink); }
+.atlas-plate[data-asked="true"] { animation: atlas-comes 0.16s ease-out; }
+@keyframes atlas-comes { from { opacity: 0; } }
+/* two bars; a triangle while it is held */
+.atlas-pause { position: absolute; right: 8px; top: 8px; z-index: 3; width: 28px; height: 28px; padding: 0; border: 1px solid transparent; border-radius: 3px; background: none; opacity: 0.5; cursor: pointer; }
+.atlas-pause:hover, .atlas-pause:focus-visible { border-color: var(--look-line); opacity: 1; }
+.atlas-pause::before { content: ""; display: block; width: 9px; height: 10px; margin: auto; background: linear-gradient(90deg, var(--look-ink) 3px, transparent 3px 6px, var(--look-ink) 6px); }
+.atlas-paused::before { background: var(--look-ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (prefers-reduced-motion: reduce) { .atlas-pause { display: none; } }

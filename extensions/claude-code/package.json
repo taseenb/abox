@@ -1,0 +1,6 @@
+{
+  "name": "claude-code",
+  "private": true,
+  "type": "module",
+  "description": "Claude's agent-harness@1 (src/) is ES modules, run by the box's Node as they are (its own type stripping); runner/tsconfig.json checks them with the runner. The Claude Agent SDK is the pinned package unpacked into /opt/abox/claude-code/sdk/ (extension.json); the box never runs npm."
+}

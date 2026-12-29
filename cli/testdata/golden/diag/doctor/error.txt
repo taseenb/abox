@@ -1,0 +1,14 @@
+# as doctor/healthy
+# args: doctor
+# exit: 1
+--- stdout: changed
+-  [ok]   agentd — on standby (<ROOT>/etc/abox/STANDBY; the service stays up)
++  [fail] agentd — last cycle failed: GitHub rejected the token: sudo abox auth set github_token
+-  [ok]   standby — the box is on standby (<ROOT>/etc/abox/STANDBY)
++  [ok]   standby — the box is not on standby
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 46 ok, 0 planned, 9 warning(s), 1 failure(s)
++
++Run sudo abox doctor --fix to repair safe drift.
++This check's log:         <ROOT>/var/log/abox/doctor-<STAMP>.log
++Install logs:             <ROOT>/var/log/abox

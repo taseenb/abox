@@ -1,0 +1,10 @@
+$ abox opencode files edit plugin notify
+exit 1
+config sync: false
+editor: []
+questions: []
+--- stdout
+--- stderr
+abox: you have no plugin notify. Run abox opencode files new plugin notify to add it
+--- file plugins/notify.js
+<missing>

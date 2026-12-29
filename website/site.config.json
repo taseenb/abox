@@ -1,0 +1,11 @@
+{
+  "menu": [
+    { "label": "Docs", "href": "/docs/" },
+    { "label": "GitHub", "href": "https://github.com/taseenb/abox" },
+    { "label": "Releases", "href": "https://github.com/taseenb/abox/releases" }
+  ],
+  "status": { "show": true, "label": "Early alpha" },
+  "quickstart": { "clientInstall": true },
+  "harnessNames": { "claude-code": "Claude", "opencode": "OpenCode" },
+  "siteUrl": "https://abox.my"
+}

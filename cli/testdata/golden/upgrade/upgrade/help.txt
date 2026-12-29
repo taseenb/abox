@@ -1,0 +1,2270 @@
+# args: upgrade --help
+# exit: 0
+--- stdout
+usage: abox upgrade [options]
+
+upgrade the box, rolled back if it fails
+
+Shows the plan and asks first. The rollback's data is in /var/lib/abox/upgrades.
+
+examples:
+  abox -b my-box upgrade --release 1.0.0
+
+options:
+  --dry-run          show the box's plan only
+  --release VERSION  the VERSION to download
+  --source DIR       a checkout or unpacked release DIR
+  --yes              do not ask
+  -v, --verbose      print more detail (files, checks, restarts)
+  -h, --help         show this help
+--- stderr
+--- calls
+--- tree
+etc d 755
+etc/abox d 755
+etc/abox/STANDBY f 644
+etc/abox/config.json f 644
+etc/abox/ext-ops.json f 644
+etc/abox/extensions.json f 644
+etc/abox/instance.json f 644
+etc/abox/opencode d 755
+etc/abox/opencode/AGENTS.md f 444
+etc/abox/opencode/agents d 755
+etc/abox/opencode/agents/ask.md f 444
+etc/abox/opencode/agents/builder.md f 444
+etc/abox/opencode/agents/explorer.md f 444
+etc/abox/opencode/agents/lead.md f 444
+etc/abox/opencode/agents/reviewer.md f 444
+etc/abox/opencode/agents/triage.md f 444
+etc/abox/opencode/ask d 755
+etc/abox/opencode/ask/agents d 755
+etc/abox/opencode/ask/agents/ask.md f 444
+etc/abox/opencode/ask/opencode.jsonc f 444
+etc/abox/opencode/opencode.jsonc f 444
+etc/abox/opencode/opencode.jsonc.bak.<STAMP> f 444
+etc/abox/opencode/plugins d 755
+etc/abox/opencode/plugins/abox-repo-env.js f 444
+etc/abox/opencode/session d 755
+etc/abox/opencode/session/AGENTS.md f 444
+etc/abox/opencode/session/opencode.jsonc f 444
+etc/abox/opencode/session/plugins d 755
+etc/abox/opencode/session/plugins/abox-repo-env.js f 444
+etc/abox/pages d 755
+etc/abox/pages/github d 755
+etc/abox/pages/github/app.js f 644
+etc/abox/pages/github/index.html f 644
+etc/abox/pages/github/page.css f 644
+etc/abox/pages/github/repos.js f 644
+etc/abox/pages/github/view.js f 644
+etc/abox/pages/hindsight d 755
+etc/abox/pages/hindsight/app.js f 644
+etc/abox/pages/hindsight/index.html f 644
+etc/abox/pages/opencode d 755
+etc/abox/pages/opencode/app.js f 644
+etc/abox/pages/opencode/index.html f 644
+etc/abox/pages/opencode/page.css f 644
+etc/abox/provider-env f 444
+etc/abox/web d 750
+etc/abox/web/grants d 750
+etc/apt d 755
+etc/apt/keyrings d 755
+etc/apt/keyrings/docker.asc f 644
+etc/apt/sources.list.d d 755
+etc/apt/sources.list.d/docker.list f 644
+etc/credstore.encrypted d 700
+etc/credstore.encrypted/abox-abox-gateway-secret.cred f 600
+etc/credstore.encrypted/abox-github-token.cred f 600
+etc/credstore.encrypted/abox-hindsight-db-password.cred f 600
+etc/credstore.encrypted/abox-opencode-server-password.cred f 600
+etc/credstore.encrypted/abox-provider-deepseek.cred f 600
+etc/group f 644
+etc/passwd f 644
+etc/subgid f 644
+etc/subuid f 644
+etc/systemd d 755
+etc/systemd/system d 755
+etc/systemd/system/abox-admin.socket f 644
+etc/systemd/system/abox-admin@.service f 644
+etc/systemd/system/abox-agentd.service f 644
+etc/systemd/system/abox-agentd.socket f 644
+etc/systemd/system/abox-backup.service f 644
+etc/systemd/system/abox-backup.timer f 644
+etc/systemd/system/abox-control.socket f 644
+etc/systemd/system/abox-dev-scratch.service f 644
+etc/systemd/system/abox-dev-scratch.timer f 644
+etc/systemd/system/abox-firewall.service f 644
+etc/systemd/system/abox-gateway.service f 644
+etc/systemd/system/abox-gateway.socket f 644
+etc/systemd/system/abox-github-repo-host-1.socket f 644
+etc/systemd/system/abox-github-trigger-1.socket f 644
+etc/systemd/system/abox-github.service f 644
+etc/systemd/system/abox-hindsight.service f 644
+etc/systemd/system/abox-opencode-agent-harness-1.socket f 644
+etc/systemd/system/abox-opencode.service f 644
+etc/systemd/system/abox-restart-owed.path f 644
+etc/systemd/system/abox-restart-owed.service f 644
+etc/systemd/system/abox-web.service f 644
+etc/systemd/system/abox-web.socket f 644
+etc/systemd/system/abox-workspace.socket f 644
+etc/systemd/system/abox-workspace@.service f 644
+etc/systemd/system/system-aboxext.slice f 644
+etc/systemd/system/user@1002.service.d d 755
+etc/systemd/system/user@1002.service.d/abox-wall.conf f 644
+home d 755
+home/abox d 750
+home/abox-agent d 750
+home/abox-agent/.abox d 700
+home/abox-agent/.abox/mcp d 700
+home/abox-agent/.abox/mcp/abox d 700
+home/abox-agent/.abox/mcp/abox/abox-mcp.ts f 644
+home/abox-agent/.abox/mcp/abox/contracts d 755
+home/abox-agent/.abox/mcp/abox/contracts/agent-harness@1 d 755
+home/abox-agent/.abox/mcp/abox/contracts/agent-harness@1/handoff.ts f 644
+home/abox-agent/.agents d 755
+home/abox-agent/.agents/skills d 755
+home/abox-agent/.cache d 755
+home/abox-agent/.cache/opencode d 700
+home/abox-agent/.claude d 700
+home/abox-agent/.config d 755
+home/abox-agent/.config/docker d 755
+home/abox-agent/.config/docker/daemon.json f 644
+home/abox-agent/.config/opencode d 700
+home/abox-agent/.config/systemd d 755
+home/abox-agent/.config/systemd/user d 755
+home/abox-agent/.config/systemd/user/docker.service f 644
+home/abox-agent/.hindsight d 700 (contents not listed)
+home/abox-agent/.local d 755
+home/abox-agent/.local/share d 755 (contents not listed)
+home/abox-agent/.local/state d 700
+home/abox-agent/.local/state/opencode d 700
+home/abox-agent/workspace d 750
+home/abox-dev d 750
+home/abox-dev/.git-credentials f 600
+home/abox-dev/work d 750
+home/abox/.cache d 755
+home/abox/.config d 755
+home/abox/.config/systemd d 755
+home/abox/.config/systemd/user d 755
+home/abox/.local d 755
+home/abox/.local/share d 755 (contents not listed)
+home/abox/.local/state d 755
+home/abox/.local/state/abox d 750
+home/abox/.local/state/abox/logs d 700
+home/abox/.local/state/abox/state.json f 644
+home/abox/.local/state/abox/trails d 750
+home/abox/.local/state/abox/web d 700
+home/abox/workspace d 750
+home/tester d 755
+home/tester/.abox d 700
+home/tester/.abox/config.json f 600
+home/tester/.config d 755
+home/tester/.config/go d 755
+home/tester/.config/go/telemetry d 755
+home/tester/.config/go/telemetry/local d 755
+home/tester/.config/go/telemetry/local/upload.token f 644
+home/tester/.config/go/telemetry/local/weekends f 644
+home/tester/.config/go/telemetry/upload d 755
+opt d 755
+opt/abox d 755
+opt/abox/README.md f 444
+opt/abox/VERSION f 444
+opt/abox/bin d 755
+opt/abox/bin/abox f 755
+opt/abox/bin/agentd-wrapper f 755
+opt/abox/bin/web-wrapper f 755
+opt/abox/bin/workspace-helper f 755
+opt/abox/config d 755 (contents not listed)
+opt/abox/contracts d 755
+opt/abox/contracts/README.md f 644
+opt/abox/contracts/agent-harness@1 d 755
+opt/abox/contracts/agent-harness@1/README.md f 644
+opt/abox/contracts/agent-harness@1/activity.ts f 644
+opt/abox/contracts/agent-harness@1/ask.ts f 644
+opt/abox/contracts/agent-harness@1/catalog.ts f 644
+opt/abox/contracts/agent-harness@1/check.ts f 644
+opt/abox/contracts/agent-harness@1/contract.json f 644
+opt/abox/contracts/agent-harness@1/fake.ts f 644
+opt/abox/contracts/agent-harness@1/handoff.ts f 644
+opt/abox/contracts/agent-harness@1/idle.ts f 644
+opt/abox/contracts/agent-harness@1/pluginconfig.ts f 644
+opt/abox/contracts/agent-harness@1/serve.ts f 644
+opt/abox/contracts/agent-harness@1/types.ts f 644
+opt/abox/contracts/agent-harness@1/work.ts f 644
+opt/abox/contracts/lib d 755
+opt/abox/contracts/lib/check.ts f 644
+opt/abox/contracts/lib/host-error.ts f 644
+opt/abox/contracts/lib/listen.ts f 644
+opt/abox/contracts/lib/run.ts f 644
+opt/abox/contracts/lib/serve.ts f 644
+opt/abox/contracts/memory@1 d 755
+opt/abox/contracts/memory@1/README.md f 644
+opt/abox/contracts/memory@1/check.ts f 644
+opt/abox/contracts/memory@1/contract.json f 644
+opt/abox/contracts/memory@1/fake.ts f 644
+opt/abox/contracts/memory@1/testdata d 755
+opt/abox/contracts/memory@1/testdata/plugin-requests.json f 644
+opt/abox/contracts/package.json f 644
+opt/abox/contracts/repo-host@1 d 755
+opt/abox/contracts/repo-host@1/README.md f 644
+opt/abox/contracts/repo-host@1/check.ts f 644
+opt/abox/contracts/repo-host@1/contract.json f 644
+opt/abox/contracts/repo-host@1/fake.ts f 644
+opt/abox/contracts/repo-host@1/types.ts f 644
+opt/abox/contracts/run-state@1 d 755
+opt/abox/contracts/run-state@1/README.md f 644
+opt/abox/contracts/run-state@1/check.ts f 644
+opt/abox/contracts/run-state@1/contract.json f 644
+opt/abox/contracts/run-state@1/fake.ts f 644
+opt/abox/contracts/run-state@1/ring.ts f 644
+opt/abox/contracts/run-state@1/types.ts f 644
+opt/abox/contracts/trigger@1 d 755
+opt/abox/contracts/trigger@1/README.md f 644
+opt/abox/contracts/trigger@1/check.ts f 644
+opt/abox/contracts/trigger@1/contract.json f 644
+opt/abox/contracts/trigger@1/fake.ts f 644
+opt/abox/contracts/trigger@1/types.ts f 644
+opt/abox/extensions d 755 (contents not listed)
+opt/abox/node d 755 (contents not listed)
+opt/abox/opencode d 755 (contents not listed)
+opt/abox/runner d 755 (contents not listed)
+opt/abox/runner.lock f 644
+opt/abox/systemd d 755 (contents not listed)
+opt/abox/web d 755 (contents not listed)
+run d 755
+run/abox-svc d 755
+run/abox-svc/agent-harness-1 d 750
+run/abox-svc/repo-host-1 d 750
+run/abox-svc/run-state-1 d 750
+run/abox-svc/trigger-1 d 750
+run/claude-code d 700
+run/opencode d 700
+usr d 755
+usr/lib d 755
+usr/lib/tmpfiles.d d 755
+usr/lib/tmpfiles.d/abox-harnesses.conf f 644
+usr/lib/tmpfiles.d/abox.conf f 644
+usr/local d 755
+usr/local/bin d 755
+usr/local/bin/abox l 777
+var d 755
+var/backups d 755
+var/backups/hindsight d 700
+var/lib d 755
+var/lib/abox d 755
+var/lib/abox-test-systemd d 755
+var/lib/abox-test-systemd/disabled d 755
+var/lib/abox-test-systemd/inactive d 755
+var/lib/abox-test-systemd/inactive/abox-opencode.service f 644
+var/lib/abox-test-systemd/static d 755
+var/lib/abox/extension-cache d 700
+var/lib/abox/extension-cache/hindsight d 700
+var/lib/abox/extension-cache/hindsight/d23126d1d69df6d60c9ff8f421b01de8c450cab49eed03e14c9d66d5a84ead81.tgz f 600
+var/lib/abox/extensions d 700
+var/lib/abox/gateway-binary.sha256 f 644
+var/lib/abox/gateway-secret.sha256 f 600
+var/lib/abox/skills d 755
+var/lib/abox/skills/store d 755
+var/lib/hindsight d 700
+var/lib/hindsight/hf-cache d 700
+var/lib/hindsight/postgres d 700
+var/log d 755
+var/log/abox d 750
+var/log/abox/doctor-<STAMP>.log f 640
+var/log/abox/install-<STAMP>.log f 640
+var/log/abox/latest-doctor.log l 777
+var/log/abox/latest.log l 777
+--- etc/abox/instance.json
+{
+  "schema": "abox/instance@1",
+  "schema_version": 1,
+  "install_id": "<UUID>",
+  "created_at": "<TIME>",
+  "updated_at": "<TIME>",
+  "admin": {
+    "name": "tester",
+    "home": "<ROOT>/home/tester"
+  },
+  "account": {
+    "name": "abox",
+    "uid": 1001,
+    "group": "abox",
+    "home": "<ROOT>/home/abox",
+    "marker": "abox-service-account"
+  },
+  "agent_account": {
+    "name": "abox-agent",
+    "uid": 1002,
+    "group": "abox-agent",
+    "home": "<ROOT>/home/abox-agent",
+    "marker": "abox-agent-account"
+  },
+  "dev_account": {
+    "name": "abox-dev",
+    "uid": 1003,
+    "group": "abox-dev",
+    "home": "<ROOT>/home/abox-dev",
+    "marker": "abox-dev-account"
+  },
+  "web_account": {
+    "name": "abox-web",
+    "uid": 1004,
+    "group": "abox-web",
+    "home": "/nonexistent",
+    "marker": "abox-web-account"
+  },
+  "paths": [
+    {
+      "path": "<ROOT>/etc/abox",
+      "kind": "tree",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/home/abox",
+      "kind": "account-home",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/home/abox-agent",
+      "kind": "agent-account-home",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/home/abox-dev",
+      "kind": "dev-account-home",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/opt/abox",
+      "kind": "tree",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/run/abox-svc",
+      "kind": "dir",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/var/lib/abox",
+      "kind": "dir",
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/var/log/abox",
+      "kind": "dir",
+      "provenance": "created"
+    }
+  ],
+  "files": [
+    {
+      "path": "<ROOT>/etc/abox/config.json",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/instance.json",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/AGENTS.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/ask.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/builder.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/explorer.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/lead.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/reviewer.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/agents/triage.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/ask/agents/ask.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/ask/opencode.jsonc",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/opencode.jsonc",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/plugins/abox-repo-env.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/session/AGENTS.md",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/session/opencode.jsonc",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/opencode/session/plugins/abox-repo-env.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/github/app.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/github/index.html",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/github/page.css",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/github/repos.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/github/view.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/hindsight/app.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/hindsight/index.html",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/opencode/app.js",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/opencode/index.html",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/pages/opencode/page.css",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/abox/provider-env",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/etc/systemd/system/user@1002.service.d/abox-wall.conf",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/opt/abox/opencode/.abox-npm",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/opt/abox/opencode/bin/opencode",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/opt/abox/opencode/client/.abox-npm",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/opt/abox/opencode/client/bin/opencode",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/usr/lib/tmpfiles.d/abox-harnesses.conf",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/usr/lib/tmpfiles.d/abox.conf",
+      "kind": "file",
+      "target": null,
+      "provenance": "created"
+    },
+    {
+      "path": "<ROOT>/usr/local/bin/abox",
+      "kind": "symlink",
+      "target": "<ROOT>/opt/abox/bin/abox",
+      "provenance": "created"
+    }
+  ],
+  "admin_files": [
+    {
+      "path": "<ROOT>/home/tester/.abox/config.json",
+      "kind": "file",
+      "provenance": "created"
+    }
+  ],
+  "units": [
+    "abox-admin.socket",
+    "abox-admin@.service",
+    "abox-agentd.service",
+    "abox-agentd.socket",
+    "abox-backup.service",
+    "abox-backup.timer",
+    "abox-control.socket",
+    "abox-dev-scratch.service",
+    "abox-dev-scratch.timer",
+    "abox-firewall.service",
+    "abox-gateway.service",
+    "abox-gateway.socket",
+    "abox-github-repo-host-1.socket",
+    "abox-github-trigger-1.socket",
+    "abox-github.service",
+    "abox-hindsight.service",
+    "abox-opencode-agent-harness-1.socket",
+    "abox-opencode.service",
+    "abox-restart-owed.path",
+    "abox-restart-owed.service",
+    "abox-web.service",
+    "abox-web.socket",
+    "abox-workspace.socket",
+    "abox-workspace@.service",
+    "system-aboxext.slice"
+  ],
+  "secrets": {
+    "key": "host",
+    "items": [
+      {
+        "name": "abox-gateway-secret",
+        "file": "<ROOT>/etc/credstore.encrypted/abox-abox-gateway-secret.cred",
+        "provenance": "created"
+      },
+      {
+        "name": "github_token",
+        "file": "<ROOT>/etc/credstore.encrypted/abox-github-token.cred",
+        "provenance": "created"
+      },
+      {
+        "name": "hindsight_db_password",
+        "file": "<ROOT>/etc/credstore.encrypted/abox-hindsight-db-password.cred",
+        "provenance": "created"
+      },
+      {
+        "name": "opencode_server_password",
+        "file": "<ROOT>/etc/credstore.encrypted/abox-opencode-server-password.cred",
+        "provenance": "created"
+      },
+      {
+        "name": "provider_deepseek",
+        "file": "<ROOT>/etc/credstore.encrypted/abox-provider-deepseek.cred",
+        "provenance": "created"
+      }
+    ]
+  },
+  "web": {
+    "enabled": true
+  },
+  "packages": [
+    {
+      "name": "apt-transport-https",
+      "provenance": "created"
+    },
+    {
+      "name": "ca-certificates",
+      "provenance": "created"
+    },
+    {
+      "name": "containerd.io",
+      "provenance": "created"
+    },
+    {
+      "name": "curl",
+      "provenance": "created"
+    },
+    {
+      "name": "docker-buildx-plugin",
+      "provenance": "created"
+    },
+    {
+      "name": "docker-ce",
+      "provenance": "created"
+    },
+    {
+      "name": "docker-ce-cli",
+      "provenance": "created"
+    },
+    {
+      "name": "docker-ce-rootless-extras",
+      "provenance": "created"
+    },
+    {
+      "name": "docker-compose-plugin",
+      "provenance": "created"
+    },
+    {
+      "name": "git",
+      "provenance": "created"
+    },
+    {
+      "name": "gnupg",
+      "provenance": "created"
+    },
+    {
+      "name": "libatomic1",
+      "provenance": "created"
+    },
+    {
+      "name": "nftables",
+      "provenance": "created"
+    },
+    {
+      "name": "rsync",
+      "provenance": "created"
+    },
+    {
+      "name": "slirp4netns",
+      "provenance": "created"
+    },
+    {
+      "name": "uidmap",
+      "provenance": "created"
+    }
+  ],
+  "apt_sources": [],
+  "defaults_added": [
+    "github",
+    "opencode"
+  ],
+  "extensions": {
+    "docker": {
+      "v": 3,
+      "origin": "abox",
+      "version": "1.3.0",
+      "options_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "status": "installed",
+      "digest": "<DIGEST>",
+      "manifest": {
+        "id": "docker",
+        "version": "1.3.0",
+        "name": "Docker",
+        "description": "The root Docker engine the box's services run on, and rootless Docker for the agents' own containers.",
+        "icon": "icon.png",
+        "packages": {
+          "apt": [
+            "docker-ce",
+            "docker-ce-cli",
+            "containerd.io",
+            "docker-buildx-plugin",
+            "docker-compose-plugin",
+            "docker-ce-rootless-extras",
+            "uidmap",
+            "slirp4netns"
+          ],
+          "apt_repository": {
+            "url": "https://download.docker.com/linux/{{os.id}}",
+            "key": "https://download.docker.com/linux/{{os.id}}/gpg",
+            "key_sha256": "<SHA256>",
+            "suite": "{{os.codename}}",
+            "components": [
+              "stable"
+            ],
+            "distros": [
+              "ubuntu",
+              "debian"
+            ]
+          },
+          "conflicts": [
+            {
+              "package": "docker.io",
+              "why": "the distribution's Docker has no rootless Docker for the agents. Remove docker.io, then run sudo abox config sync again. abox then installs Docker CE, which includes rootless Docker, from Docker's own apt repository (download.docker.com)"
+            }
+          ],
+          "units": [
+            "docker.service"
+          ]
+        },
+        "files": [
+          {
+            "content": {
+              "ip": "127.0.0.1",
+              "default-network-opts": {
+                "bridge": {
+                  "com.docker.network.bridge.host_binding_ipv4": "127.0.0.1"
+                }
+              }
+            },
+            "target": "~/.config/docker/daemon.json",
+            "mode": "0644"
+          }
+        ],
+        "services": {
+          "docker": {
+            "run": [
+              "/usr/bin/dockerd-rootless.sh"
+            ],
+            "type": "notify",
+            "as": "agents",
+            "restart": "always",
+            "delegate": true
+          }
+        },
+        "data": {
+          "dirs": [
+            "/var/lib/docker",
+            "/var/lib/containerd",
+            "~/.local/share/docker"
+          ]
+        },
+        "agents": {
+          "env": {
+            "DOCKER_HOST": "unix:///run/user/{{agents.uid}}/docker.sock"
+          },
+          "dirs": [
+            ".config/docker",
+            ".local/share/docker"
+          ],
+          "subids": true,
+          "person": false
+        }
+      },
+      "journal": [
+        {
+          "n": 1,
+          "kind": "data-dir",
+          "key": "/var/lib/docker",
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 2,
+          "kind": "data-dir",
+          "key": "/var/lib/containerd",
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 3,
+          "kind": "data-dir",
+          "key": "~/.local/share/docker",
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 4,
+          "kind": "dir",
+          "key": "~/.config/docker",
+          "undo": "never",
+          "gen": 1
+        },
+        {
+          "n": 5,
+          "kind": "dir",
+          "key": "~/.local/share/docker",
+          "undo": "never",
+          "gen": 1
+        },
+        {
+          "n": 6,
+          "kind": "file",
+          "key": "~/.config/docker/daemon.json",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 7,
+          "kind": "package",
+          "key": "docker-ce",
+          "data": {
+            "provenance": "created"
+          },
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 8,
+          "kind": "package",
+          "key": "docker-ce-cli",
+          "data": {
+            "provenance": "created"
+          },
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 9,
+          "kind": "package",
+          "key": "containerd.io",
+          "data": {
+            "provenance": "created"
+          },
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 10,
+          "kind": "package",
+          "key": "docker-buildx-plugin",
+          "data": {
+            "provenance": "created"
+          },
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 11,
+          "kind": "package",
+          "key": "docker-compose-plugin",
+          "data": {
+            "provenance": "created"
+          },
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 12,
+          "kind": "package",
+          "key": "docker-ce-rootless-extras",
+          "data": {
+            "provenance": "created"
+          },
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 13,
+          "kind": "package",
+          "key": "uidmap",
+          "data": {
+            "provenance": "created"
+          },
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 14,
+          "kind": "package",
+          "key": "slirp4netns",
+          "data": {
+            "provenance": "created"
+          },
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 15,
+          "kind": "apt-source",
+          "key": "<ROOT>/etc/apt/keyrings/docker.asc",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 16,
+          "kind": "apt-source",
+          "key": "<ROOT>/etc/apt/sources.list.d/docker.list",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 17,
+          "kind": "packaged-unit",
+          "key": "docker.service",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 18,
+          "kind": "subids",
+          "key": "abox-agent",
+          "undo": "never",
+          "gen": 1
+        },
+        {
+          "n": 19,
+          "kind": "user-unit",
+          "key": "docker.service",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 20,
+          "kind": "agents",
+          "key": "agents",
+          "data": {
+            "env": {
+              "DOCKER_HOST": "unix:///run/user/1002/docker.sock"
+            }
+          },
+          "undo": "remove",
+          "gen": 1
+        }
+      ]
+    },
+    "github": {
+      "v": 3,
+      "origin": "abox",
+      "version": "1.11.0",
+      "options_hash": "sha256:2eb0027a1d2bf355e5bb4e391562276824d57e544cefb0a4a7b3a6e94102e676",
+      "status": "installed",
+      "digest": "<DIGEST>",
+      "manifest": {
+        "id": "github",
+        "version": "1.11.0",
+        "name": "GitHub",
+        "description": "GitHub as the box's trigger source and repo host (trigger@1, repo-host@1), served by its own service: /abox mentions in issues and pull requests become work, replies and labels go back, and pull requests and git's credentials come from it.",
+        "icon": "icon.png",
+        "options": {
+          "auth": {
+            "type": "string",
+            "enum": [
+              "app",
+              "token"
+            ],
+            "default": "app",
+            "description": "How it authenticates to GitHub: app (a GitHub App's key, recommended) or token (a classic or fine-grained token)."
+          }
+        },
+        "credentials": {
+          "github_app_key": {
+            "supplied": true,
+            "set_by": "set_app",
+            "when": {
+              "auth": "app"
+            }
+          },
+          "github_token": {
+            "supplied": true,
+            "set_by": "set_token",
+            "when": {
+              "auth": "token"
+            }
+          }
+        },
+        "services": {
+          "github": {
+            "run": [
+              "{{node}}",
+              "{{ext.dir}}/src/server.ts",
+              "{{provides.trigger@1}}",
+              "{{provides.repo-host@1}}"
+            ],
+            "network": true,
+            "env": {
+              "GITHUB_AUTH": "{{options.auth}}"
+            },
+            "credentials": [
+              "github_token",
+              "github_app_key"
+            ]
+          }
+        },
+        "provides": {
+          "repo-host@1": {
+            "service": "github",
+            "revision": 4
+          },
+          "trigger@1": {
+            "service": "github",
+            "revision": 2
+          }
+        },
+        "web": {
+          "ops": [
+            "auth.status",
+            "repos.list",
+            "repos.host",
+            "github.status",
+            "github.test",
+            "github.set_token",
+            "github.set_app",
+            "github.use",
+            "github.app_begin",
+            "github.app_status"
+          ]
+        },
+        "ops": {
+          "app_begin": {
+            "summary": "Create a GitHub App for the box on GitHub's form",
+            "write": true,
+            "sensitive": true,
+            "args": {
+              "name": {
+                "type": "string",
+                "description": "The App's name (abox-HOST when absent).",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,33}$"
+              },
+              "org": {
+                "type": "string",
+                "description": "The organisation that owns the App (the signed-in account when absent).",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+              },
+              "owner": {
+                "type": "string",
+                "description": "The account the box's repositories belong to: an App of another owner is refused.",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+              },
+              "workflows": {
+                "type": "boolean",
+                "description": "Ask for the workflows permission too."
+              }
+            },
+            "credentials": [
+              "github_app_key"
+            ],
+            "network": true,
+            "timeout_s": 60,
+            "handoff": {
+              "callback": "app_convert",
+              "origins": [
+                "https://github.com"
+              ]
+            }
+          },
+          "app_convert": {
+            "summary": "Seal the key of the App GitHub created and switch to it",
+            "credentials": [
+              "github_app_key"
+            ],
+            "network": true,
+            "timeout_s": 60,
+            "seals": [
+              "github_app_key"
+            ],
+            "sets": [
+              "auth"
+            ],
+            "callback": true
+          },
+          "app_help": {
+            "summary": "Show where GitHub shows an App's ID and key, and the permissions the box needs of it",
+            "timeout_s": 10
+          },
+          "app_reach": {
+            "summary": "Show where the App is installed and what it reaches, with its install link while it reaches no repository",
+            "credentials": [
+              "github_app_key"
+            ],
+            "network": true,
+            "timeout_s": 120
+          },
+          "app_status": {
+            "summary": "List the App's installations and the repositories they reach",
+            "credentials": [
+              "github_app_key"
+            ],
+            "network": true,
+            "timeout_s": 120
+          },
+          "set_app": {
+            "summary": "Test a GitHub App's key and seal it, switching to the App",
+            "write": true,
+            "sensitive": true,
+            "args": {
+              "app_id": {
+                "type": "string",
+                "description": "The App's numeric App ID (GitHub \u003e Settings \u003e Developer settings \u003e GitHub Apps \u003e the App \u003e General, \"App ID\"), not its name.",
+                "pattern": "^[1-9][0-9]{0,11}$"
+              },
+              "key": {
+                "type": "secret",
+                "description": "The App's private key (PEM)."
+              }
+            },
+            "network": true,
+            "timeout_s": 60,
+            "seals": [
+              "github_app_key"
+            ],
+            "sets": [
+              "auth"
+            ]
+          },
+          "set_token": {
+            "summary": "Test a token and seal it, switching to it when asked",
+            "write": true,
+            "sensitive": true,
+            "args": {
+              "token": {
+                "type": "secret",
+                "description": "The token: a classic token with the repo scope, or a fine-grained one.",
+                "pattern": "^[^ \\t\\r\\n]+$",
+                "max_len": 512
+              },
+              "use": {
+                "type": "boolean",
+                "description": "Switch the box to the token (auth token)."
+              }
+            },
+            "network": true,
+            "timeout_s": 60,
+            "seals": [
+              "github_token"
+            ],
+            "sets": [
+              "auth"
+            ]
+          },
+          "status": {
+            "summary": "Show the mode, each credential's sealed state and who the box acts as on GitHub",
+            "credentials": [
+              "github_token",
+              "github_app_key"
+            ],
+            "network": true,
+            "timeout_s": 60
+          },
+          "test": {
+            "summary": "Test the credential of the GitHub mode in use (or the one `which` names) against GitHub",
+            "args": {
+              "which": {
+                "type": "string",
+                "description": "token or app (both when absent).",
+                "enum": [
+                  "token",
+                  "app"
+                ]
+              }
+            },
+            "credentials": [
+              "github_token",
+              "github_app_key"
+            ],
+            "network": true,
+            "timeout_s": 60
+          },
+          "token_help": {
+            "summary": "Show GitHub's pages that make a token for the box",
+            "timeout_s": 10
+          },
+          "use": {
+            "summary": "Test the App's key or the token with GitHub, then switch to it",
+            "write": true,
+            "sensitive": true,
+            "args": {
+              "mode": {
+                "type": "string",
+                "description": "app or token.",
+                "enum": [
+                  "app",
+                  "token"
+                ]
+              }
+            },
+            "credentials": [
+              "github_token",
+              "github_app_key"
+            ],
+            "network": true,
+            "timeout_s": 60,
+            "sets": [
+              "auth"
+            ]
+          },
+          "whoami": {
+            "summary": "Show the person who set the box up: the App's owner when it is a person",
+            "credentials": [
+              "github_app_key"
+            ],
+            "network": true,
+            "timeout_s": 30
+          }
+        },
+        "commands": {
+          "word": "github",
+          "summary": "show the box's GitHub connection and repository access",
+          "default": "repos.host",
+          "verbs": {
+            "app": {
+              "summary": "test an App's key, seal it and switch to it",
+              "op": "set_app",
+              "files": {
+                "key": "key"
+              }
+            },
+            "setup": {
+              "summary": "connect the box to GitHub (asks for an App or a token)",
+              "setup": true
+            },
+            "token": {
+              "summary": "test a token, seal it and switch to it",
+              "op": "set_token",
+              "args": {
+                "use": true
+              },
+              "files": {
+                "token": "token-file"
+              }
+            }
+          }
+        },
+        "setup": {
+          "title": "Connect the box to GitHub",
+          "question": "Connect the box to GitHub now?",
+          "choose": "How should the box sign in to GitHub?",
+          "choices": [
+            {
+              "label": "A new GitHub App (recommended)",
+              "detail": "Made on GitHub's page in your browser, through the box's web UI; its key goes to the box only.",
+              "steps": [
+                {
+                  "handoff": "app_begin",
+                  "ask": [
+                    "owner",
+                    "org",
+                    "workflows"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "A GitHub App you have",
+              "detail": "Its App ID, and its private key's .pem file on this machine.",
+              "steps": [
+                {
+                  "show": "app_help"
+                },
+                {
+                  "op": "set_app",
+                  "ask": [
+                    "app_id",
+                    "key"
+                  ],
+                  "files": {
+                    "key": "key"
+                  },
+                  "retry": true
+                },
+                {
+                  "show": "app_reach"
+                }
+              ]
+            },
+            {
+              "label": "A token",
+              "detail": "A classic token with the repo scope, or a fine-grained one.",
+              "steps": [
+                {
+                  "show": "token_help"
+                },
+                {
+                  "op": "set_token",
+                  "ask": [
+                    "token"
+                  ],
+                  "args": {
+                    "use": true
+                  },
+                  "retry": true
+                }
+              ]
+            }
+          ],
+          "then": "repos.host",
+          "person": "whoami"
+        }
+      },
+      "inputs": {
+        "abox-github-repo-host-1.socket": "<INPUTS>",
+        "abox-github-trigger-1.socket": "<INPUTS>",
+        "abox-github.service": "<INPUTS>"
+      },
+      "journal": [
+        {
+          "n": 21,
+          "kind": "page",
+          "key": "github",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 22,
+          "kind": "file",
+          "key": "/etc/abox/pages/github/app.js",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 23,
+          "kind": "file",
+          "key": "/etc/abox/pages/github/index.html",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 24,
+          "kind": "file",
+          "key": "/etc/abox/pages/github/page.css",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 25,
+          "kind": "file",
+          "key": "/etc/abox/pages/github/repos.js",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 26,
+          "kind": "file",
+          "key": "/etc/abox/pages/github/view.js",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 27,
+          "kind": "credential",
+          "key": "github_app_key",
+          "data": {
+            "keep_with_data": true
+          },
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 28,
+          "kind": "credential",
+          "key": "github_token",
+          "data": {
+            "keep_with_data": true
+          },
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 29,
+          "kind": "unit",
+          "key": "abox-github-repo-host-1.socket",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 30,
+          "kind": "unit",
+          "key": "abox-github-trigger-1.socket",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 31,
+          "kind": "unit",
+          "key": "abox-github.service",
+          "undo": "remove",
+          "gen": 1
+        }
+      ]
+    },
+    "hindsight": {
+      "v": 3,
+      "origin": "abox",
+      "version": "2.3.0",
+      "options_hash": "sha256:8f76cf33574206059d697e3573ff4c290d26bc2619306875f73fd822ad9285c7",
+      "status": "installed",
+      "digest": "<DIGEST>",
+      "manifest": {
+        "id": "hindsight",
+        "version": "2.3.0",
+        "name": "Memory",
+        "description": "Long-term memory for the agents: Hindsight and its PostgreSQL in Docker, and its plugin for Claude and for OpenCode.",
+        "icon": "icon.png",
+        "notice": "Memory costs are not included; check your provider.",
+        "requires": [
+          "docker"
+        ],
+        "options": {
+          "llm": {
+            "type": "object",
+            "description": "Memory's own model; without one, the small model, else the default model.",
+            "properties": {
+              "base_url": {
+                "type": "string",
+                "description": "An OpenAI-compatible endpoint, for a provider abox does not know.",
+                "format": "http-url"
+              },
+              "model": {
+                "type": "string",
+                "description": "The model's id at that provider.",
+                "format": "non-empty"
+              },
+              "provider": {
+                "type": "string",
+                "description": "The provider's id.",
+                "format": "provider-id"
+              },
+              "reasoning": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "description": "How much the model reasons."
+              }
+            },
+            "required": [
+              "provider",
+              "model"
+            ]
+          },
+          "ports": {
+            "type": "object",
+            "description": "Memory's ports on the box's loopback: its web UI's and its API's.",
+            "properties": {
+              "api": {
+                "type": "number",
+                "default": 8888,
+                "description": "The API's port, which the agents' plugin calls.",
+                "format": "port"
+              },
+              "ui": {
+                "type": "number",
+                "default": 9999,
+                "description": "The web UI's port.",
+                "format": "port"
+              }
+            }
+          }
+        },
+        "credentials": {
+          "hindsight_db_password": {
+            "generate": "hex32",
+            "unless_data": "/var/lib/hindsight/postgres",
+            "keep_with_data": true
+          }
+        },
+        "models": {
+          "llm": {
+            "option": "llm",
+            "apis": [
+              "openai",
+              "anthropic",
+              "gemini"
+            ]
+          }
+        },
+        "capabilities": {
+          "docker": {
+            "images": {
+              "db": "docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47",
+              "hindsight": "ghcr.io/taseenb/abox-hindsight:1.2.3-slim-onnx@sha256:0c56468904ba4f414618237b884396a4e9fb188dfed33371e7c787ec9389fdf6"
+            }
+          }
+        },
+        "services": {
+          "hindsight": {
+            "run": [
+              "{{node}}",
+              "{{ext.dir}}/compose.ts",
+              "up"
+            ],
+            "stop": [
+              "{{node}}",
+              "{{ext.dir}}/compose.ts",
+              "stop"
+            ],
+            "type": "oneshot",
+            "as": "root",
+            "env": {
+              "HINDSIGHT_API_PORT": "{{options.ports.api}}",
+              "HINDSIGHT_LLM_API": "{{models.llm.api}}",
+              "HINDSIGHT_LLM_BASE_URL": "{{models.llm.base_url}}",
+              "HINDSIGHT_LLM_CREDENTIAL": "{{models.llm.credential}}",
+              "HINDSIGHT_LLM_MODEL": "{{models.llm.model}}",
+              "HINDSIGHT_LLM_PROVIDER": "{{models.llm.provider}}",
+              "HINDSIGHT_LLM_REASONING": "{{models.llm.reasoning}}",
+              "HINDSIGHT_UI_PORT": "{{options.ports.ui}}"
+            },
+            "credentials": [
+              "hindsight_db_password"
+            ],
+            "models": [
+              "llm"
+            ],
+            "timeout": 900
+          }
+        },
+        "provides": {
+          "memory@1": {
+            "service": "hindsight",
+            "url": "http://127.0.0.1:{{options.ports.api}}"
+          }
+        },
+        "checks": [
+          {
+            "name": "memory",
+            "timeout": 30
+          }
+        ],
+        "resources": {
+          "disk_gib": 4,
+          "mem_gib": 2
+        },
+        "data": {
+          "dirs": [
+            "/var/lib/hindsight",
+            "/var/backups/hindsight"
+          ],
+          "owners": {
+            "/var/lib/hindsight/hf-cache": 1000,
+            "/var/lib/hindsight/postgres": 999
+          },
+          "backup": true,
+          "restore": true,
+          "scheduled": true
+        },
+        "harness": {
+          "claude-code": {
+            "plugins": [
+              {
+                "name": "hindsight-claude-code",
+                "url": "https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.8.8.tgz",
+                "sha256": "d23126d1d69df6d60c9ff8f421b01de8c450cab49eed03e14c9d66d5a84ead81",
+                "dir": "~/.hindsight/claude-code",
+                "entry": "index.js",
+                "config": {
+                  "content": {
+                    "serverMode": "self-hosted",
+                    "apiUrl": "http://127.0.0.1:{{options.ports.api}}",
+                    "optInOnly": true,
+                    "optInPaths": [],
+                    "autoUpdate": false,
+                    "codebaseSurvey": false,
+                    "harnesses": {
+                      "claude-code": {
+                        "disabled": false
+                      }
+                    }
+                  },
+                  "target": "~/.hindsight/coding-agent.json",
+                  "trees": "optInPaths",
+                  "folders": {
+                    "key": "mapPathToBank",
+                    "name": "coding-agent::{name}"
+                  }
+                },
+                "hooks": {
+                  "SessionStart": [
+                    {
+                      "run": "dist/claude-sessionstart-hook.js",
+                      "timeout": 30
+                    }
+                  ],
+                  "Stop": [
+                    {
+                      "run": "dist/claude-stop-hook.js",
+                      "timeout": 60
+                    }
+                  ],
+                  "UserPromptSubmit": [
+                    {
+                      "run": "dist/claude-hook.js",
+                      "timeout": 30
+                    }
+                  ]
+                },
+                "mcp_servers": {
+                  "hindsight": {
+                    "run": "dist/mcp-server.js",
+                    "env": {
+                      "HINDSIGHT_MCP_HARNESS": "claude-code"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "opencode": {
+            "plugins": [
+              {
+                "name": "hindsight-opencode2",
+                "url": "https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.8.8.tgz",
+                "sha256": "d23126d1d69df6d60c9ff8f421b01de8c450cab49eed03e14c9d66d5a84ead81",
+                "dir": "~/.hindsight/coding-agents",
+                "entry": "index.js",
+                "config": {
+                  "content": {
+                    "serverMode": "self-hosted",
+                    "apiUrl": "http://127.0.0.1:{{options.ports.api}}",
+                    "optInOnly": true,
+                    "optInPaths": [],
+                    "autoUpdate": false,
+                    "harnesses": {
+                      "opencode": {
+                        "disabled": false
+                      }
+                    }
+                  },
+                  "target": "~/.hindsight/coding-agent.json",
+                  "trees": "optInPaths",
+                  "folders": {
+                    "key": "mapPathToBank",
+                    "name": "coding-agent::{name}"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "web": {
+          "ops": [
+            "ext.status",
+            "ext.list",
+            "model.show",
+            "provider.list",
+            "repos.list",
+            "backup.status"
+          ]
+        }
+      },
+      "inputs": {
+        "abox-hindsight.service": "<INPUTS>"
+      },
+      "journal": [
+        {
+          "n": 32,
+          "kind": "data-dir",
+          "key": "/var/lib/hindsight",
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 33,
+          "kind": "data-dir",
+          "key": "/var/backups/hindsight",
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 34,
+          "kind": "data-dir",
+          "key": "/var/lib/hindsight/hf-cache",
+          "data": {
+            "owner": 1000
+          },
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 35,
+          "kind": "data-dir",
+          "key": "/var/lib/hindsight/postgres",
+          "data": {
+            "owner": 999
+          },
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 36,
+          "kind": "image",
+          "key": "docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47",
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 37,
+          "kind": "image",
+          "key": "ghcr.io/taseenb/abox-hindsight:1.2.3-slim-onnx@sha256:0c56468904ba4f414618237b884396a4e9fb188dfed33371e7c787ec9389fdf6",
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 38,
+          "kind": "compose",
+          "key": "abox-hindsight",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 39,
+          "kind": "page",
+          "key": "hindsight",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 40,
+          "kind": "file",
+          "key": "/etc/abox/pages/hindsight/app.js",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 41,
+          "kind": "file",
+          "key": "/etc/abox/pages/hindsight/index.html",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 42,
+          "kind": "credential",
+          "key": "hindsight_db_password",
+          "data": {
+            "keep_with_data": true
+          },
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 43,
+          "kind": "unit",
+          "key": "abox-hindsight.service",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 44,
+          "kind": "plugin",
+          "key": "hindsight-claude-code",
+          "data": {
+            "sha256": "d23126d1d69df6d60c9ff8f421b01de8c450cab49eed03e14c9d66d5a84ead81",
+            "dir": "~/.hindsight/claude-code",
+            "harness": "claude-code"
+          },
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 45,
+          "kind": "plugin-config",
+          "key": "~/.hindsight/coding-agent.json",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 46,
+          "kind": "plugin",
+          "key": "hindsight-opencode2",
+          "data": {
+            "sha256": "d23126d1d69df6d60c9ff8f421b01de8c450cab49eed03e14c9d66d5a84ead81",
+            "dir": "~/.hindsight/coding-agents",
+            "harness": "opencode"
+          },
+          "undo": "remove",
+          "gen": 1
+        }
+      ]
+    },
+    "opencode": {
+      "v": 3,
+      "origin": "abox",
+      "version": "1.10.0",
+      "options_hash": "sha256:311d0b57b5aef1626e2e84a708717bec83245f1cdb2c522054c9ff6684412097",
+      "status": "installed",
+      "digest": "<DIGEST>",
+      "manifest": {
+        "id": "opencode",
+        "version": "1.10.0",
+        "name": "OpenCode",
+        "description": "The OpenCode harness: OpenCode's server, run as the agents, serving agent-harness@1 to agentd.",
+        "icon": "icon.png",
+        "options": {
+          "models": {
+            "type": "object",
+            "description": "The model choice: the default model, the small one (titles, and an extension's model without its own) and each role's own, provider/model or provider/model#variant; a role without one takes the default.",
+            "properties": {
+              "abox": {
+                "type": "string",
+                "description": "The abox agent's model: `abox ask`'s answers; unset: the default model.",
+                "format": "model-ref"
+              },
+              "default": {
+                "type": "string",
+                "description": "The default model.",
+                "format": "model-ref"
+              },
+              "roles": {
+                "type": "object",
+                "description": "A role's own model.",
+                "properties": {
+                  "builder": {
+                    "type": "string",
+                    "description": "The builder role's model.",
+                    "format": "model-ref"
+                  },
+                  "explorer": {
+                    "type": "string",
+                    "description": "The explorer role's model: the answers to questions.",
+                    "format": "model-ref"
+                  },
+                  "lead": {
+                    "type": "string",
+                    "description": "The lead role's model.",
+                    "format": "model-ref"
+                  },
+                  "reviewer": {
+                    "type": "string",
+                    "description": "The reviewer role's model.",
+                    "format": "model-ref"
+                  },
+                  "triage": {
+                    "type": "string",
+                    "description": "The triage role's model.",
+                    "format": "model-ref"
+                  }
+                }
+              },
+              "small": {
+                "type": "string",
+                "description": "The small model: session titles, and an extension's model without its own.",
+                "format": "model-ref"
+              }
+            }
+          }
+        },
+        "packages": {
+          "npm": [
+            {
+              "name": "@opencode/cli-{target}",
+              "version": "2.4.1",
+              "integrity": {
+                "linux-arm64": "sha512-olNKfoAuHaDtHrWrlqxh2RPSonSfAZPGJlru7tMNeNTlHyLSrTbDe/+HJ6vdYRp7g4yKLSQ8SG264U/IC7Pgtw==",
+                "linux-x64": "sha512-FYQAnneVlLmqy862674vvRVkj8yHuZAFHJGV3UCGQxo8aKG58IHPKrspbxruVajnIEpb0t8PeO63H/oW4vJG5A=="
+              },
+              "to": "/opt/abox/opencode/"
+            },
+            {
+              "name": "@opencode/client",
+              "version": "2.4.1",
+              "integrity": {
+                "any": "sha512-VKMsNqK8p8EplzwhS3rKBtnBR08Xiz76r6yJ/eZ/7hNF5CTdvWVEjVKZB6dTp5CJ/fyGJBaVPtSPiBaNmhWU+g=="
+              },
+              "to": "/opt/abox/opencode/client/"
+            }
+          ]
+        },
+        "credentials": {
+          "opencode_server_password": {
+            "generate": "hex32"
+          }
+        },
+        "services": {
+          "opencode": {
+            "run": [
+              "{{node}}",
+              "{{ext.dir}}/src/server.ts",
+              "{{provides.agent-harness@1}}"
+            ],
+            "as": "agents",
+            "env": {
+              "DISABLE_ERROR_REPORTING": "1",
+              "DISABLE_TELEMETRY": "1",
+              "DO_NOT_TRACK": "1",
+              "NO_COLOR": "1",
+              "OPENCODE_CONFIG_DIR": "/etc/abox/opencode",
+              "OPENCODE_DB": "{{agents.home}}/.local/share/abox/opencode/opencode.db",
+              "OPENCODE_DISABLE_AUTOUPDATE": "1",
+              "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+              "OTEL_SDK_DISABLED": "true"
+            },
+            "credentials": [
+              "opencode_server_password"
+            ]
+          }
+        },
+        "provides": {
+          "agent-harness@1": {
+            "service": "opencode",
+            "revision": 2,
+            "reserved_home": [
+              "~/.config/opencode",
+              "~/.local/share/opencode",
+              "~/.local/state/opencode",
+              "~/.local/share/abox/opencode",
+              "~/.cache/opencode"
+            ],
+            "env_prefixes": [
+              "OPENCODE_"
+            ],
+            "alias": "opencode",
+            "admin": {
+              "dir": "opencode",
+              "kinds": {
+                "agent": ".md",
+                "command": ".md",
+                "config": "opencode.jsonc",
+                "plugin": ".js .ts"
+              }
+            },
+            "session": {
+              "tui": {
+                "run": "bin/opencode-tui-wrapper",
+                "folder_arg": true,
+                "env": [
+                  "OPENCODE_DISABLE_AUTOUPDATE=1"
+                ]
+              },
+              "server": {
+                "run": "bin/opencode-server-wrapper",
+                "binary": "/opt/abox/opencode/bin/opencode",
+                "reads": [
+                  "opencode.jsonc",
+                  "AGENTS.md"
+                ],
+                "keys": true,
+                "env": [
+                  "OPENCODE_CONFIG_DIR={{config_dir}}/session",
+                  "OPENCODE_DB={{home}}/.local/share/abox/opencode/opencode.db",
+                  "OPENCODE_DISABLE_PROJECT_CONFIG=1",
+                  "OPENCODE_DISABLE_AUTOUPDATE=1"
+                ]
+              },
+              "prefs": [
+                {
+                  "path": ".config/opencode/tui.json",
+                  "max": 16384,
+                  "json": true
+                }
+              ],
+              "cost": {
+                "server": {
+                  "path": "/api/experimental/session/stats?tools=none",
+                  "user": "opencode",
+                  "at": [
+                    "data",
+                    "cost"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "data": {
+          "dirs": [
+            "~/.local/share/abox/opencode"
+          ],
+          "backup": true,
+          "restore": true,
+          "scheduled": true
+        },
+        "agents": {
+          "path": [
+            "/opt/abox/opencode/bin"
+          ]
+        },
+        "web": {
+          "ops": [
+            "harness.files_list",
+            "harness.files_read",
+            "harness.files_write",
+            "harness.files_remove"
+          ]
+        }
+      },
+      "inputs": {
+        "abox-opencode-agent-harness-1.socket": "<INPUTS>",
+        "abox-opencode.service": "<INPUTS>"
+      },
+      "journal": [
+        {
+          "n": 47,
+          "kind": "data-dir",
+          "key": "~/.local/share/abox/opencode",
+          "undo": "purge",
+          "gen": 1
+        },
+        {
+          "n": 48,
+          "kind": "page",
+          "key": "opencode",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 49,
+          "kind": "file",
+          "key": "/etc/abox/pages/opencode/app.js",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 50,
+          "kind": "file",
+          "key": "/etc/abox/pages/opencode/index.html",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 51,
+          "kind": "file",
+          "key": "/etc/abox/pages/opencode/page.css",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 52,
+          "kind": "credential",
+          "key": "opencode_server_password",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 53,
+          "kind": "unit",
+          "key": "abox-opencode-agent-harness-1.socket",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 54,
+          "kind": "unit",
+          "key": "abox-opencode.service",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 55,
+          "kind": "file",
+          "key": "/opt/abox/opencode/bin/opencode",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 56,
+          "kind": "file",
+          "key": "/opt/abox/opencode/.abox-npm",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 57,
+          "kind": "file",
+          "key": "/opt/abox/opencode/client/bin/opencode",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 58,
+          "kind": "file",
+          "key": "/opt/abox/opencode/client/.abox-npm",
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 59,
+          "kind": "agents",
+          "key": "agents",
+          "data": {
+            "path": [
+              "<ROOT>/opt/abox/opencode/bin"
+            ]
+          },
+          "undo": "remove",
+          "gen": 1
+        },
+        {
+          "n": 60,
+          "kind": "agents",
+          "key": "dev",
+          "data": {
+            "path": [
+              "<ROOT>/opt/abox/opencode/bin"
+            ]
+          },
+          "undo": "remove",
+          "gen": 1
+        }
+      ]
+    }
+  },
+  "journal_n": 60,
+  "core": {
+    "harness_restart": {
+      "opencode": [
+        "ask",
+        "commands",
+        "opencode.jsonc",
+        "plugins"
+      ]
+    },
+    "units": {
+      "abox-agentd.service": {
+        "inputs": {
+          "capacity:agentd": "<INPUTS>",
+          "config:agentd": "<INPUTS>",
+          "credentials": "<INPUTS>",
+          "file:provider-env": "<INPUTS>",
+          "providers": "<INPUTS>",
+          "unit": "<INPUTS>"
+        }
+      },
+      "abox-opencode.service": {
+        "inputs": {
+          "file:opencode/ask": "<INPUTS>",
+          "file:opencode/commands": "<INPUTS>",
+          "file:opencode/opencode.jsonc": "<INPUTS>",
+          "file:opencode/plugins": "<INPUTS>",
+          "file:provider-env": "<INPUTS>"
+        }
+      },
+      "abox-web.service": {
+        "inputs": {
+          "credentials": "<INPUTS>",
+          "unit": "<INPUTS>"
+        }
+      }
+    }
+  }
+}
+--- etc/abox/config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "docker": {},
+    "hindsight": {},
+    "github": {
+      "auth": "token"
+    }
+  }
+}
+--- home/tester/.abox/config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "docker": {},
+    "hindsight": {},
+    "github": {
+      "auth": "token"
+    }
+  }
+}
+--- home/abox/.local/state/abox/state.json
+{"schema_version":1,"marker":"before-upgrade"}
+--- opt/abox/VERSION
+<VERSION>

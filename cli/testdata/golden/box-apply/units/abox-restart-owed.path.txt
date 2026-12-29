@@ -1,0 +1,13 @@
+[Unit]
+Description=abox restarts owed to the runs in flight (agentd says it has none in flight)
+Documentation=file://<ROOT>/opt/abox/README.md
+
+[Path]
+# agentd writes idle in its state folder while a restart is owed (<ROOT>/etc/abox/restart-owed lists the units) and no run
+# is in flight. The service trusts neither file: it restarts only what the owed file lists, and only if status.json shows
+# no run.
+PathExists=<ROOT>/home/abox/.local/state/abox/idle
+Unit=abox-restart-owed.service
+
+[Install]
+WantedBy=paths.target

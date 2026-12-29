@@ -1,0 +1,3 @@
+#!/bin/sh
+# the tests answer for it (the fake runner); on a box it would read the request on stdin and print one JSON answer
+echo '{"result": {}}'

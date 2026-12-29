@@ -1,0 +1,37 @@
+# args: ext remove opencode --yes
+# exit: 0
+--- stdout
+✓ Applied · agentd restarted
+removed opencode
+Its data is kept on the box. Run sudo abox ext purge opencode to delete it
+--- stderr
+no OpenCode database: nothing to back up
+--- calls
+systemctl list-units --type=service --state=active --plain --no-legend abox-dev-session-opencode-*.service
+systemctl list-units --type=service --state=active --plain --no-legend abox-dev-session-opencode-*.service
+systemctl --version
+systemctl list-units --type=service --state=active --plain --no-legend abox-dev-session-opencode-*.service
+systemctl is-active --quiet abox-opencode.service
+systemctl list-units --type=service --state=active --plain --no-legend abox-dev-session-opencode-*.service
+systemctl list-units --type=service --state=active --plain --no-legend abox-dev-session-opencode-*.service
+systemctl --version
+systemctl list-units --type=service --state=active --plain --no-legend abox-dev-session-opencode-*.service
+systemctl is-active --quiet abox-opencode.service
+systemctl list-units --type=service --state=active --plain --no-legend abox-dev-session-opencode-*.service
+systemctl daemon-reload
+systemctl enable abox-firewall.service
+systemctl reload-or-restart abox-firewall.service
+systemctl list-units --type=service --state=active --plain --no-legend abox-dev-session-opencode-*.service
+systemctl disable --now abox-opencode.service
+systemctl disable --now abox-opencode-agent-harness-1.socket
+systemctl daemon-reload
+systemctl reset-failed abox-opencode.service
+systemctl reset-failed abox-opencode-agent-harness-1.socket
+systemctl daemon-reload
+systemctl enable --now abox-workspace.socket
+systemctl daemon-reload
+systemctl enable --now abox-backup.timer
+systemctl enable --now abox-restart-owed.path
+systemctl daemon-reload
+systemctl enable abox-agentd.service
+systemctl restart abox-agentd.service

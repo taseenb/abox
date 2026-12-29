@@ -1,0 +1,54 @@
+# as uninstall/yes
+# args: uninstall --yes --purge-packages
+# exit: 0
+--- stdout
+Uninstall plan
+  remove  the accounts abox, abox-agent, abox-dev and abox-web, with their homes
+  remove  the extensions docker, github, hindsight and opencode
+  remove  the tool tree <ROOT>/opt/abox, the configuration <ROOT>/etc/abox and abox's 25 units
+  remove  the credentials abox sealed, but those kept with an extension's data
+  remove  the packages abox installed: apt-transport-https, ca-certificates, curl, git, gnupg, libatomic1, nftables and rsync
+  keep    the extensions' data and their credentials (revoke those where they were made)
+  keep    the logs <ROOT>/var/log/abox
+  keep    the admin's configuration <ROOT>/home/tester/.abox
+✓ Removed the extensions docker, github, hindsight and opencode
+✓ Removed abox's units and credentials
+✓ Removed the tool tree and abox's files
+✓ Removed the accounts
+✓ Removed the packages abox installed
+abox is uninstalled. What it kept is listed in <ROOT>/var/lib/abox/retained.json.
+Next: to delete it, run sudo ./uninstall.sh --purge-retained in a release tree (the abox command is gone).
+That command leaves the admin's configuration <ROOT>/home/tester/.abox.
+--- calls: changed
+ groupdel abox-harness-opencode
++apt-get remove -y apt-transport-https
++apt-get remove -y ca-certificates
++apt-get remove -y curl
++apt-get remove -y git
++apt-get remove -y gnupg
++apt-get remove -y libatomic1
++apt-get remove -y nftables
++apt-get remove -y rsync
+--- var/lib/abox/retained.json
+{
+  "schema": "abox/retained@1",
+  "schema_version": 1,
+  "install_id": "<UUID>",
+  "uninstalled_at": "<TIME>",
+  "paths": [
+    "<ROOT>/var/backups/abox",
+    "<ROOT>/var/lib/abox/skills",
+    "<ROOT>/var/log/abox"
+  ],
+  "credentials": [
+    "github_token",
+    "hindsight_db_password"
+  ],
+  "packages": [],
+  "apt_sources": [],
+  "extension_data": [
+    "<ROOT>/var/backups/hindsight",
+    "<ROOT>/var/lib/hindsight"
+  ],
+  "credential_key": "host"
+}

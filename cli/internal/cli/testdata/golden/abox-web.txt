@@ -1,0 +1,24 @@
+usage: abox web [options]
+
+open the box's web UI and log in
+
+Opens an SSH tunnel and a login link (works once, 5 minutes), until Ctrl-C or abox web close. With
+several boxes and none named: one page of all. On the box: the tunnel's command and link.
+
+examples:
+  abox -b prod web --detach
+
+options:
+  --detach       keep the tunnel open in the background
+  --json         print JSON
+  --no-login     open the page without a new login
+  --open PATH    open PATH after login: /tasks/KEY, /settings/x/ID, /config/extensions?op=ID.NAME
+  --print        print the login link, not open it
+  -v, --verbose  print more detail (files, checks, restarts)
+  -h, --help     show this help
+
+commands:
+  web close    close the box's web tunnel
+  web status   show the web tunnel and the UI's service
+  web enable   turn the web UI on and keep it on after reboots
+  web disable  turn the web UI off and keep it off after upgrades

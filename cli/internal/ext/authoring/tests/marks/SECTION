@@ -1,0 +1,11 @@
+## The contract
+
+The extension serves a contract of abox's registry: HTTP/1.1 over a Unix socket, under a versioned name, which abox's
+core uses. abox's docs say how to write a provider (https://abox.my/docs/guide/contracts/). The contract itself is
+`contracts/NAME@MAJOR/README.md` in abox's repository.
+
+Its tests run on your machine with Node 26, nothing else (no box, no npm install):
+
+```sh
+npm test    # node --test test/*.test.ts
+```

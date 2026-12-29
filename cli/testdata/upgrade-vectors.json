@@ -1,0 +1,492 @@
+[
+  {
+    "class": "snapshot-doc",
+    "args": {
+      "name": "minimal",
+      "to": "0.0.1-golden",
+      "admin": false,
+      "state": false,
+      "dump": false,
+      "active": "",
+      "enabled": "",
+      "suffix": ""
+    },
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": null,\n  \"state_backup\": null,\n  \"data_dump\": null,\n  \"active_units\": [],\n  \"enabled_units\": [],\n  \"status\": \"in-progress\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-doc",
+    "args": {
+      "name": "full",
+      "to": "0.0.1-golden",
+      "admin": true,
+      "state": true,
+      "dump": true,
+      "active": "abox-opencode.service abox-agentd.service abox-web.service abox-hindsight.service",
+      "enabled": "abox-opencode.service abox-agentd.service abox-agentd.timer abox-web.service abox-hindsight.service abox-hindsight-backup.timer",
+      "suffix": ""
+    },
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-agentd.timer\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"status\": \"in-progress\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-doc",
+    "args": {
+      "name": "active-only",
+      "to": "1.2.3",
+      "admin": false,
+      "state": true,
+      "dump": false,
+      "active": "abox-agentd.timer abox-hindsight-backup.timer",
+      "enabled": "",
+      "suffix": ""
+    },
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"1.2.3\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": null,\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": null,\n  \"active_units\": [\n    \"abox-agentd.timer\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"enabled_units\": [],\n  \"status\": \"in-progress\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-doc",
+    "args": {
+      "name": "odd-version",
+      "to": "zoë \"quoted\" \\ back",
+      "admin": true,
+      "state": false,
+      "dump": true,
+      "active": "abox-web.service",
+      "enabled": "abox-web.service",
+      "suffix": ""
+    },
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"zoë \\\"quoted\\\" \\\\ back\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": null,\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-web.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-web.service\"\n  ],\n  \"status\": \"in-progress\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-doc",
+    "args": {
+      "name": "odd-dir",
+      "to": "0.0.1",
+      "admin": true,
+      "state": true,
+      "dump": false,
+      "active": "",
+      "enabled": "",
+      "suffix": ".1-zoë"
+    },
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1\",\n  \"source\": \"<BOX>/src.1-zoë\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z.1-zoë\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z.1-zoë/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z.1-zoë/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z.1-zoë/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z.1-zoë/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z.1-zoë/state.json\",\n  \"data_dump\": null,\n  \"active_units\": [],\n  \"enabled_units\": [],\n  \"status\": \"in-progress\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-doc",
+    "args": {
+      "name": "unknown-version",
+      "to": "",
+      "admin": false,
+      "state": false,
+      "dump": false,
+      "active": "",
+      "enabled": "",
+      "suffix": ""
+    },
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"unknown\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": null,\n  \"state_backup\": null,\n  \"data_dump\": null,\n  \"active_units\": [],\n  \"enabled_units\": [],\n  \"status\": \"in-progress\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-status",
+    "args": {
+      "name": "full-ok",
+      "args": [
+        "ok"
+      ]
+    },
+    "input": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-agentd.timer\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"status\": \"in-progress\"\n}\n",
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-agentd.timer\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"status\": \"ok\",\n  \"finished_at\": \"2026-11-14T01:02:03Z\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-status",
+    "args": {
+      "name": "minimal-ok",
+      "args": [
+        "ok"
+      ]
+    },
+    "input": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": null,\n  \"state_backup\": null,\n  \"data_dump\": null,\n  \"active_units\": [],\n  \"enabled_units\": [],\n  \"status\": \"in-progress\"\n}\n",
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": null,\n  \"state_backup\": null,\n  \"data_dump\": null,\n  \"active_units\": [],\n  \"enabled_units\": [],\n  \"status\": \"ok\",\n  \"finished_at\": \"2026-11-14T01:02:03Z\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-status",
+    "args": {
+      "name": "reordered-ok",
+      "args": [
+        "ok"
+      ]
+    },
+    "input": "{\"b\":1,\"a\":2,\"status\":\"in-progress\",\"finished_at\":\"earlier\"}\n",
+    "output": "{\n  \"b\": 1,\n  \"a\": 2,\n  \"status\": \"ok\",\n  \"finished_at\": \"2026-11-14T01:02:03Z\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-status",
+    "args": {
+      "name": "full-failed",
+      "args": [
+        "failed"
+      ]
+    },
+    "input": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-agentd.timer\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"status\": \"in-progress\"\n}\n",
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-agentd.timer\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"status\": \"failed\",\n  \"finished_at\": \"2026-11-14T01:02:03Z\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-status",
+    "args": {
+      "name": "minimal-failed",
+      "args": [
+        "failed"
+      ]
+    },
+    "input": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": null,\n  \"state_backup\": null,\n  \"data_dump\": null,\n  \"active_units\": [],\n  \"enabled_units\": [],\n  \"status\": \"in-progress\"\n}\n",
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": null,\n  \"state_backup\": null,\n  \"data_dump\": null,\n  \"active_units\": [],\n  \"enabled_units\": [],\n  \"status\": \"failed\",\n  \"finished_at\": \"2026-11-14T01:02:03Z\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-status",
+    "args": {
+      "name": "reordered-failed",
+      "args": [
+        "failed"
+      ]
+    },
+    "input": "{\"b\":1,\"a\":2,\"status\":\"in-progress\",\"finished_at\":\"earlier\"}\n",
+    "output": "{\n  \"b\": 1,\n  \"a\": 2,\n  \"status\": \"failed\",\n  \"finished_at\": \"2026-11-14T01:02:03Z\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-status",
+    "args": {
+      "name": "unicode",
+      "args": [
+        "failed"
+      ]
+    },
+    "input": "{\"status\":\"in-progress\",\"note\":\"zoë   line\"}\n",
+    "output": "{\n  \"status\": \"failed\",\n  \"note\": \"zoë   line\",\n  \"finished_at\": \"2026-11-14T01:02:03Z\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-status",
+    "args": {
+      "name": "array",
+      "args": [
+        "failed"
+      ]
+    },
+    "input": "[1,2]\n",
+    "output": "[1,2]\n",
+    "stdout": "jq: error (at <WORK>/edit-snapshot-status-array/snapshot.json:1): Cannot index array with string \"status\"\n",
+    "status": 0
+  },
+  {
+    "class": "snapshot-status",
+    "args": {
+      "name": "not-json",
+      "args": [
+        "failed"
+      ]
+    },
+    "input": "not json\n",
+    "output": "not json\n",
+    "stdout": "parse error: Invalid numeric literal at line 1, column 4\n",
+    "status": 0
+  },
+  {
+    "class": "snapshot-status",
+    "args": {
+      "name": "absent",
+      "args": [
+        "failed"
+      ]
+    },
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-field",
+    "args": {
+      "name": "full-rollback-ok",
+      "args": [
+        "rollback",
+        "ok"
+      ]
+    },
+    "input": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-agentd.timer\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"status\": \"failed\",\n  \"finished_at\": \"2026-11-14T01:02:03Z\"\n}\n",
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-agentd.timer\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"status\": \"failed\",\n  \"finished_at\": \"2026-11-14T01:02:03Z\",\n  \"rollback\": \"ok\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-field",
+    "args": {
+      "name": "full-rollback-failed",
+      "args": [
+        "rollback",
+        "failed"
+      ]
+    },
+    "input": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-agentd.timer\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"status\": \"failed\",\n  \"finished_at\": \"2026-11-14T01:02:03Z\"\n}\n",
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-agentd.timer\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"status\": \"failed\",\n  \"finished_at\": \"2026-11-14T01:02:03Z\",\n  \"rollback\": \"failed\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-field",
+    "args": {
+      "name": "reordered",
+      "args": [
+        "rollback",
+        "ok"
+      ]
+    },
+    "input": "{\"b\":1,\"a\":2,\"status\":\"in-progress\",\"finished_at\":\"earlier\"}\n",
+    "output": "{\n  \"b\": 1,\n  \"a\": 2,\n  \"status\": \"in-progress\",\n  \"finished_at\": \"earlier\",\n  \"rollback\": \"ok\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-field",
+    "args": {
+      "name": "existing",
+      "args": [
+        "status",
+        "zoë"
+      ]
+    },
+    "input": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-agentd.timer\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"status\": \"in-progress\"\n}\n",
+    "output": "{\n  \"schema\": \"abox/upgrade@1\",\n  \"schema_version\": 1,\n  \"created_at\": \"2026-11-14T01:02:03Z\",\n  \"from_version\": \"0.5.8-dev\",\n  \"to_version\": \"0.0.1-golden\",\n  \"source\": \"<BOX>/src\",\n  \"snapshot_dir\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z\",\n  \"tree_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/tree\",\n  \"etc_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/etc\",\n  \"units_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/units\",\n  \"admin_config_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/admin-config.json\",\n  \"state_backup\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/state.json\",\n  \"data_dump\": \"<BOX>/var/lib/abox/upgrades/20261114T010203Z/backup/hindsight-20261114-010203.dump\",\n  \"active_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\"\n  ],\n  \"enabled_units\": [\n    \"abox-opencode.service\",\n    \"abox-agentd.service\",\n    \"abox-agentd.timer\",\n    \"abox-web.service\",\n    \"abox-hindsight.service\",\n    \"abox-hindsight-backup.timer\"\n  ],\n  \"status\": \"zoë\"\n}\n",
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "snapshot-field",
+    "args": {
+      "name": "array",
+      "args": [
+        "rollback",
+        "ok"
+      ]
+    },
+    "input": "[1,2]\n",
+    "output": "[1,2]\n",
+    "stdout": "jq: error (at <WORK>/edit-snapshot-field-array/snapshot.json:1): Cannot index array with string \"rollback\"\n",
+    "status": 0
+  },
+  {
+    "class": "snapshot-field",
+    "args": {
+      "name": "not-json",
+      "args": [
+        "rollback",
+        "ok"
+      ]
+    },
+    "input": "not json\n",
+    "output": "not json\n",
+    "stdout": "parse error: Invalid numeric literal at line 1, column 4\n",
+    "status": 0
+  },
+  {
+    "class": "snapshot-field",
+    "args": {
+      "name": "absent",
+      "args": [
+        "rollback",
+        "ok"
+      ]
+    },
+    "stdout": "",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "absent"
+    },
+    "stdout": "0",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "not-json"
+    },
+    "input": "not json",
+    "stdout": "0",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "empty"
+    },
+    "input": "",
+    "stdout": "0",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "schema2"
+    },
+    "input": "{\"schema_version\":2,\"assignee\":\"kept\"}",
+    "stdout": "2",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "schema3"
+    },
+    "input": "{\"schema_version\":3}",
+    "stdout": "3",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "no-version"
+    },
+    "input": "{\"admin_user\":\"tester\",\"repos\":[]}",
+    "stdout": "0",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "schema1-full"
+    },
+    "input": "{\"schema_version\":1,\"admin_user\":\"tester\",\"assignee\":\"bot\",\"repos\":[{\"slug\":\"o/r\"}],\"limits\":{\"max_fix_loops\":2,\"max_issues_per_cycle\":3,\"max_cost_per_run_usd\":2},\"ports\":{\"api\":8888,\"ui\":9999},\"workspace\":\"/home/abox/workspace\"}",
+    "stdout": "1",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "schema1-kept-limit"
+    },
+    "input": "{\"schema_version\":1,\"limits\":{\"max_cost_per_day_usd\":40,\"max_issues_per_cycle\":1}}",
+    "stdout": "1",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "schema1-mentions"
+    },
+    "input": "{\"schema_version\":1,\"mentions\":{\"prefix\":\"/robot\"},\"assignee\":\"x\"}",
+    "stdout": "1",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "schema1-limits-null"
+    },
+    "input": "{\"schema_version\":1,\"limits\":null}",
+    "stdout": "1",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "schema1-limits-array"
+    },
+    "input": "{\"schema_version\":1,\"limits\":[1,2]}",
+    "stdout": "1",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "schema0"
+    },
+    "input": "{\"schema_version\":0}",
+    "stdout": "0",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "version-string"
+    },
+    "input": "{\"schema_version\":\"1\",\"assignee\":\"x\"}",
+    "stdout": "0",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "version-float"
+    },
+    "input": "{\"schema_version\":1.5}",
+    "stdout": "0",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "version-negative"
+    },
+    "input": "{\"schema_version\":-1}",
+    "stdout": "0",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "unicode"
+    },
+    "input": "{\"schema_version\":1,\"note\":\"zoë   ✓\",\"big\":12345678901234567890}",
+    "stdout": "1",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "pretty"
+    },
+    "input": "{\n    \"schema_version\": 1,\n    \"z\": true,\n    \"a\": [ ]\n}\n",
+    "stdout": "1",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "array"
+    },
+    "input": "[1,2]",
+    "stdout": "0",
+    "status": 0
+  },
+  {
+    "class": "config-schema-version",
+    "args": {
+      "name": "string"
+    },
+    "input": "\"text\"",
+    "stdout": "0",
+    "status": 0
+  }
+]

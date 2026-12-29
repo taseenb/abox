@@ -1,0 +1,5 @@
+# args: provider logout myprov
+# exit: 0
+--- stdout
+✓ myprov's key removed (provider_myprov)
+--- stderr

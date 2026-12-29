@@ -1,0 +1,56 @@
+## abox-dev-scratch.service
+[Unit]
+Description=abox scratch cleanup (old files in the person's work/project.*/scratch folders)
+Documentation=file://<ROOT>/opt/abox/README.md
+
+# Installed with the person's account and removed with it by uninstall.
+# abox-dev-scratch.timer starts it once a day. It runs in the person's account, never as root: the folders are the
+# person's. In each project's <ROOT>/home/abox-dev/work/project.*/scratch folder it removes the files not changed for 7
+# days, then the empty folders not changed for 7 days. A repository's own scratch/ folder is the person's work: it is
+# never matched. A folder that fails is reported and the others are still cleaned. It stays on one file system and
+# follows no link. A box with no scratch folder is no error.
+# Its sandbox shows the work folder only, writable: no other home, no network, no privileges.
+# ($$ is a literal $ for the shell: systemd replaces $NAME itself.)
+[Service]
+Type=oneshot
+User=abox-dev
+Group=abox-dev
+ExecStart=/bin/sh -c 'rc=0; for d in "$$1"/project.*/scratch; do if [ -d "$$d" ] && [ ! -L "$$d" ]; then find "$$d" -xdev -mindepth 1 -mmin +10080 ! -type d -delete || rc=1; find "$$d" -xdev -mindepth 1 -type d -empty -mmin +10080 -delete || rc=1; fi; done; exit $$rc' sh <ROOT>/home/abox-dev/work
+SyslogIdentifier=abox-dev-scratch
+Nice=10
+IOSchedulingClass=idle
+UMask=0077
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindPaths=-<ROOT>/home/abox-dev/work
+ReadWritePaths=-<ROOT>/home/abox-dev/work
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX
+## abox-dev-scratch.timer
+[Unit]
+Description=abox daily scratch cleanup (old files in the person's work/project.*/scratch folders)
+Documentation=file://<ROOT>/opt/abox/README.md
+
+# Installed with the person's account and removed with it by uninstall.
+# It starts abox-dev-scratch.service once a day, within an hour of midnight, and after a boot when a day was missed.
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

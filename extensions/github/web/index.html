@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GitHub</title>
+  <link rel="stylesheet" href="/kit/abox.css">
+  <link rel="stylesheet" href="page.css">
+  <script src="/kit/abox.js"></script>
+  <script src="view.js" defer></script>
+  <script src="repos.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <section id="returned" class="section" aria-label="The new GitHub App" hidden></section>
+  <section class="section" aria-labelledby="credentials-title">
+    <div class="section-header">
+      <div>
+        <span class="icon" data-icon="credential"></span>
+        <div>
+          <h2 id="credentials-title">Credentials</h2>
+          <p id="mode">Reading the box's credentials…</p>
+        </div>
+      </div>
+    </div>
+    <div id="problem" class="alert error" role="alert" hidden></div>
+    <ul class="list" id="rows" aria-label="GitHub credentials" hidden></ul>
+    <p id="login" class="section-footer"></p>
+    <p id="said" class="section-footer" role="status"></p>
+  </section>
+  <section class="section" aria-labelledby="repos-title">
+    <div class="section-header">
+      <div>
+        <span class="icon" data-icon="repository"></span>
+        <div>
+          <h2 id="repos-title">Repositories</h2>
+          <p>What the box can do on each of its repositories, as <code>sudo abox github</code> shows it.</p>
+        </div>
+      </div>
+    </div>
+    <ul class="list" id="repos" aria-label="The box's repositories"></ul>
+    <p id="repos-line" class="section-footer"></p>
+  </section>
+</body>
+</html>

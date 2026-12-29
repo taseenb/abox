@@ -1,0 +1,5 @@
+# args: web status --json
+# exit: 0
+--- stdout
+{"installed":true,"enabled_choice":true,"active":"active","enabled":"enabled","port":49381,"listening":true,"version":"0.5.1-dev"}
+--- stderr

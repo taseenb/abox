@@ -1,0 +1,2 @@
+| `page.ts` | its page in abox's Settings (`/settings/x/__ID__`), one script on the page kit (`/kit/abox.js`, `/kit/abox.css`, `abox.ui`): abox writes its `index.html`; served sandboxed, it asks the box only for what `web.ops` declares (here `ext.status`, a read, and its own op `__ID__.hello`, with a form) |
+| `test/page.test.tsx` | the page's test (vitest with jsdom), on the kit's stub: `test/kit/` holds `stub.js`, `stub.d.ts` and the kit's `abox.js` beside it; `abox ext preview .` shows the page itself |

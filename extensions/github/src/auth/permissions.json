@@ -1,0 +1,4 @@
+{
+  "required": { "metadata": "read", "contents": "write", "issues": "write", "pull_requests": "write" },
+  "optional": { "workflows": "write" }
+}

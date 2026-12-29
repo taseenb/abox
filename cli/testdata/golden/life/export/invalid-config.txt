@@ -1,0 +1,11 @@
+# as uninstall/help
+# args: export --dir <ROOT>/exported
+# exit: 1
+--- stdout
+✗ not exported
+--- stderr
+<ROOT>/home/tester/.abox/config.json: schema 4 validation failed
+  admin_user: must be a non-empty string
+  repos: must be an array (it may be empty)
+  limits: must be an object
+abox: <ROOT>/home/tester/.abox/config.json is not valid. Run abox config validate

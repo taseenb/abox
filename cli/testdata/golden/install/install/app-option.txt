@@ -1,0 +1,128 @@
+# as install/fresh
+# args: --admin-user tester --option github.auth=app --credential github_app_key=<WORK>/github_app_key --credential provider_deepseek=<WORK>/provider_deepseek
+# exit: 0
+--- stdout
+✓ Preflight · 12 ok, 7 to do
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github app
+! Final check: the doctor found 7 warnings. See them with sudo abox doctor
+abox <VERSION> is installed in <ROOT>/opt/abox and runs as the service account abox. Open the web UI with sudo abox web.
+No harness was chosen, so the install added OpenCode. Add another with sudo abox ext add claude-code
+The box is on standby until you add a repository. Run sudo abox repos add, then sudo abox standby off
+log: <ROOT>/var/log/abox/install-<STAMP>.log
+--- calls: changed
+-systemd-run --wait --pipe --collect --quiet --unit=abox-op-github_test-<RAND> --property=DynamicUser=yes --property=User=github --property=RuntimeDirectory=github --property=RuntimeDirectoryMode=0700 --property=RuntimeDirectoryPreserve=yes --property=LoadCredentialEncrypted=github_token:<ROOT>/etc/credstore.encrypted/.rotate.<SUFFIX> --property=KillMode=mixed --property=SyslogIdentifier=abox-op-github --property=UMask=0077 --property=NoNewPrivileges=yes --property=PrivateTmp=yes --property=PrivateDevices=yes --property=ProtectHome=yes --property=ProtectSystem=strict --property=ProtectKernelTunables=yes --property=ProtectKernelModules=yes --property=ProtectKernelLogs=yes --property=ProtectControlGroups=yes --property=ProtectClock=yes --property=ProtectHostname=yes --property=RestrictNamespaces=yes --property=RestrictSUIDSGID=yes --property=RestrictRealtime=yes --property=LockPersonality=yes --property=SystemCallArchitectures=native --property=SystemCallFilter=@system-service --property=SystemCallErrorNumber=EPERM --property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_NET_BIND_SERVICE --property=TemporaryFileSystem=<ROOT>/run:ro <ROOT>/etc/abox:ro <ROOT>/var/lib:ro <ROOT>/var/backups:ro <ROOT>/var/log/abox:ro --property=BindReadOnlyPaths=-<ROOT>/run/systemd/journal -<ROOT>/run/systemd/notify -<ROOT>/run/systemd/resolve -<ROOT>/run/systemd/userdb <ROOT>/opt/abox/extensions/github -<ROOT>/etc/abox/ext/github -<ROOT>/run/credentials/abox-op-github_test-<RAND>.service --property=InaccessiblePaths=-<ROOT>/etc/credstore.encrypted -<ROOT>/etc/credstore -<ROOT>/etc/shadow -<ROOT>/etc/gshadow -<ROOT>/etc/ssh -<ROOT>/etc/sudoers -<ROOT>/etc/sudoers.d -<ROOT>/home/abox -<ROOT>/home/abox-agent -<ROOT>/home/tester --property=RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 --property=IPAddressDeny=127.0.0.0/8 ::1/128 169.254.0.0/16 fe80::/10 224.0.0.0/4 ff00::/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 255.255.255.255/32 fc00::/7 --property=RuntimeMaxSec=60 --setenv=PATH=/usr/sbin:/usr/bin:/sbin:/bin <ROOT>/opt/abox/node/current/bin/node <ROOT>/opt/abox/runner/src/extmain.ts op test <ROOT>/opt/abox/extensions/github/main.ts
++systemd-run --wait --pipe --collect --quiet --unit=abox-op-github_test-<RAND> --property=DynamicUser=yes --property=User=github --property=RuntimeDirectory=github --property=RuntimeDirectoryMode=0700 --property=RuntimeDirectoryPreserve=yes --property=LoadCredentialEncrypted=github_app_key:<ROOT>/etc/credstore.encrypted/.rotate.<SUFFIX> --property=KillMode=mixed --property=SyslogIdentifier=abox-op-github --property=UMask=0077 --property=NoNewPrivileges=yes --property=PrivateTmp=yes --property=PrivateDevices=yes --property=ProtectHome=yes --property=ProtectSystem=strict --property=ProtectKernelTunables=yes --property=ProtectKernelModules=yes --property=ProtectKernelLogs=yes --property=ProtectControlGroups=yes --property=ProtectClock=yes --property=ProtectHostname=yes --property=RestrictNamespaces=yes --property=RestrictSUIDSGID=yes --property=RestrictRealtime=yes --property=LockPersonality=yes --property=SystemCallArchitectures=native --property=SystemCallFilter=@system-service --property=SystemCallErrorNumber=EPERM --property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_NET_BIND_SERVICE --property=TemporaryFileSystem=<ROOT>/run:ro <ROOT>/etc/abox:ro <ROOT>/var/lib:ro <ROOT>/var/backups:ro <ROOT>/var/log/abox:ro --property=BindReadOnlyPaths=-<ROOT>/run/systemd/journal -<ROOT>/run/systemd/notify -<ROOT>/run/systemd/resolve -<ROOT>/run/systemd/userdb <ROOT>/opt/abox/extensions/github -<ROOT>/etc/abox/ext/github -<ROOT>/run/credentials/abox-op-github_test-<RAND>.service --property=InaccessiblePaths=-<ROOT>/etc/credstore.encrypted -<ROOT>/etc/credstore -<ROOT>/etc/shadow -<ROOT>/etc/gshadow -<ROOT>/etc/ssh -<ROOT>/etc/sudoers -<ROOT>/etc/sudoers.d -<ROOT>/home/abox -<ROOT>/home/abox-agent -<ROOT>/home/tester --property=RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 --property=IPAddressDeny=127.0.0.0/8 ::1/128 169.254.0.0/16 fe80::/10 224.0.0.0/4 ff00::/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 255.255.255.255/32 fc00::/7 --property=RuntimeMaxSec=60 --setenv=PATH=/usr/sbin:/usr/bin:/sbin:/bin <ROOT>/opt/abox/node/current/bin/node <ROOT>/opt/abox/runner/src/extmain.ts op test <ROOT>/opt/abox/extensions/github/main.ts
+-systemd-run --wait --pipe --collect --quiet --unit=abox-op-github_test-<RAND> --property=DynamicUser=yes --property=User=github --property=RuntimeDirectory=github --property=RuntimeDirectoryMode=0700 --property=RuntimeDirectoryPreserve=yes --property=LoadCredentialEncrypted=github_token:<ROOT>/etc/credstore.encrypted/abox-github-token.cred --property=KillMode=mixed --property=SyslogIdentifier=abox-op-github --property=UMask=0077 --property=NoNewPrivileges=yes --property=PrivateTmp=yes --property=PrivateDevices=yes --property=ProtectHome=yes --property=ProtectSystem=strict --property=ProtectKernelTunables=yes --property=ProtectKernelModules=yes --property=ProtectKernelLogs=yes --property=ProtectControlGroups=yes --property=ProtectClock=yes --property=ProtectHostname=yes --property=RestrictNamespaces=yes --property=RestrictSUIDSGID=yes --property=RestrictRealtime=yes --property=LockPersonality=yes --property=SystemCallArchitectures=native --property=SystemCallFilter=@system-service --property=SystemCallErrorNumber=EPERM --property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_NET_BIND_SERVICE --property=TemporaryFileSystem=<ROOT>/run:ro <ROOT>/etc/abox:ro <ROOT>/var/lib:ro <ROOT>/var/backups:ro <ROOT>/var/log/abox:ro --property=BindReadOnlyPaths=-<ROOT>/run/systemd/journal -<ROOT>/run/systemd/notify -<ROOT>/run/systemd/resolve -<ROOT>/run/systemd/userdb <ROOT>/opt/abox/extensions/github -<ROOT>/etc/abox/ext/github -<ROOT>/run/credentials/abox-op-github_test-<RAND>.service --property=InaccessiblePaths=-<ROOT>/etc/credstore.encrypted -<ROOT>/etc/credstore -<ROOT>/etc/shadow -<ROOT>/etc/gshadow -<ROOT>/etc/ssh -<ROOT>/etc/sudoers -<ROOT>/etc/sudoers.d -<ROOT>/home/abox -<ROOT>/home/abox-agent -<ROOT>/home/tester --property=RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 --property=IPAddressDeny=127.0.0.0/8 ::1/128 169.254.0.0/16 fe80::/10 224.0.0.0/4 ff00::/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 255.255.255.255/32 fc00::/7 --property=RuntimeMaxSec=60 --setenv=PATH=/usr/sbin:/usr/bin:/sbin:/bin <ROOT>/opt/abox/node/current/bin/node <ROOT>/opt/abox/runner/src/extmain.ts op test <ROOT>/opt/abox/extensions/github/main.ts
++systemd-run --wait --pipe --collect --quiet --unit=abox-op-github_test-<RAND> --property=DynamicUser=yes --property=User=github --property=RuntimeDirectory=github --property=RuntimeDirectoryMode=0700 --property=RuntimeDirectoryPreserve=yes --property=LoadCredentialEncrypted=github_app_key:<ROOT>/etc/credstore.encrypted/abox-github-app-key.cred --property=KillMode=mixed --property=SyslogIdentifier=abox-op-github --property=UMask=0077 --property=NoNewPrivileges=yes --property=PrivateTmp=yes --property=PrivateDevices=yes --property=ProtectHome=yes --property=ProtectSystem=strict --property=ProtectKernelTunables=yes --property=ProtectKernelModules=yes --property=ProtectKernelLogs=yes --property=ProtectControlGroups=yes --property=ProtectClock=yes --property=ProtectHostname=yes --property=RestrictNamespaces=yes --property=RestrictSUIDSGID=yes --property=RestrictRealtime=yes --property=LockPersonality=yes --property=SystemCallArchitectures=native --property=SystemCallFilter=@system-service --property=SystemCallErrorNumber=EPERM --property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_NET_BIND_SERVICE --property=TemporaryFileSystem=<ROOT>/run:ro <ROOT>/etc/abox:ro <ROOT>/var/lib:ro <ROOT>/var/backups:ro <ROOT>/var/log/abox:ro --property=BindReadOnlyPaths=-<ROOT>/run/systemd/journal -<ROOT>/run/systemd/notify -<ROOT>/run/systemd/resolve -<ROOT>/run/systemd/userdb <ROOT>/opt/abox/extensions/github -<ROOT>/etc/abox/ext/github -<ROOT>/run/credentials/abox-op-github_test-<RAND>.service --property=InaccessiblePaths=-<ROOT>/etc/credstore.encrypted -<ROOT>/etc/credstore -<ROOT>/etc/shadow -<ROOT>/etc/gshadow -<ROOT>/etc/ssh -<ROOT>/etc/sudoers -<ROOT>/etc/sudoers.d -<ROOT>/home/abox -<ROOT>/home/abox-agent -<ROOT>/home/tester --property=RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 --property=IPAddressDeny=127.0.0.0/8 ::1/128 169.254.0.0/16 fe80::/10 224.0.0.0/4 ff00::/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 255.255.255.255/32 fc00::/7 --property=RuntimeMaxSec=60 --setenv=PATH=/usr/sbin:/usr/bin:/sbin:/bin <ROOT>/opt/abox/node/current/bin/node <ROOT>/opt/abox/runner/src/extmain.ts op test <ROOT>/opt/abox/extensions/github/main.ts
+--- tree: changed
+-etc/credstore.encrypted/abox-github-token.cred f 600
++etc/credstore.encrypted/abox-github-app-key.cred f 600
+--- etc/abox/instance.json: changed
+-.secrets.items[1].name = "github_token"
+-.secrets.items[1].file = "<ROOT>/etc/credstore.encrypted/abox-github-token.cred"
++.secrets.items[1].name = "github_app_key"
++.secrets.items[1].file = "<ROOT>/etc/credstore.encrypted/abox-github-app-key.cred"
+-.extensions.github.options_hash = "sha256:2eb0027a1d2bf355e5bb4e391562276824d57e544cefb0a4a7b3a6e94102e676"
++.extensions.github.options_hash = "sha256:00854ca682e4587e390eae3c436a9ee3ddb4f49e4ccf0c2f7d76643c432605e9"
+--- etc/abox/config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "github": {
+      "auth": "app"
+    }
+  }
+}
+--- home/tester/.abox/config.json
+{
+  "schema_version": 4,
+  "admin_user": "tester",
+  "harness": "opencode",
+  "repos": [],
+  "mentions": {
+    "prefix": "/abox"
+  },
+  "providers": {
+    "deepseek": {
+      "env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.deepseek.com"
+      },
+      "models": {
+        "flash": {
+          "modelID": "deepseek-flash",
+          "name": "DeepSeek Flash"
+        }
+      }
+    }
+  },
+  "limits": {
+    "max_fix_loops": 2,
+    "max_cost_per_run_usd": 2,
+    "max_cost_per_day_usd": 15
+  },
+  "extensions": {
+    "opencode": {
+      "models": {
+        "default": "deepseek/deepseek-flash",
+        "small": "deepseek/deepseek-flash"
+      }
+    },
+    "github": {
+      "auth": "app"
+    }
+  }
+}
+--- var/log/abox/install-<STAMP>.log: changed
+-   the test of github_token did not pass (no answer from GitHub), which does not say that it is wrong, so it is sealed
+-   github_token sealed (abox-github-token.cred)
++   the test of github_app_key did not pass (unavailable: no answer from GitHub), which does not say that it is wrong, so it is sealed
++   github_app_key sealed (abox-github-app-key.cred)
+-✗ github: token: no answer from GitHub
+-abox: warning: extension github: its credentials did not pass the test (above). If they are wrong, seal others (sudo abox github token, or the extension's page), then run sudo abox auth test github
++✗ github: app: unavailable: no answer from GitHub
++abox: warning: extension github: its credentials did not pass the test (above). If they are wrong, seal others (sudo abox github app, or the extension's page), then run sudo abox auth test github

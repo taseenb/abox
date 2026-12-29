@@ -1,0 +1,18 @@
+[Unit]
+Description=abox agentd — the control API (the tasks: control and reads)
+Documentation=https://abox.my/docs/security/how-abox-protects-you/
+# agentd's own: its unit wants it, and stopping or restarting agentd stops or restarts it, so a connection never
+# starts agentd behind the admin's back; nothing enables it
+PartOf=abox-agentd.service
+
+[Socket]
+# root's alone: the task ops (`abox stop`, the web's through the admin helper) run as root; systemd hands it to agentd,
+# which never connects to it, and no other account can
+ListenStream=/run/abox-control/socket
+SocketUser=root
+SocketGroup=root
+SocketMode=0600
+DirectoryMode=0700
+FileDescriptorName=control
+Service=abox-agentd.service
+RemoveOnStop=yes

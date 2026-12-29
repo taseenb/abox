@@ -1,0 +1,124 @@
+# args: upgrade --source <WORK>/release-1
+# exit: 0
+--- stdout
+✓ Preflight · 19 ok
+✓ Snapshot · <ROOT>/var/lib/abox/upgrades/<STAMP>
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 7 warnings. See them with sudo abox doctor
+✓ Units started
+abox <VERSION> -> 0.0.1-golden on this box. The snapshot is kept for a rollback.
+Next: sudo abox doctor
+--- stderr
+--- calls
+systemctl --version
+systemctl --version
+systemctl is-active --quiet abox-firewall.service
+systemctl is-enabled abox-firewall.service
+systemctl is-active --quiet abox-opencode.service
+systemctl is-enabled abox-opencode.service
+systemctl is-active --quiet abox-agentd.service
+systemctl is-enabled abox-agentd.service
+systemctl is-active --quiet abox-web.service
+systemctl is-enabled abox-web.service
+systemctl is-active --quiet abox-backup.timer
+systemctl is-enabled abox-backup.timer
+systemctl is-active --quiet abox-workspace.socket
+systemctl is-enabled abox-workspace.socket
+systemctl is-active --quiet abox-admin.socket
+systemctl is-enabled abox-admin.socket
+systemctl is-active --quiet abox-secrets-proxy.socket
+systemctl is-active --quiet abox-secrets-proxy.service
+systemctl is-active --quiet abox-gateway.socket
+systemctl is-enabled abox-gateway.socket
+systemctl is-active --quiet abox-gateway.service
+systemctl is-enabled abox-gateway.service
+systemctl is-active --quiet abox-dev-scratch.timer
+systemctl is-enabled abox-dev-scratch.timer
+systemctl is-active --quiet abox-restart-owed.path
+systemctl is-enabled abox-restart-owed.path
+systemctl is-active --quiet abox-github-repo-host-1.socket
+systemctl is-enabled abox-github-repo-host-1.socket
+systemctl is-active --quiet abox-github-trigger-1.socket
+systemctl is-enabled abox-github-trigger-1.socket
+systemctl is-active --quiet abox-github.service
+systemctl is-enabled abox-github.service
+systemctl is-active --quiet abox-opencode-agent-harness-1.socket
+systemctl is-enabled abox-opencode-agent-harness-1.socket
+systemctl stop abox-agentd.service abox-opencode.service abox-web.service
+systemctl --version
+systemctl daemon-reload
+systemctl enable --now abox-workspace.socket
+systemctl enable --now abox-backup.timer
+systemctl enable --now abox-restart-owed.path
+systemctl is-active --quiet abox-gateway.socket
+systemctl enable abox-gateway.service
+systemctl restart abox-gateway.service
+systemctl is-active --quiet abox-dev-scratch.timer
+systemctl enable abox-agentd.service
+systemctl restart abox-agentd.service
+systemctl is-active abox-agentd.service
+systemctl enable --now abox-admin.socket
+systemctl enable abox-web.service
+systemctl restart abox-web.service
+systemctl show -p ActiveState -p Listen abox-web.socket
+systemctl enable abox-firewall.service
+systemctl reload-or-restart abox-firewall.service
+systemctl is-active --quiet abox-agentd.service
+systemctl --version
+systemctl is-active abox-github.service
+systemctl is-active abox-github-repo-host-1.socket
+systemctl is-active abox-github-trigger-1.socket
+systemctl is-active abox-opencode.service
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl is-active abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket abox-agentd.service abox-web.service abox-workspace.socket abox-admin.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl is-enabled --quiet abox-gateway.service
+systemctl is-active --quiet abox-gateway.service
+systemctl is-enabled --quiet abox-gateway.socket
+systemctl is-active --quiet abox-gateway.socket
+systemctl is-enabled --quiet abox-dev-scratch.timer
+systemctl is-active --quiet abox-dev-scratch.timer
+systemctl show -p ActiveState -p UnitFileState abox-firewall.service
+systemctl daemon-reload
+systemctl enable abox-opencode.service
+systemctl start abox-opencode.service
+systemctl enable abox-agentd.service
+systemctl start abox-agentd.service
+systemctl enable abox-firewall.service
+systemctl start abox-firewall.service
+systemctl enable abox-web.service
+systemctl start abox-web.service
+systemctl enable abox-backup.timer
+systemctl start abox-backup.timer
+systemctl enable abox-workspace.socket
+systemctl start abox-workspace.socket
+systemctl enable abox-admin.socket
+systemctl start abox-admin.socket
+systemctl enable abox-gateway.socket
+systemctl start abox-gateway.socket
+systemctl enable abox-gateway.service
+systemctl start abox-gateway.service
+systemctl enable abox-dev-scratch.timer
+systemctl start abox-dev-scratch.timer
+systemctl enable abox-restart-owed.path
+systemctl start abox-restart-owed.path
+systemctl enable abox-github-repo-host-1.socket
+systemctl start abox-github-repo-host-1.socket
+systemctl enable abox-github-trigger-1.socket
+systemctl start abox-github-trigger-1.socket
+systemctl enable abox-github.service
+systemctl start abox-github.service
+systemctl enable abox-opencode-agent-harness-1.socket
+systemctl start abox-opencode-agent-harness-1.socket
+systemctl reset-failed abox-admin@*

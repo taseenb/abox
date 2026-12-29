@@ -1,0 +1,46 @@
+# as opencode/doctor
+# args: doctor
+# exit: 0
+--- stdout: changed
+-  [ok]   telemetry — telemetry is disabled; abox-opencode.service holds its manifest's settings
++  [ok]   telemetry — telemetry is disabled; abox-claude-code.service holds its manifest's settings
+-  [ok]   provider deepseek — key sealed (provider_deepseek)
+-  [warn] model price — no price for deepseek/deepseek-flash: its cost shows as $0 and no cost limit applies to it. Set providers.<id>.models.<m>.cost to give it one
+-  [ok]   server credential — opencode_server_password sealed
++  [ok]   provider anthropic — no key. The harness's runs use its own sign-in. Run sudo abox claude status to see it
+-  [ok]   OpenCode — 2.4.1 pinned in <ROOT>/opt/abox/opencode
+-  [ok]   OpenCode — 2.4.1 pinned in <ROOT>/opt/abox/opencode/client
+-  [ok]   OpenCode config — <ROOT>/etc/abox/opencode (its checks pass)
++  [ok]   harness — claude-code (abox-claude-code.service)
++  [ok]   Claude — 0.3.331 pinned in <ROOT>/opt/abox/claude-code/sdk
++  [ok]   Claude — 0.3.331 pinned in <ROOT>/opt/abox/claude-code/bin
++  [ok]   skills link — <ROOT>/home/abox-agent/.claude/skills -> <ROOT>/home/abox-agent/.agents/skills
+   [ok]   packaged units — not installed (no extension needs one)
++  [ok]   extension claude-code — abox-claude-code.service is idle (starts on use)
++  [warn] extension claude-code — checks.policy: not checked. Run sudo abox doctor to check it
++  [warn] extension claude-code — checks.binary: not checked. Run sudo abox doctor to check it
++  [warn] extension claude-code — checks.settings: not checked. Run sudo abox doctor to check it
++  [warn] extension claude-code — provides agent-harness@1: abox-claude-code-agent-harness-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/agent-harness-1/claude-code.sock and its /health
+-  [ok]   extension opencode — abox-opencode.service is idle (starts on use)
+-  [warn] extension opencode — provides agent-harness@1: abox-opencode-agent-harness-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/agent-harness-1/opencode.sock and its /health
+-  [ok]   units active — running; abox-opencode.service is idle (starts on use)
++  [ok]   units active — running; abox-claude-code.service is idle (starts on use)
+-  [ok]   OpenCode server — idle (starts on use): not asked, which would start it. agentd checks its models at its first run
+-doctor: 41 ok, 0 planned, 8 warning(s), 0 failure(s)
++doctor: 40 ok, 0 planned, 10 warning(s), 0 failure(s)
+--- calls
+systemctl is-active abox-claude-code.service
+systemctl show -p ActiveState -p UnitFileState abox-claude-code.service abox-claude-code-agent-harness-1.socket
+systemctl is-active abox-claude-code-agent-harness-1.socket
+systemctl is-active abox-github.service
+systemctl is-active abox-github-repo-host-1.socket
+systemctl is-active abox-github-trigger-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-claude-code.service abox-claude-code-agent-harness-1.socket abox-agentd.service abox-web.service abox-workspace.socket abox-admin.socket
+systemctl show -p ActiveState -p UnitFileState abox-claude-code.service abox-claude-code-agent-harness-1.socket
+systemctl is-enabled --quiet abox-gateway.service
+systemctl is-active --quiet abox-gateway.service
+systemctl is-enabled --quiet abox-gateway.socket
+systemctl is-active --quiet abox-gateway.socket
+systemctl is-enabled --quiet abox-dev-scratch.timer
+systemctl is-active --quiet abox-dev-scratch.timer
+systemctl show -p ActiveState -p UnitFileState abox-firewall.service

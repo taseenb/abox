@@ -1,0 +1,10 @@
+$ abox opencode files edit plugin notify
+exit 0
+config sync: false
+editor: ["<ROOT>/home/tester/.abox/opencode/plugins/notify.ts"]
+questions: []
+--- stdout
+no change
+--- stderr
+--- file plugins/notify.ts
+export default { id: "notify", setup: async () => ({}) }

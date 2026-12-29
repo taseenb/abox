@@ -1,0 +1,11 @@
+[1mAdd[0m [1ma[0m [1mrepository[0m
+
+Run [2mabox repos add OWNER/NAME[0m, then:
+
+• [1msync[0m the configuration
+• check it with [2mabox config validate[0m
+
+  abox repos add acme/web
+  abox config sync
+
+[38;5;248mmodel acme/big · $0.0123[m

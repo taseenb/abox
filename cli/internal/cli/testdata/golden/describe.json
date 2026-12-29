@@ -1,0 +1,282 @@
+[
+  {
+    "command": "ping",
+    "args": "",
+    "summary": "answer pong",
+    "where": "anywhere",
+    "remote": "decode",
+    "needs": [],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      }
+    ]
+  },
+  {
+    "command": "version",
+    "args": "",
+    "summary": "print the version",
+    "where": "anywhere",
+    "remote": "decode",
+    "needs": [],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      }
+    ]
+  },
+  {
+    "command": "repos add",
+    "args": "SLUG [--base BRANCH]",
+    "summary": "add a repository",
+    "where": "box",
+    "remote": "decode",
+    "needs": [
+      "root"
+    ],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "base",
+        "usage": "the base branch `BRANCH`",
+        "default": "main",
+        "bool": false
+      },
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      },
+      {
+        "name": "n",
+        "usage": "a number",
+        "default": "0",
+        "bool": false
+      }
+    ]
+  },
+  {
+    "command": "repos list",
+    "args": "",
+    "summary": "list repositories",
+    "where": "box",
+    "remote": "decode",
+    "needs": [],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      }
+    ]
+  },
+  {
+    "command": "web install",
+    "args": "[DIR]",
+    "summary": "install a UI build",
+    "where": "box",
+    "remote": "passthrough",
+    "needs": [
+      "root",
+      "installed"
+    ],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      },
+      {
+        "name": "rollback",
+        "usage": "put the previous UI back",
+        "default": "false",
+        "bool": true
+      },
+      {
+        "name": "source",
+        "usage": "a directory on the box, or `-` for a tar on stdin",
+        "default": "",
+        "bool": false
+      }
+    ]
+  },
+  {
+    "command": "hostile",
+    "args": "",
+    "summary": "print what an attacker wrote",
+    "where": "anywhere",
+    "remote": "decode",
+    "needs": [],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      }
+    ]
+  },
+  {
+    "command": "html",
+    "args": "",
+    "summary": "print markup",
+    "where": "anywhere",
+    "remote": "decode",
+    "needs": [],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      }
+    ]
+  },
+  {
+    "command": "nothing",
+    "args": "",
+    "summary": "return no result",
+    "where": "anywhere",
+    "remote": "decode",
+    "needs": [],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      }
+    ]
+  },
+  {
+    "command": "fail",
+    "args": "KIND",
+    "summary": "fail in a chosen way",
+    "where": "anywhere",
+    "remote": "decode",
+    "needs": [],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      }
+    ]
+  },
+  {
+    "command": "stream",
+    "args": "",
+    "summary": "write as it goes",
+    "where": "client",
+    "remote": "none",
+    "needs": [],
+    "json": false,
+    "hidden": false,
+    "flags": []
+  },
+  {
+    "command": "needs tty",
+    "args": "",
+    "summary": "wants a terminal",
+    "where": "client",
+    "remote": "none",
+    "needs": [
+      "tty"
+    ],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      }
+    ]
+  },
+  {
+    "command": "logs",
+    "args": "",
+    "summary": "tail the log of the box",
+    "where": "box",
+    "remote": "passthrough",
+    "needs": [],
+    "json": false,
+    "hidden": false,
+    "flags": []
+  },
+  {
+    "command": "refresh",
+    "args": "",
+    "summary": "refresh this machine, then the box",
+    "where": "both",
+    "remote": "client-run",
+    "needs": [],
+    "json": false,
+    "hidden": false,
+    "flags": []
+  },
+  {
+    "command": "net ssh add",
+    "args": "HOST",
+    "summary": "trust a host's key",
+    "where": "client",
+    "remote": "none",
+    "needs": [],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      }
+    ]
+  },
+  {
+    "command": "net ssh list",
+    "args": "",
+    "summary": "list the trusted hosts",
+    "where": "client",
+    "remote": "none",
+    "needs": [],
+    "json": true,
+    "hidden": false,
+    "flags": [
+      {
+        "name": "json",
+        "usage": "print JSON",
+        "default": "false",
+        "bool": true
+      }
+    ]
+  }
+]

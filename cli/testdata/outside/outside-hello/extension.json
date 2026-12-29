@@ -1,0 +1,9 @@
+{
+  "id": "outside-hello",
+  "version": "1.0.0",
+  "name": "Outside hello",
+  "description": "An example extension from outside abox: a data folder, and a service that waits.",
+  "icon": "icon.png",
+  "data": {"dirs": ["/var/lib/outside-hello"]},
+  "services": {"outside-hello": {"run": ["/bin/sh", "-c", "trap \"exit 0\" TERM; sleep infinity & wait"]}}
+}

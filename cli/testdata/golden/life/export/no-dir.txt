@@ -1,0 +1,7 @@
+# as uninstall/help
+# args: export
+# exit: 2
+--- stdout
+--- stderr
+abox: export needs --dir DIR
+usage: abox export [options]

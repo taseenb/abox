@@ -1,0 +1,11 @@
+usage: abox repos host [options]
+
+show the repository host and each repository's access
+
+examples:
+  abox -b my-box repos host
+
+options:
+  --json         print JSON
+  -v, --verbose  print more detail (files, checks, restarts)
+  -h, --help     show this help

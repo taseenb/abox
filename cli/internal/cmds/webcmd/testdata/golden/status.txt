@@ -1,0 +1,8 @@
+abox web: prod
+
+  Tunnel      none open
+  Open one    abox -b prod web
+
+  Unit:       abox-web.service   active     enabled
+  Listening:  127.0.0.1:49381 on prod (healthz ok, abox 0.4.0)
+  Choice:     on

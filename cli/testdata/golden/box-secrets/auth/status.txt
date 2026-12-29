@@ -1,0 +1,9 @@
+# args: auth status
+# exit: 0
+--- stdout
+  Extension github's github_app_key             not used (auth token)
+  Extension github's github_token               sealed  abox-github-token.cred
+  Extension opencode's opencode_server_password sealed  abox-opencode-server-password.cred
+  Provider deepseek key (provider_deepseek)     sealed  abox-provider-deepseek.cred
+  Sealing key                                   host
+--- stderr

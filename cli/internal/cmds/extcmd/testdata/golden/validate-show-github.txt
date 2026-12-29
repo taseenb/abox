@@ -1,0 +1,199 @@
+ok github 1.11.0 <DIGEST>
+note: whether its id is one of abox's own extensions': checked when it is added
+note: the entry's exports are checked on the box before it is added, because this machine has no Node 26
+Left out, the author's tooling: 29 files, 421 KiB (test/)
+== risk ========================================================
+elevated
+  the network for its service github (elevated)
+  the network for its ops app_begin, app_convert, app_reach, app_status, set_app, set_token, status, test, use, whoami (elevated)
+  a web page that may ask the admin helper: github.set_token, github.set_app, github.use, github.app_begin (elevated)
+  holds code-host credentials (elevated)
+  can start agent runs (elevated)
+== the consent that abox ext add shows, without a plan =========
+Outside extension github 1.11.0: GitHub
+         GitHub as the box's trigger source and repo host (trigger@1, repo-host@1), served by its own service: /abox mentions in issues and pull requests become work, replies and labels go back, and pull requests and git's credentials come from it.
+Source   folder ../../../../extensions/github
+Tree     <DIGEST> (49 files, 370 KiB)
+Icon     icon.png (256 × 256, 10 KiB)
+Risk     elevated
+         the network for its service github
+         the network for its ops app_begin, app_convert, app_reach, app_status, set_app, set_token, status, test, use, whoami
+         a web page that may ask the admin helper: github.set_token, github.set_app, github.use, github.app_begin
+         holds code-host credentials
+         can start agent runs
+Provides repo-host@1: holds code-host credentials
+         trigger@1: can start agent runs
+As root  services: abox-github.service (as its own account, with the network)  written by abox, sandboxed: no abox state, writes nothing of the box but its own runtime folders
+         credentials: github_app_key (supplied by the admin, never generated, kept on remove), github_token (supplied by the admin, never generated, kept on remove)
+Page     a web page in Settings, sandboxed: it may ask the admin helper auth.status, repos.list, repos.host, github.status, github.test, github.set_token, github.set_app, github.use, github.app_begin, github.app_status (of a fresh login: github.set_token, github.set_app, github.use, github.app_begin)
+Admin operations (asked by an admin from the CLI, the web or this extension's page; each runs as the extension):
+  github.app_begin     write    Create a GitHub App for the box on GitHub's form   credentials: github_app_key; sends your browser to https://github.com; network
+  github.app_convert   callback Seal the key of the App GitHub created and switch to it   credentials: github_app_key; seals github_app_key; sets auth; network
+  github.app_help      read     Show where GitHub shows an App's ID and key, and the permissions the box needs of it
+  github.app_reach     read     Show where the App is installed and what it reaches, with its install link while it reaches no repository   credentials: github_app_key; network
+  github.app_status    read     List the App's installations and the repositories they reach   credentials: github_app_key; network
+  github.set_app       write    Test a GitHub App's key and seal it, switching to the App   seals github_app_key; sets auth; network
+  github.set_token     write    Test a token and seal it, switching to it when asked   seals github_token; sets auth; network
+  github.status        read     Show the mode, each credential's sealed state and who the box acts as on GitHub   credentials: github_token, github_app_key; network
+  github.test          read     Test the credential of the GitHub mode in use (or the one `which` names) against GitHub   credentials: github_token, github_app_key; network
+  github.token_help    read     Show GitHub's pages that make a token for the box
+  github.use           write    Test the App's key or the token with GitHub, then switch to it   credentials: github_token, github_app_key; sets auth; network
+  github.whoami        read     Show the person who set the box up: the App's owner when it is a person   credentials: github_app_key; network
+  adds the command `abox github` (app, setup, token)
+  has a guided setup: abox ext setup github
+── the other files ─────────────────────────────────────────────
+  contracts/lib/host-error.ts (3 KiB)
+  contracts/lib/listen.ts (3 KiB)
+  contracts/lib/serve.ts (5 KiB)
+  contracts/repo-host@1/contract.json (950 bytes)
+  contracts/repo-host@1/types.ts (11 KiB)
+  contracts/trigger@1/contract.json (849 bytes)
+  contracts/trigger@1/types.ts (12 KiB)
+  lib/log.ts (715 bytes)
+  lib/redact.ts (2 KiB)
+  lib/text.ts (3 KiB)
+  main.ts (159 bytes)
+  package.json (280 bytes)
+  src/api/client.ts (26 KiB)
+  src/api/queries.ts (7 KiB)
+  src/api/types.ts (5 KiB)
+  src/auth/app-seal.ts (5 KiB)
+  src/auth/app-tokens.ts (9 KiB)
+  src/auth/app.ts (16 KiB)
+  src/auth/credentials.ts (4 KiB)
+  src/auth/hints.ts (3 KiB)
+  src/auth/permissions.json (147 bytes)
+  src/auth/probe.ts (6 KiB)
+  src/auth/token.ts (2 KiB)
+  src/events/channel.ts (3 KiB)
+  src/events/comments.ts (3 KiB)
+  src/events/cursor.ts (6 KiB)
+  src/events/discovery.ts (14 KiB)
+  src/events/labels.ts (5 KiB)
+  src/events/mention.ts (11 KiB)
+  src/events/source.ts (22 KiB)
+  src/host/access.ts (14 KiB)
+  src/host/checks.ts (19 KiB)
+  src/host/host.ts (16 KiB)
+  src/host/reads.ts (18 KiB)
+  src/http/errors.ts (19 KiB)
+  src/http/governor.ts (5 KiB)
+  src/http/rest.ts (7 KiB)
+  src/ops/create-app.ts (7 KiB)
+  src/ops/ops.ts (13 KiB)
+  src/ops/setup.ts (8 KiB)
+  src/serve/serve.ts (13 KiB)
+  src/server.ts (3 KiB)
+  web/app.js (21 KiB)
+  web/index.html (2 KiB)
+  web/page.css (233 bytes)
+  web/repos.js (4 KiB)
+  web/view.js (14 KiB)
+This is code from outside abox. abox limits where it writes and what it can read; it cannot judge what it does.
+Inside its sandbox it can still read the rest of the system.
+== abox-github-repo-host-1.socket (a system unit) ==============
+# Written by abox from extension github's manifest (provides.repo-host@1): edit the manifest.
+[Unit]
+Description=github: repo-host@1 (its socket)
+
+[Socket]
+ListenStream=/run/abox-svc/repo-host-1/github.sock
+SocketUser=root
+SocketGroup=abox-repo-host-1
+SocketMode=0660
+DirectoryMode=0750
+Service=abox-github.service
+FileDescriptorName=repo-host-1
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target
+== abox-github-trigger-1.socket (a system unit) ================
+# Written by abox from extension github's manifest (provides.trigger@1): edit the manifest.
+[Unit]
+Description=github: trigger@1 (its socket)
+
+[Socket]
+ListenStream=/run/abox-svc/trigger-1/github.sock
+SocketUser=root
+SocketGroup=abox-trigger-1
+SocketMode=0660
+DirectoryMode=0750
+Service=abox-github.service
+FileDescriptorName=trigger-1
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target
+== abox-github.service (a system unit) =========================
+# Written by abox from extension github's manifest (services.github): edit the manifest.
+[Unit]
+Description=github: github
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStartPre=/bin/mkdir "-p" "-m" "0755" "/run/github/contracts"
+ExecStart=/opt/abox/node/current/bin/node "/var/lib/abox/extensions/github/tree/src/server.ts" "/run/github/contracts/trigger-1.sock" "/run/github/contracts/repo-host-1.sock"
+Restart=on-failure
+RestartSec=2
+Sockets=abox-github-repo-host-1.socket
+Sockets=abox-github-trigger-1.socket
+KillMode=mixed
+SyslogIdentifier=abox-github
+UMask=0077
+Environment="GITHUB_AUTH=app"
+Environment="ABOX_PROVIDE_REPO_HOST_1=/run/github/contracts/repo-host-1.sock"
+Environment="ABOX_PROVIDE_TRIGGER_1=/run/github/contracts/trigger-1.sock"
+DynamicUser=yes
+User=github
+RuntimeDirectory=github
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+LoadCredentialEncrypted=github_token:/etc/credstore.encrypted/abox-github-token.cred
+LoadCredentialEncrypted=github_app_key:/etc/credstore.encrypted/abox-github-app-key.cred
+Slice=system-aboxext.slice
+MemoryMax=2G
+TasksMax=512
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_NET_BIND_SERVICE
+TemporaryFileSystem=/run:ro /etc/abox:ro /var/lib:ro /var/backups:ro /var/log/abox:ro
+BindReadOnlyPaths=-/run/systemd/journal -/run/systemd/notify -/run/systemd/resolve -/run/systemd/userdb /var/lib/abox/extensions/github/tree -/etc/abox/ext/github -/run/credentials/abox-github.service
+InaccessiblePaths=-/etc/credstore.encrypted -/etc/credstore -/etc/shadow -/etc/gshadow -/etc/ssh -/etc/sudoers -/etc/sudoers.d -/home/abox -/home/abox-agents
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=127.0.0.0/8 ::1/128 169.254.0.0/16 fe80::/10 224.0.0.0/4 ff00::/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 255.255.255.255/32 fc00::/7
+
+[Install]
+WantedBy=multi-user.target
+== the page ====================================================
+GitHub, in Settings at /settings/x/github: web/app.js, web/index.html, web/page.css, web/repos.js, web/view.js
+it may ask auth.status, repos.list, repos.host, github.status, github.test, github.set_token, github.set_app, github.use, github.app_begin, github.app_status
+of them, these write: github.set_token, github.set_app, github.use, github.app_begin
+and these need a fresh login: github.set_token, github.set_app, github.use, github.app_begin
+== defaults: the box values this output assumes ================
+  the release tree /opt/abox (its Node, {{node}})
+  the extension's folder /var/lib/abox/extensions/github/tree (an outside extension's, {{ext.dir}})
+  the agents' account: uid 1001, home /home/abox-agents
+  the credential store /etc/credstore.encrypted, every credential sealed
+  the options at their defaults
+  systemd 257 (PrivatePIDs=)

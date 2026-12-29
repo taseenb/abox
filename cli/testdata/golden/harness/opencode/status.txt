@@ -1,0 +1,23 @@
+# args: status
+# exit: 0
+--- stdout
+BOX  box1 (this machine) · abox <VERSION>
+  Harness     OpenCode · key: deepseek
+  Agents      ● no status yet
+  Spend       unlimited · deepseek/deepseek-flash has no price
+  Models      default   deepseek/deepseek-flash
+              small     deepseek/deepseek-flash
+              abox      = default
+              triage    = default
+              lead      = default
+              builder   = default
+              reviewer  = default
+              explorer  = default
+  Extensions  OpenCode · GitHub
+  Config      ~/.abox/config.json (valid)
+
+More detail: sudo abox status -v · checks: sudo abox doctor
+--- stderr
+--- calls
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-agentd.service abox-web.service
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket

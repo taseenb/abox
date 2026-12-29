@@ -1,0 +1,24 @@
+{
+  "name": "trigger@1",
+  "summary": "Signals from a trigger source (GitHub issues and pull requests, a chat): the core polls them, reads their threads, replies on them and sets each thread's status",
+  "binding": "multi",
+  "transport": "socket",
+  "group": "abox-trigger-1",
+  "revision": 2,
+  "operations": {
+    "health": [["GET", "/health"]],
+    "items": [["GET", "/items"]],
+    "ack": [["POST", "/items/ack"]],
+    "context": [["GET", "/threads/context"]],
+    "reply": [["POST", "/threads/replies"]],
+    "status": [["POST", "/threads/status"]],
+    "prepare": [["POST", "/threads/prepare"]],
+    "shown": [["GET", "/threads/shown"]],
+    "open": [["GET", "/threads/open"]],
+    "reopen": [["POST", "/threads/reopen"]]
+  },
+  "optional": ["reopen"],
+  "risk": {
+    "provide": { "level": "elevated", "text": "can start agent runs" }
+  }
+}

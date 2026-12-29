@@ -1,0 +1,5 @@
+# args: web enable --json
+# exit: 0
+--- stdout
+{"ok":true,"enabled":true}
+--- stderr

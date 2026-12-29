@@ -1,0 +1,159 @@
+# The core files that may name an extension (cli/internal/layers/boundary_test.go): COUNT GROUP PATH  # reason.
+# GROUP is an extension's id (its words: the id, its manifest's aliases, and the test's extras: gh, ghapp, gh-app, gh_app for
+# github; anthropic, claude for claude-code); COUNT the lines that name it. The test fails on a file not here, a count above
+# its own, and a count below it (lower it: the list only shrinks).
+
+# claude-code
+5   claude-code cli/internal/box/public_suffix_list.dat  # vendored data: the public suffix list names claude.app and opencode.ai as domains
+2   claude-code cli/internal/box/release-harnesses.json  # the client's harness table, generated from extensions/*/extension.json (ext's TestTheReleaseHarnessTableIsTheManifests): a line per harness and one for the env_prefixes; the client binary has no manifests
+1   claude-code cli/internal/box/secrets-catalog.json  # the secrets proxy catalog: a provider (anthropic) is data, not a harness
+1   claude-code cli/internal/secret/rules.json  # secret-scanning rules: the Anthropic key pattern is a provider's
+8   claude-code contracts/agent-harness@1/README.md  # agent-harness@1 names its providers (Claude Code, OpenCode) in its summary and examples
+1   claude-code cli/internal/ext/authoring/contracts/agent-harness@1/contract.json  # the binary's copy of the registry's contract.json (BinaryContracts)
+1   claude-code contracts/agent-harness@1/contract.json  # agent-harness@1 names its providers (Claude Code, OpenCode) in its summary and examples
+2   claude-code contracts/agent-harness@1/types.ts  # agent-harness@1 names its providers (Claude Code, OpenCode) in its summary and examples
+1   claude-code contracts/agent-harness@1/ask.ts  # the ask's instructions name the programs abox runs whose problems are in the ask's subjects
+1   claude-code runner/src/secret-rules.json  # secret-scanning rules: the Anthropic key pattern is a provider's
+
+# docker
+18  docker      cli/internal/apply/composenet.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+5   docker      cli/internal/apply/creds.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+2   docker      cli/internal/apply/restartowed.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+2   docker      cli/internal/box/paths.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+1   docker      cli/internal/box/reposecrets.go  # a repository secret may not take DOCKER_HOST (the reserved shell environment)
+1   docker      cli/internal/cli/groups.go  # the help's extension group names an extension abox ships
+7   docker      cli/internal/diag/checks_composenet.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+4   docker      cli/internal/diag/checks_dev.go  # the doctor: no account but the engine's is in the docker group (root on the box)
+4   docker      cli/internal/diag/checks_foundation.go  # the doctor: no account but the engine's is in the docker group (root on the box)
+12  docker      cli/internal/engine/composenet.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+2   docker      cli/internal/engine/extmodels.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+13  docker      cli/internal/engine/journal.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+2   docker      cli/internal/engine/remove.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+1   docker      cli/internal/engine/sandbox.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+1   docker      cli/internal/ext/agents_person.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+1   docker      cli/internal/ext/authoring/compose/marks/capabilities  # the authoring kit's examples
+3   docker      cli/internal/ext/authoring/compose/tree/compose.yaml  # the authoring kit's examples
+11  docker      cli/internal/ext/compose.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+1   docker      cli/internal/ext/composehost.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+1   docker      cli/internal/ext/composenet.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+3   docker      cli/internal/ext/images.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+2   docker      cli/internal/ext/journal.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+2   docker      cli/internal/ext/ops.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+1   docker      cli/internal/ext/reference.go  # the extension reference's examples
+9   docker      cli/internal/ext/render.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+2   docker      cli/internal/ext/risk.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+5   docker      cli/internal/ext/sandbox.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+2   docker      cli/internal/ext/schema.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+15  docker      cli/internal/ext/schema_text.go  # the engine: the schema's descriptions: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+24  docker      cli/internal/ext/services.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+5   docker      cli/internal/extflow/consent.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+1   docker      cli/internal/extflow/consent_draw.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+2   docker      cli/internal/extflow/consent_units.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+2   docker      cli/internal/extflow/extflow.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+1   docker      cli/internal/life/dev.go  # a comment: the developer's account has no docker group
+1   docker      cli/internal/life/install.go  # the install's help example adds an extension abox ships (--ext docker)
+2   docker      cli/internal/secret/rules.json  # the shared secret rules: every host's token shapes
+11  docker      cli/internal/skills/firstparty/abox-extension-developer/SKILL.md  # the shipped skill lists the extensions abox ships and their verbs
+9   docker      cli/internal/skills/firstparty/abox-extension-developer/references/sandbox.md  # the extension developer's reference: capabilities.docker and its images
+2   docker      cli/internal/skills/firstparty/abox/SKILL.md  # the shipped skill lists the extensions abox ships and their verbs
+1   docker      cli/internal/sys/timeouts.go  # the engine: an extension's services and images run on Docker's engine (capabilities.docker), which the docker extension brings
+1   docker      config/abox-README.md  # the box's README lists the extensions abox ships and the data a removal keeps
+1   docker      runner/src/repoenv.ts  # a repository secret may not take DOCKER_HOST (the reserved shell environment)
+1   docker      runner/src/run/policy.ts  # the agents' policy guards a repository's Dockerfile and compose files
+2   docker      runner/src/secret-rules.json  # the shared secret rules: every host's token shapes
+1   docker      contracts/agent-harness@1/ask.ts  # the ask's instructions name the programs abox runs whose problems are in the ask's subjects
+
+# github
+13  github      cli/THIRD_PARTY_LICENSES.txt  # the licences of the binary's modules, by their paths (github.com/…): TestTheLicencesAreTheModulesOnes writes it
+3   github      cli/internal/apply/hostpolicy.go  # the defensive check: gh's login among the code-host logins
+1   github      cli/internal/box/configpeople.go  # GitHub's ghost (a deleted account, an editor it cannot name) is refused in every people list
+1   github      cli/internal/box/config.go  # the reserved environment: GH_TOKEN, GITHUB_TOKEN, GH_ENTERPRISE_TOKEN never reach a run
+2   github      cli/internal/cmds/people/people.go  # the people lists: github:alice is the help's example of an id (SOURCE:HANDLE)
+1   github      cli/internal/diag/checks_people.go  # the people lists: the doctor names sudo abox people add NAME github:LOGIN
+19  github      cli/internal/box/public_suffix_list.dat  # vendored data: the public suffix list names GitHub's domains
+1   github      cli/internal/box/reposecrets.go  # a repository secret may not take a GH_ or GITHUB_ name
+1   github      cli/internal/box/secrets-catalog.json  # the secrets catalog names well-known variables
+1   github      cli/internal/ext/authoring/contracts/trigger@1/contract.json  # the authoring kit's examples
+1   github      cli/internal/ext/authoring/contracts/trigger@1/fake.ts  # the authoring kit's examples
+23  github      cli/internal/ext/authoring/contracts/trigger@1/types.ts  # the binary's copy of the registry's types.ts (ext init --provides copies it)
+1   github      cli/internal/ext/authoring/contracts/repo-host@1/check.ts  # the authoring kit's examples
+2   github      cli/internal/ext/authoring/contracts/repo-host@1/fake.ts  # the authoring kit's examples
+8   github      cli/internal/ext/authoring/contracts/repo-host@1/types.ts  # the binary's copy of the registry's types.ts (ext init --provides copies it)
+1   github      cli/internal/ext/authoring/provides/trigger@1/marks/SECTION  # the authoring kit's examples
+2   github      cli/internal/ext/authoring/provides/repo-host@1/marks/SECTION  # the authoring kit's examples
+1   github      cli/internal/ext/authoring/provides/repo-host@1/tree/services/host.ts  # the authoring kit's examples
+2   github      cli/internal/ext/reference.go  # the extension reference's examples
+3   github      cli/internal/repoflow/people.go  # the people lists: github:alice is the refusals' example of an id (SOURCE:HANDLE)
+2   github      cli/internal/mask/mask.go  # the masker knows every token shape, GitHub's among them
+3   github      cli/internal/mask/question.go  # a question is masked for every key shape, GitHub's tokens among them
+1   github      cli/internal/remote/binary.go  # abox's own releases are GitHub's
+14  github      cli/internal/remote/reader.go  # abox's own releases are GitHub's
+3   github      cli/internal/remote/release.go  # abox's own releases are GitHub's
+2   github      cli/internal/secret/rules.NOTICE  # the vendored secret rules' notice: their sources are on GitHub
+9   github      cli/internal/secret/rules.json  # the shared secret rules: every host's token shapes
+4   github      cli/internal/skills/firstparty/abox/SKILL.md  # the shipped abox skill names abox github's verbs and GitHub's doctor rows
+23  github      cli/internal/sys/releases.go  # abox's own releases are GitHub's, gh their private-repository fallback
+3   github      config/agents/AGENTS.md  # the agents' rules deny gh and .github/ edits
+2   github      config/prompts/build.md  # the run prompt's rules deny gh, as config/agents/AGENTS.md
+2   github      config/prompts/correct.md  # the run prompt's rules deny gh, as config/agents/AGENTS.md
+1   github      config/roles/builder.md  # the role's prompt says gh is denied
+1   github      config/roles/lead.md  # the role's prompt says gh is denied
+1   github      config/roles/reviewer.md  # the role's prompt says gh is denied
+1   github      config/session/AGENTS.md  # the person's agent must know that it has no gh
+3   github      contracts/README.md  # the contracts' README names the github extension, their first provider
+51  github      contracts/trigger@1/README.md  # the contract names GitHub, its first provider, in its words and examples (GitHub's shape under neutral names)
+1   github      contracts/trigger@1/contract.json  # the contract names GitHub, its first provider, in its words and examples (GitHub's shape under neutral names)
+1   github      contracts/trigger@1/fake.ts  # the contract names GitHub, its first provider, in its words and examples (GitHub's shape under neutral names)
+23  github      contracts/trigger@1/types.ts  # the contract names GitHub, its first provider, in its words and examples (GitHub's shape under neutral names)
+7   github      contracts/lib/run.ts  # a child's environment drops GH_TOKEN, GITHUB_TOKEN and GH_ENTERPRISE_TOKEN by name
+47  github      contracts/repo-host@1/README.md  # the contract names GitHub, its first provider, in its words and examples (GitHub's shape under neutral names)
+1   github      contracts/repo-host@1/check.ts  # the contract names GitHub, its first provider, in its words and examples (GitHub's shape under neutral names)
+2   github      contracts/repo-host@1/fake.ts  # the contract names GitHub, its first provider, in its words and examples (GitHub's shape under neutral names)
+8   github      contracts/repo-host@1/types.ts  # the contract names GitHub, its first provider, in its words and examples (GitHub's shape under neutral names)
+1   github      runner/src/config-people.ts  # GitHub's ghost (a deleted account, an editor it cannot name) is left out of a people list
+1   github      runner/src/config.ts  # the reserved environment: GH_TOKEN, GITHUB_TOKEN, GH_ENTERPRISE_TOKEN never reach a run
+1   github      runner/src/repoenv.ts  # a repository secret may not take a GH_ or GITHUB_ name
+1   github      runner/src/run/checks.ts  # a `.github` symbolic link is checked
+6   github      runner/src/run/policy.ts  # the agents' policy denies gh and .github/ edits
+2   github      runner/src/secret-rules.NOTICE  # the vendored secret rules' notice: their sources are on GitHub
+9   github      runner/src/secret-rules.json  # the shared secret rules: every host's token shapes
+4   github      runner/src/util.ts  # the masker's token shapes
+1   github      web/src/components/config/person-dialog.tsx  # the people lists: github:alice is the Add dialog's example of an id (SOURCE:HANDLE)
+2   github      web/src/lib/mask.ts  # the question's key shapes (the Go list's copy), GitHub's tokens among them
+2   github      web/src/views/config-people.tsx  # the people lists: an empty list names sudo abox people add NAME github:LOGIN, as the doctor does; GitHub's ghost's refusal has no Add
+1   github      contracts/agent-harness@1/ask.ts  # the ask's instructions name the programs abox runs whose problems are in the ask's subjects
+
+# hindsight
+1   hindsight   cli/internal/box/providers.go  # a comment: the admin's own model choice is the Memory extension's option (extensions.hindsight.llm)
+1   hindsight   cli/internal/cmds/creds/creds.go  # a command's help example names an extension abox ships
+1   hindsight   cli/internal/cmds/extcmd/add.go  # a command's help example names an extension abox ships
+1   hindsight   cli/internal/cmds/extcmd/backup.go  # a command's help example names an extension abox ships
+1   hindsight   cli/internal/cmds/extcmd/remove.go  # a command's help example names an extension abox ships
+1   hindsight   cli/internal/cmds/extcmd/restore.go  # a command's help example names an extension abox ships
+1   hindsight   cli/internal/cmds/extcmd/set.go  # a command's help example names an extension abox ships
+1   hindsight   cli/internal/cmds/extcmd/verbs.go  # a command's help example names an extension abox ships
+1   hindsight   cli/internal/ext/contracts.go  # the contracts' doc comment's example (memory@1's provider)
+1   hindsight   cli/internal/skills/firstparty/abox-extension-developer/SKILL.md  # the shipped skill lists the extensions abox ships and their verbs
+1   hindsight   cli/internal/skills/firstparty/abox/SKILL.md  # the shipped skill lists the extensions abox ships and their verbs
+1   hindsight   cli/internal/sys/home.go  # a comment's example of a link planted in a home (~/.hindsight)
+10  hindsight   contracts/memory@1/README.md  # memory@1 is Memory's API: Hindsight's routes
+1   hindsight   cli/internal/ext/authoring/contracts/memory@1/contract.json  # the binary's copy of the registry's contract.json (BinaryContracts)
+1   hindsight   contracts/memory@1/contract.json  # memory@1 is Memory's API: Hindsight's routes
+2   hindsight   contracts/memory@1/fake.ts  # memory@1 is Memory's API: Hindsight's routes
+
+# mise
+2   mise        cli/internal/box/detect.go  # the runtime pin files a repository may hold (mise.toml), which the mise extension installs
+1   mise        cli/internal/cmds/extcmd/remove.go  # a command's help example names an extension abox ships
+1   mise        cli/internal/skills/firstparty/abox-extension-developer/SKILL.md  # the shipped skill lists the extensions abox ships and their verbs
+1   mise        cli/internal/skills/firstparty/abox/SKILL.md  # the shipped skill lists the extensions abox ships and their verbs
+1   mise        runner/src/workspaced-context.ts  # a comment: abox's Node and mise on the workspace helper's PATH
+
+# opencode
+1   opencode    cli/internal/box/public_suffix_list.dat  # vendored data: the public suffix list names claude.app and opencode.ai as domains
+2   opencode    cli/internal/box/release-harnesses.json  # the client's harness table, generated from extensions/*/extension.json (ext's TestTheReleaseHarnessTableIsTheManifests): a line per harness and one for the env_prefixes; the client binary has no manifests
+10  opencode    contracts/agent-harness@1/README.md  # agent-harness@1 names its providers (Claude Code, OpenCode) in its summary and examples
+1   opencode    cli/internal/ext/authoring/contracts/agent-harness@1/contract.json  # the binary's copy of the registry's contract.json (BinaryContracts)
+1   opencode    contracts/agent-harness@1/contract.json  # agent-harness@1 names its providers (Claude Code, OpenCode) in its summary and examples
+2   opencode    contracts/agent-harness@1/types.ts  # agent-harness@1 names its providers (Claude Code, OpenCode) in its summary and examples
+1   opencode    contracts/agent-harness@1/ask.ts  # the ask's instructions name the programs abox runs whose problems are in the ask's subjects
+1   opencode    contracts/lib/run.ts  # a comment: opencode run's private process group is why a timeout kills the whole tree

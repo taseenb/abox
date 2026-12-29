@@ -1,0 +1,30 @@
+NAME            STATE                              DESCRIPTION
+run/triage      default                            the triage run's task: read the issue, answer with a JSON verdict
+run/build       yours                              the build run's task for the lead: implement the issue on its branch
+run/correct     yours, default changed             the correction run's task for the lead: act on the maintainers' feedback on a change
+agent/lead      default                            the lead agent: plans, delegates to builders, asks for reviews
+agent/builder   default                            the builder agent: implements one part of the plan
+agent/reviewer  yours, base unknown (not applied)  the reviewer agent: reviews the change before it is delivered
+agent/triage    default                            the triage agent: reads an issue, never runs or edits anything
+Not applied yet. Run sudo abox config sync to deploy them
+warning: run/build: the agent will no longer see the base branch: {{BASE}}
+warning: run/build: the agent will no longer see the repo host's word for a change: {{CHANGE_WORD}}
+warning: run/build: the agent will no longer see the maintainer's instruction: {{MAINTAINER_INSTRUCTION}}
+warning: run/build: the agent will no longer see the CI and ownership files abox never changes: {{PROTECTED}}
+warning: run/build: the agent will no longer see the repository's name: {{REPO}}
+warning: run/build: the agent will no longer see the repository's setup commands: {{SETUP}}
+warning: run/build: the agent will no longer see the run's slot: {{SLOT}}
+warning: run/build: the agent will no longer see the team's size: {{TEAM}}
+warning: run/build: the agent will no longer see the run's test commands: {{TESTS}}
+warning: run/build: the agent will no longer see the triage's plan: {{TRIAGE_JSON}}
+warning: run/correct: the agent will no longer see the base branch: {{BASE}}
+warning: run/correct: the agent will no longer see the run's branch: {{BRANCH}}
+warning: run/correct: the agent will no longer see the change's short ref: {{CHANGE}}
+warning: run/correct: the agent will no longer see the change's diff: {{CHANGE_DIFF}}
+warning: run/correct: the agent will no longer see the repo host's word for a change: {{CHANGE_WORD}}
+warning: run/correct: the agent will no longer see the CI and ownership files abox never changes: {{PROTECTED}}
+warning: run/correct: the agent will no longer see the repository's name: {{REPO}}
+warning: run/correct: the agent will no longer see the repository's setup commands: {{SETUP}}
+warning: run/correct: the agent will no longer see the run's slot: {{SLOT}}
+warning: run/correct: the agent will no longer see the team's size: {{TEAM}}
+warning: run/correct: the agent will no longer see the run's test commands: {{TESTS}}

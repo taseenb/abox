@@ -1,0 +1,5 @@
+# args: model set default noflash
+# exit: 1
+--- stdout
+--- stderr
+abox: 'noflash' is not a model reference. Use provider/model, with the provider's id from the catalog

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture page</title>
+  <link rel="stylesheet" href="/kit/abox.css">
+  <script src="/kit/abox.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>Fixture page</h1>
+  <p class="muted">Development only: an extension's page on the kit, framed by Settings. Theme: <span id="theme"></span>.</p>
+  <div class="panel">
+    <ul class="rows" id="rows"></ul>
+  </div>
+  <div class="actions">
+    <button id="read" class="primary">Read the credentials</button>
+    <button id="test">Test the token</button>
+    <button id="undeclared">Ask config.read (not declared)</button>
+  </div>
+  <p id="said" class="muted"></p>
+</body>
+</html>

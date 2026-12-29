@@ -1,0 +1,59 @@
+{
+  "source": "/home/charlie/.abox/prompts",
+  "deployed": "/etc/abox/prompts",
+  "prompts": [
+    {
+      "name": "run/triage",
+      "kind": "run",
+      "description": "the triage run's task: read the issue, answer with a JSON verdict",
+      "state": "default",
+      "applied": true
+    },
+    {
+      "name": "run/build",
+      "kind": "run",
+      "description": "the build run's task for the lead: implement the issue on its branch",
+      "state": "yours",
+      "applied": true
+    },
+    {
+      "name": "run/correct",
+      "kind": "run",
+      "description": "the correction run's task for the lead: act on the maintainers' feedback on a change",
+      "state": "yours, default changed",
+      "applied": true
+    },
+    {
+      "name": "agent/lead",
+      "kind": "agent",
+      "description": "the lead agent: plans, delegates to builders, asks for reviews",
+      "state": "default",
+      "applied": true
+    },
+    {
+      "name": "agent/builder",
+      "kind": "agent",
+      "description": "the builder agent: implements one part of the plan",
+      "state": "yours, base unknown",
+      "applied": true
+    },
+    {
+      "name": "agent/reviewer",
+      "kind": "agent",
+      "description": "the reviewer agent: reviews the change before it is delivered",
+      "state": "yours",
+      "applied": false
+    },
+    {
+      "name": "agent/triage",
+      "kind": "agent",
+      "description": "the triage agent: reads an issue, never runs or edits anything",
+      "state": "default",
+      "applied": true
+    }
+  ],
+  "problems": [],
+  "warnings": [
+    "run/build: the agent will no longer see the run's test commands: {{TESTS}}"
+  ]
+}

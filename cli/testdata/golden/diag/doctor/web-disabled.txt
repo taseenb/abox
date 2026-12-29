@@ -1,0 +1,10 @@
+# as doctor/healthy
+# args: doctor
+# exit: 0
+--- stdout: changed
+-  [ok]   web grants — <ROOT>/etc/abox/web/grants is closed to others
+-  [ok]   web UI — unit installed, live probe skipped (test mode)
+-  [ok]   trails — 0 MB of trails (cap 1024 MB), index 0 MB (derived, rebuildable)
++  [warn] web UI — turned off with abox web disable. Turn it on with sudo abox web enable
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 44 ok, 0 planned, 10 warning(s), 0 failure(s)

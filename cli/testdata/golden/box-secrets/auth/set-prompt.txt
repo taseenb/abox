@@ -1,0 +1,5 @@
+# args: auth set github_token
+# exit: 1
+--- stdout
+--- stderr
+abox: github_token is tested before it is sealed. Run sudo abox github token

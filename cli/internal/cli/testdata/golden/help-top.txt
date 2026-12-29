@@ -1,0 +1,17 @@
+usage: abox [-b BOX] <command> [options]
+
+Basics
+  ping       answer pong
+  version    print the version
+Setup
+  repos …    the repositories
+  net …      this machine's network
+Other
+  hostile    print what an attacker wrote
+  html       print markup
+  fail KIND  fail in a chosen way
+  stream     write as it goes
+  needs …
+
+abox help all lists every command. abox COMMAND -h shows the help for one command.
+-v (--verbose) shows more detail. --json prints JSON. Exit codes: 0 done, 1 failed, 2 wrong usage.

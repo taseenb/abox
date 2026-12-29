@@ -1,0 +1,6 @@
+#!/bin/sh
+# Test stub: groupdel NAME takes NAME out of $ABOX_ROOT/etc/group; the call is logged.
+printf 'groupdel %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+group="$ABOX_ROOT/etc/group"
+[ -f "$group" ] || exit 6
+awk -F: -v n="$1" '$1 != n' "$group" > "$group.tmp" && mv "$group.tmp" "$group"

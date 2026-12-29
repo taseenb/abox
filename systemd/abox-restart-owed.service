@@ -1,0 +1,9 @@
+[Unit]
+Description=abox restarts owed to the runs in flight (the agents' services an apply changed, then the harness server)
+Documentation=file://__ABOX_TREE__/README.md
+
+[Service]
+Type=oneshot
+ExecStart=__ABOX_TREE__/bin/abox restart-owed
+TimeoutStartSec=5min
+SyslogIdentifier=abox-restart-owed

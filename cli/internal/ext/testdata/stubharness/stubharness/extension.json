@@ -1,0 +1,27 @@
+{
+  "id": "stubharness",
+  "version": "0.0.1",
+  "name": "Stub harness",
+  "description": "A third harness for the tests: an echo agent-harness@1 server, run as the agents. No core file names it.",
+  "icon": "icon.png",
+  "services": {
+    "agent": {
+      "as": "agents",
+      "run": ["{{node}}", "{{ext.dir}}/src/server.ts", "{{provides.agent-harness@1}}"],
+      "env": { "STUBH_STATE_DIR": "{{agents.home}}/.stubharness" }
+    }
+  },
+  "provides": {
+    "agent-harness@1": {
+      "service": "agent",
+      "reserved_home": ["~/.stubharness"],
+      "env_prefixes": ["STUBH_"],
+      "skills_link": ".stubharness/skills",
+      "subscription": { "provider": "stubco" },
+      "auth": { "login": ["bin/stub-auth", "login"], "logout": ["bin/stub-auth", "logout"], "status": ["bin/stub-auth", "status"] },
+      "alias": "stubh",
+      "admin": { "dir": "stubharness", "kinds": { "note": ".md .txt", "index": "index.md" } }
+    }
+  },
+  "data": { "dirs": ["~/.stubharness"] }
+}

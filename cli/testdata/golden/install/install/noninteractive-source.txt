@@ -1,0 +1,5 @@
+# as install/fresh
+# args: --admin-user tester --non-interactive --credential github_token=<WORK>/github_token --option github.auth=token --credential provider_deepseek=<WORK>/provider_deepseek
+# exit: 0
+--- calls: changed
+-dpkg-query -W -f=${Status}\t${Version}\n docker-ce

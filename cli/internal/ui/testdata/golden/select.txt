@@ -1,0 +1,69 @@
+=== asking
+Which extension?
+▸ hindsight  long-term memory for the agents
+  mise       tool versions per repository
+  docker     a Docker engine for the agents' containers
+
+↑↓ move · enter choose · esc cancel
+=== moved
+Which extension?
+  hindsight  long-term memory for the agents
+▸ mise       tool versions per repository
+  docker     a Docker engine for the agents' containers
+
+↑↓ move · enter choose · esc cancel
+=== chosen
+Which extension?  mise
+=== cancelled
+
+=== twelve, at the last
+Which extension?
+  filter  ▌type to narrow the list
+  extension-c
+  extension-d
+  extension-e
+  extension-f
+  extension-g
+  extension-h
+  extension-i
+  extension-j
+  extension-k
+▸ extension-l
+  12 in all
+
+↑↓ move · type filter · enter choose · esc cancel
+=== twelve, filtered
+Which extension?
+  filter  K▌
+▸ extension-k
+  1 of 12
+
+↑↓ move · type filter · enter choose · esc cancel
+=== nothing matches
+Which extension?
+  filter  Kzz▌
+  nothing matches: backspace widens the list
+
+↑↓ move · type filter · enter choose · esc cancel
+=== another, asking
+Which repository?
+▸ acme/api    public
+  acme/web    private
+  (another…)  type its owner/name
+
+↑↓ move · enter choose · esc cancel
+=== another, filtered
+Which repository?
+  filter  zed▌
+▸ (another…)  type its owner/name
+  0 of 2
+
+↑↓ move · type filter · enter choose · esc cancel
+=== another, refused
+Which repository?
+▸ owner/name  zed▌
+              ✗ owner/name
+
+enter choose · esc cancel
+=== another, chosen
+Which repository?  zed/far-away

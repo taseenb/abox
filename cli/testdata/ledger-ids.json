@@ -1,0 +1,4 @@
+{
+  "reconcile": "reconcile",
+  "no_run_stages": ["control", "interpret", "explore_started", "explore_finished"]
+}

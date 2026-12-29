@@ -1,0 +1,297 @@
+# as upgrade/help
+# args: upgrade --source <WORK>/release-1
+# exit: 0
+--- stdout
+✓ Preflight · 19 ok, 2 planned
+✓ Snapshot · <ROOT>/var/lib/abox/upgrades/<STAMP>
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 10 warnings. See them with sudo abox doctor
+✓ Units started
+abox <VERSION> -> 0.0.1-golden on this box. The snapshot is kept for a rollback.
+Next: sudo abox doctor
+--- calls
+systemctl --version
+systemctl --version
+systemd-run --wait --pipe --collect --quiet --unit=abox-hook-hindsight_backup-<PID>-1 --property=NoNewPrivileges=yes --property=PrivateTmp=yes --property=PrivateDevices=yes --property=ProtectHome=yes --property=ProtectSystem=strict --property=ProtectKernelTunables=yes --property=ProtectKernelModules=yes --property=ProtectKernelLogs=yes --property=ProtectControlGroups=yes --property=ProtectClock=yes --property=ProtectHostname=yes --property=RestrictNamespaces=yes --property=RestrictSUIDSGID=yes --property=RestrictRealtime=yes --property=LockPersonality=yes --property=SystemCallArchitectures=native --property=SystemCallFilter=@system-service --property=SystemCallErrorNumber=EPERM --property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_NET_BIND_SERVICE --property=TemporaryFileSystem=<ROOT>/run:ro <ROOT>/etc/abox:ro <ROOT>/var/lib:ro <ROOT>/var/backups:ro <ROOT>/var/log/abox:ro --property=BindReadOnlyPaths=-<ROOT>/run/systemd/journal -<ROOT>/run/systemd/notify -<ROOT>/run/systemd/resolve -<ROOT>/run/systemd/userdb <ROOT>/opt/abox/extensions/hindsight -<ROOT>/etc/abox/ext/hindsight -<ROOT>/var/lib/dpkg --property=BindPaths=-<ROOT>/run/hindsight <ROOT>/var/lib/hindsight <ROOT>/var/backups/hindsight <ROOT>/var/lib/hindsight/hf-cache <ROOT>/var/lib/hindsight/postgres <ROOT>/var/lib/abox/upgrades/<STAMP>/data/hindsight:/run/abox-hook/dump -<ROOT>/run/docker.sock --property=InaccessiblePaths=-<ROOT>/etc/credstore.encrypted -<ROOT>/etc/credstore -<ROOT>/etc/shadow -<ROOT>/etc/gshadow -<ROOT>/etc/ssh -<ROOT>/etc/sudoers -<ROOT>/etc/sudoers.d -<ROOT>/home/abox -<ROOT>/home/abox-agent -<ROOT>/home/tester --property=PrivateNetwork=yes --property=RestrictAddressFamilies=AF_UNIX --property=UMask=0077 --property=RuntimeMaxSec=1800 --setenv=PATH=/usr/sbin:/usr/bin:/sbin:/bin --setenv=ABOX_EXT_ID=hindsight --setenv=ABOX_EXT_DIR=<ROOT>/opt/abox/extensions/hindsight --setenv=ABOX_EXT_OPTIONS={"ports":{"api":8888,"ui":9999}} --setenv=ABOX_HOOK=backup --setenv=ABOX_AGENTS_USER=abox-agent --setenv=ABOX_AGENTS_UID=1002 --setenv=ABOX_AGENTS_HOME=<ROOT>/home/abox-agent --setenv=ABOX_ARCH=<ARCH> --setenv=ABOX_EXT_IMAGES={"db":"docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47","hindsight":"ghcr.io/taseenb/abox-hindsight:1.2.3-slim-onnx@sha256:0c56468904ba4f414618237b884396a4e9fb188dfed33371e7c787ec9389fdf6"} --setenv=ABOX_EXT_MODELS={"llm":{"api":"openai","provider":"deepseek","model":"deepseek-flash","base_url":"https://api.deepseek.com","reasoning":"none","credential":"provider_deepseek"}} --setenv=COMPOSE_PROJECT_NAME=abox-hindsight --setenv=ABOX_BRIDGE=abx-aa475625981 --setenv=COMPOSE_FILE=<ROOT>/opt/abox/extensions/hindsight/compose.yaml <ROOT>/opt/abox/node/current/bin/node <ROOT>/opt/abox/runner/src/extmain.ts backup backup <ROOT>/opt/abox/extensions/hindsight/main.ts /run/abox-hook/dump
+systemd-run --wait --pipe --collect --quiet --unit=abox-hook-opencode_backup-<PID>-2 --property=User=abox-agent --property=Group=abox-harness-opencode --property=SupplementaryGroups=abox-agent --property=NoNewPrivileges=yes --property=PrivateTmp=yes --property=PrivateDevices=yes --property=ProtectHome=tmpfs --property=ProtectSystem=strict --property=ProtectKernelTunables=yes --property=ProtectKernelModules=yes --property=ProtectKernelLogs=yes --property=ProtectControlGroups=yes --property=ProtectClock=yes --property=ProtectHostname=yes --property=RestrictNamespaces=yes --property=RestrictSUIDSGID=yes --property=RestrictRealtime=yes --property=LockPersonality=yes --property=SystemCallArchitectures=native --property=ProtectProc=invisible --property=SystemCallFilter=@system-service --property=SystemCallErrorNumber=EPERM --property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_NET_BIND_SERVICE --property=TemporaryFileSystem=<ROOT>/run:ro <ROOT>/etc/abox:ro <ROOT>/var/lib:ro <ROOT>/var/backups:ro <ROOT>/var/log/abox:ro --property=BindReadOnlyPaths=-<ROOT>/run/systemd/journal -<ROOT>/run/systemd/notify -<ROOT>/run/systemd/resolve -<ROOT>/run/systemd/userdb <ROOT>/opt/abox/extensions/opencode -<ROOT>/etc/abox/ext/opencode -<ROOT>/var/lib/dpkg --property=BindPaths=-<ROOT>/run/opencode -<ROOT>/home/abox-agent/.local/share/abox/opencode <ROOT>/var/lib/abox/upgrades/<STAMP>/data/opencode:/run/abox-hook/dump --property=InaccessiblePaths=-<ROOT>/etc/credstore.encrypted -<ROOT>/etc/credstore -<ROOT>/etc/shadow -<ROOT>/etc/gshadow -<ROOT>/etc/ssh -<ROOT>/etc/sudoers -<ROOT>/etc/sudoers.d -<ROOT>/home/abox -<ROOT>/home/tester --property=PrivateNetwork=yes --property=RestrictAddressFamilies=AF_UNIX --property=UMask=0077 --property=RuntimeMaxSec=1800 --setenv=PATH=/usr/sbin:/usr/bin:/sbin:/bin --setenv=ABOX_EXT_ID=opencode --setenv=ABOX_EXT_DIR=<ROOT>/opt/abox/extensions/opencode --setenv=ABOX_EXT_OPTIONS={"models":{"default":"deepseek/deepseek-flash","small":"deepseek/deepseek-flash"}} --setenv=ABOX_HOOK=backup --setenv=ABOX_AGENTS_USER=abox-agent --setenv=ABOX_AGENTS_UID=1002 --setenv=ABOX_AGENTS_HOME=<ROOT>/home/abox-agent --setenv=ABOX_ARCH=<ARCH> --setenv=ABOX_SEALED_KEYS=provider_deepseek --setenv=ABOX_PROVIDE_AGENT_HARNESS_1=<ROOT>/run/opencode/contracts/agent-harness-1.sock <ROOT>/opt/abox/node/current/bin/node <ROOT>/opt/abox/runner/src/extmain.ts backup backup <ROOT>/opt/abox/extensions/opencode/main.ts /run/abox-hook/dump
+systemctl is-active --quiet abox-firewall.service
+systemctl is-enabled abox-firewall.service
+systemctl is-active --quiet abox-opencode.service
+systemctl is-enabled abox-opencode.service
+systemctl is-active --quiet abox-agentd.service
+systemctl is-enabled abox-agentd.service
+systemctl is-active --quiet abox-web.service
+systemctl is-enabled abox-web.service
+systemctl is-active --quiet abox-backup.timer
+systemctl is-enabled abox-backup.timer
+systemctl is-active --quiet abox-workspace.socket
+systemctl is-enabled abox-workspace.socket
+systemctl is-active --quiet abox-admin.socket
+systemctl is-enabled abox-admin.socket
+systemctl is-active --quiet abox-secrets-proxy.socket
+systemctl is-active --quiet abox-secrets-proxy.service
+systemctl is-active --quiet abox-gateway.socket
+systemctl is-enabled abox-gateway.socket
+systemctl is-active --quiet abox-gateway.service
+systemctl is-enabled abox-gateway.service
+systemctl is-active --quiet abox-dev-scratch.timer
+systemctl is-enabled abox-dev-scratch.timer
+systemctl is-active --quiet abox-restart-owed.path
+systemctl is-enabled abox-restart-owed.path
+systemctl is-active --quiet abox-github-repo-host-1.socket
+systemctl is-enabled abox-github-repo-host-1.socket
+systemctl is-active --quiet abox-github-trigger-1.socket
+systemctl is-enabled abox-github-trigger-1.socket
+systemctl is-active --quiet abox-github.service
+systemctl is-enabled abox-github.service
+systemctl is-active --quiet abox-hindsight.service
+systemctl is-enabled abox-hindsight.service
+systemctl is-active --quiet abox-opencode-agent-harness-1.socket
+systemctl is-enabled abox-opencode-agent-harness-1.socket
+systemctl stop abox-agentd.service abox-opencode.service abox-web.service
+systemctl --version
+dpkg-query -W -f=${Package}\t${Status}\n ca-certificates curl git rsync gnupg apt-transport-https libatomic1 nftables
+apt-get update -qq
+apt-get install -y -qq ca-certificates curl git rsync gnupg apt-transport-https libatomic1 nftables
+systemd-tmpfiles --create abox.conf
+systemd-tmpfiles --create abox-harnesses.conf
+systemctl daemon-reload
+systemctl enable --now abox-workspace.socket
+systemctl enable --now abox-backup.timer
+systemctl enable --now abox-restart-owed.path
+systemctl is-active --quiet abox-gateway.socket
+systemctl enable abox-gateway.service
+systemctl restart abox-gateway.service
+systemctl is-active --quiet abox-dev-scratch.timer
+loginctl enable-linger abox
+loginctl enable-linger abox-agent
+systemctl enable abox-agentd.service
+systemctl restart abox-agentd.service
+systemctl is-active abox-agentd.service
+systemctl enable --now abox-admin.socket
+systemctl enable abox-web.service
+systemctl restart abox-web.service
+systemctl show -p ActiveState -p Listen abox-web.socket
+systemctl enable abox-firewall.service
+systemctl reload-or-restart abox-firewall.service
+dpkg-query -W -f=${Package}\t${Status}\n docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras uidmap slirp4netns
+systemctl is-active --quiet abox-agentd.service
+systemctl --version
+systemd-run --wait --pipe --collect --quiet --unit=abox-op-github_test-<RAND> --property=DynamicUser=yes --property=User=github --property=RuntimeDirectory=github --property=RuntimeDirectoryMode=0700 --property=RuntimeDirectoryPreserve=yes --property=LoadCredentialEncrypted=github_token:<ROOT>/etc/credstore.encrypted/abox-github-token.cred --property=KillMode=mixed --property=SyslogIdentifier=abox-op-github --property=UMask=0077 --property=NoNewPrivileges=yes --property=PrivateTmp=yes --property=PrivateDevices=yes --property=ProtectHome=yes --property=ProtectSystem=strict --property=ProtectKernelTunables=yes --property=ProtectKernelModules=yes --property=ProtectKernelLogs=yes --property=ProtectControlGroups=yes --property=ProtectClock=yes --property=ProtectHostname=yes --property=RestrictNamespaces=yes --property=RestrictSUIDSGID=yes --property=RestrictRealtime=yes --property=LockPersonality=yes --property=SystemCallArchitectures=native --property=SystemCallFilter=@system-service --property=SystemCallErrorNumber=EPERM --property=CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_NET_BIND_SERVICE --property=TemporaryFileSystem=<ROOT>/run:ro <ROOT>/etc/abox:ro <ROOT>/var/lib:ro <ROOT>/var/backups:ro <ROOT>/var/log/abox:ro --property=BindReadOnlyPaths=-<ROOT>/run/systemd/journal -<ROOT>/run/systemd/notify -<ROOT>/run/systemd/resolve -<ROOT>/run/systemd/userdb <ROOT>/opt/abox/extensions/github -<ROOT>/etc/abox/ext/github -<ROOT>/run/credentials/abox-op-github_test-<RAND>.service --property=InaccessiblePaths=-<ROOT>/etc/credstore.encrypted -<ROOT>/etc/credstore -<ROOT>/etc/shadow -<ROOT>/etc/gshadow -<ROOT>/etc/ssh -<ROOT>/etc/sudoers -<ROOT>/etc/sudoers.d -<ROOT>/home/abox -<ROOT>/home/abox-agent -<ROOT>/home/tester --property=RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 --property=IPAddressDeny=127.0.0.0/8 ::1/128 169.254.0.0/16 fe80::/10 224.0.0.0/4 ff00::/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 255.255.255.255/32 fc00::/7 --property=RuntimeMaxSec=60 --setenv=PATH=/usr/sbin:/usr/bin:/sbin:/bin <ROOT>/opt/abox/node/current/bin/node <ROOT>/opt/abox/runner/src/extmain.ts op test <ROOT>/opt/abox/extensions/github/main.ts
+systemctl is-active --quiet docker.service
+systemctl is-active docker.service
+systemctl is-active abox-github.service
+systemctl is-active abox-github-repo-host-1.socket
+systemctl is-active abox-github-trigger-1.socket
+systemctl is-active abox-hindsight.service
+dpkg-query -W -f=${Status}\t${Version}\n docker-ce
+systemctl is-active abox-opencode.service
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl is-active abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket abox-agentd.service abox-web.service abox-workspace.socket abox-admin.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl is-enabled --quiet abox-gateway.service
+systemctl is-active --quiet abox-gateway.service
+systemctl is-enabled --quiet abox-gateway.socket
+systemctl is-active --quiet abox-gateway.socket
+systemctl is-enabled --quiet abox-dev-scratch.timer
+systemctl is-active --quiet abox-dev-scratch.timer
+systemctl show -p ActiveState -p UnitFileState abox-firewall.service
+nft list table inet abox
+systemctl daemon-reload
+systemctl enable abox-opencode.service
+systemctl start abox-opencode.service
+systemctl enable abox-agentd.service
+systemctl start abox-agentd.service
+systemctl enable abox-firewall.service
+systemctl start abox-firewall.service
+systemctl enable abox-web.service
+systemctl start abox-web.service
+systemctl enable abox-backup.timer
+systemctl start abox-backup.timer
+systemctl enable abox-workspace.socket
+systemctl start abox-workspace.socket
+systemctl enable abox-admin.socket
+systemctl start abox-admin.socket
+systemctl enable abox-gateway.socket
+systemctl start abox-gateway.socket
+systemctl enable abox-gateway.service
+systemctl start abox-gateway.service
+systemctl enable abox-dev-scratch.timer
+systemctl start abox-dev-scratch.timer
+systemctl enable abox-restart-owed.path
+systemctl start abox-restart-owed.path
+systemctl enable abox-github-repo-host-1.socket
+systemctl start abox-github-repo-host-1.socket
+systemctl enable abox-github-trigger-1.socket
+systemctl start abox-github-trigger-1.socket
+systemctl enable abox-github.service
+systemctl start abox-github.service
+systemctl enable abox-hindsight.service
+systemctl start abox-hindsight.service
+systemctl enable abox-opencode-agent-harness-1.socket
+systemctl start abox-opencode-agent-harness-1.socket
+systemctl reset-failed abox-admin@*
+--- tree: changed
+-home/abox/.local/state/abox/state.json f 644
++home/abox/.local/state/abox/state.json f 600
+-var/lib/abox-test-systemd/inactive/abox-opencode.service f 644
+ var/lib/abox/skills/store d 755
++var/lib/abox/upgrades d 700
++var/lib/abox/upgrades/<STAMP> d 700
++var/lib/abox/upgrades/<STAMP>/admin-config.json f 600
++var/lib/abox/upgrades/<STAMP>/data d 755
++var/lib/abox/upgrades/<STAMP>/etc d 755 (contents not listed)
++var/lib/abox/upgrades/<STAMP>/ext d 700
++var/lib/abox/upgrades/<STAMP>/modes.json f 600
++var/lib/abox/upgrades/<STAMP>/snapshot.json f 600
++var/lib/abox/upgrades/<STAMP>/state.json f 644
++var/lib/abox/upgrades/<STAMP>/tree d 755 (contents not listed)
++var/lib/abox/upgrades/<STAMP>/units d 755
++var/lib/abox/upgrades/<STAMP>/units/abox-admin.socket f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-admin@.service f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-agentd.service f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-agentd.socket f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-backup.service f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-backup.timer f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-control.socket f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-dev-scratch.service f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-dev-scratch.timer f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-firewall.service f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-gateway.service f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-gateway.socket f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-github-repo-host-1.socket f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-github-trigger-1.socket f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-github.service f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-hindsight.service f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-opencode-agent-harness-1.socket f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-opencode.service f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-restart-owed.path f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-restart-owed.service f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-web.service f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-web.socket f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-workspace.socket f 644
++var/lib/abox/upgrades/<STAMP>/units/abox-workspace@.service f 644
++var/lib/abox/upgrades/<STAMP>/units/user@1002.service.d d 755
++var/lib/abox/upgrades/<STAMP>/units/user@1002.service.d/abox-wall.conf f 644
++var/lib/abox/upgrades/prior-1 d 755
++var/lib/abox/upgrades/prior-1/snapshot.json f 644
++var/lib/abox/upgrades/prior-3 d 755
++var/lib/abox/upgrades/prior-3/snapshot.json f 644
++var/lib/abox/upgrades/prior-4 d 755
++var/lib/abox/upgrades/prior-4/snapshot.json f 644
+ var/log/abox/doctor-<STAMP>.log f 640
++var/log/abox/doctor-<STAMP>.log f 640
+ var/log/abox/install-<STAMP>.log f 640
++var/log/abox/install-<STAMP>.log f 640
+ var/log/abox/latest.log l 777
++var/log/abox/upgrade-<STAMP>.log f 640
+--- etc/abox/instance.json: changed
+ .defaults_added[1] = "opencode"
++.upgrades[0].at = "<TIME>"
++.upgrades[0].from = "<VERSION>"
++.upgrades[0].to = "0.0.1-golden"
++.upgrades[0].snapshot = "<ROOT>/var/lib/abox/upgrades/<STAMP>"
++.upgrades[0].status = "ok"
+--- opt/abox/VERSION
+0.0.1-golden
+--- var/lib/abox/upgrades/<STAMP>/snapshot.json
+{
+  "schema": "abox/upgrade@1",
+  "schema_version": 1,
+  "created_at": "<TIME>",
+  "from_version": "<VERSION>",
+  "to_version": "0.0.1-golden",
+  "source": "<WORK>/release-1",
+  "snapshot_dir": "<ROOT>/var/lib/abox/upgrades/<STAMP>",
+  "tree_backup": "<ROOT>/var/lib/abox/upgrades/<STAMP>/tree",
+  "etc_backup": "<ROOT>/var/lib/abox/upgrades/<STAMP>/etc",
+  "units_backup": "<ROOT>/var/lib/abox/upgrades/<STAMP>/units",
+  "admin_config_backup": "<ROOT>/var/lib/abox/upgrades/<STAMP>/admin-config.json",
+  "state_backup": "<ROOT>/var/lib/abox/upgrades/<STAMP>/state.json",
+  "data_dumps": {},
+  "active_units": [
+    "abox-firewall.service",
+    "abox-agentd.service",
+    "abox-web.service",
+    "abox-backup.timer",
+    "abox-workspace.socket",
+    "abox-admin.socket",
+    "abox-secrets-proxy.socket",
+    "abox-secrets-proxy.service",
+    "abox-gateway.socket",
+    "abox-gateway.service",
+    "abox-dev-scratch.timer",
+    "abox-restart-owed.path",
+    "abox-github-repo-host-1.socket",
+    "abox-github-trigger-1.socket",
+    "abox-github.service",
+    "abox-hindsight.service",
+    "abox-opencode-agent-harness-1.socket"
+  ],
+  "enabled_units": [
+    "abox-firewall.service",
+    "abox-opencode.service",
+    "abox-agentd.service",
+    "abox-web.service",
+    "abox-backup.timer",
+    "abox-workspace.socket",
+    "abox-admin.socket",
+    "abox-gateway.socket",
+    "abox-gateway.service",
+    "abox-dev-scratch.timer",
+    "abox-restart-owed.path",
+    "abox-github-repo-host-1.socket",
+    "abox-github-trigger-1.socket",
+    "abox-github.service",
+    "abox-hindsight.service",
+    "abox-opencode-agent-harness-1.socket"
+  ],
+  "status": "ok",
+  "finished_at": "<TIME>"
+}
+--- var/lib/abox/upgrades/prior-1/snapshot.json
+{"schema":"abox/upgrade@1","status":"in-progress"}
+--- var/lib/abox/upgrades/prior-3/snapshot.json
+{"schema":"abox/upgrade@1","status":"ok"}
+--- var/lib/abox/upgrades/prior-4/snapshot.json
+{"schema":"abox/upgrade@1","status":"ok"}
+--- var/log/abox/upgrade-<STAMP>.log
+   log: <ROOT>/var/log/abox/upgrade-<STAMP>.log
+   upgrading abox <VERSION> -> 0.0.1-golden
+   snapshotting configuration, tool tree and units under <ROOT>/var/lib/abox/upgrades/<STAMP>
+   backing up extension hindsight's data
+hindsight: abox-hindsight-db is not running: nothing to back up
+   extension hindsight had no data to back up
+   backing up extension opencode's data
+no OpenCode database: nothing to back up
+   extension opencode had no data to back up
+✓ Snapshot · <ROOT>/var/lib/abox/upgrades/<STAMP>
+   installing abox 0.0.1-golden from <WORK>/release-1
+✓ Preflight · 19 ok, 2 to do
+✓ Accounts · abox, abox-agent, abox-dev, abox-web
+✓ Host packages
+✓ Tool tree · Node 26.15.1
+✓ Runtime check
+✓ Models
+✓ Credentials
+✓ Agent services
+✓ Web UI · 127.0.0.1:49381
+✓ Admin configuration
+! Credential check: github's credentials did not pass. See why with sudo abox auth test github. Replace them with sudo abox github token
+! Final check: the doctor found 10 warnings. See them with sudo abox doctor
+log: <ROOT>/var/log/abox/install-<STAMP>.log
+✓ Units started
+   upgrade complete: <VERSION> -> 0.0.1-golden
+abox <VERSION> -> 0.0.1-golden on this box. The snapshot is kept for a rollback.
+Next: sudo abox doctor

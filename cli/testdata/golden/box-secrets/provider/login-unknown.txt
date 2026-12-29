@@ -1,0 +1,5 @@
+# args: provider login nosuch --secret-file <ROOT>/secret/providers.env
+# exit: 1
+--- stdout
+--- stderr
+abox: unknown provider 'nosuch'. It is not in the harness's catalog, and the providers section of config.json has no entry for it. A custom provider needs an entry there, with settings.baseURL, env and models

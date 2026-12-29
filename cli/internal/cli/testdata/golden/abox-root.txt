@@ -1,0 +1,35 @@
+usage: abox [-b BOX] <command> [options]
+
+Box
+  install DESTINATION            install abox on a computer or VM over SSH and register it
+  update                         update abox here, then the box, to the newest release
+  status                         show the box: harness, agents, runs, spend, models, extensions
+  doctor                         check the install, and repair safe drift with --fix
+  claude [OWNER/REPO|PROJECT]    open the box's Claude in a repository or a project
+  opencode [OWNER/REPO|PROJECT]  open the box's OpenCode in a repository or a project
+  ask [QUESTION...]              ask abox a question about abox or this box
+Runs
+  history [RUN]                  list the runs, or show one run
+  standby [on|off|skip]          no new work while on standby
+Models
+  model …                        each role's model: choose, show, set, list
+  provider …                     the model providers and their API keys
+  harness …                      the agents' harness: its default, its sign-in, your files for it
+Extensions
+  ext …                          the extensions: add, configure, update, remove, back up
+  skills …                       the agents' skills: add, remove, list, sync, export abox's own
+Configuration
+  config …                       the box's configuration: sync with ~/.abox, show, check, edit
+  repos …                        the repositories the box serves: add, change, remove, check
+  secret …                       a repository's secrets and plain values
+Data
+  backup                         back up the whole box into one archive
+  restore [ARCHIVE]              put the whole box back from an archive
+Web
+  web …                          the box's web UI: open it, its service, its builds
+Client
+  add NAME DESTINATION           register a box this machine can reach over SSH
+  list                           list the registered boxes (the default one marked *)
+
+abox help all lists every command. abox COMMAND -h shows the help for one command.
+-v (--verbose) shows more detail. --json prints JSON. Exit codes: 0 done, 1 failed, 2 wrong usage.

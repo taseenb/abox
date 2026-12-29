@@ -1,0 +1,41 @@
+# as opencode/model-only
+# fixture: render-providers.json
+# exit: 0
+--- stdout: changed
+-  "model": "vendor/a/b",
++  "model": "zeta/z-1",
+-      "model": "vendor/a/b"
++      "model": "deepseek/deepseek-flash"
+-      "model": "vendor/a/b"
++      "model": "zeta/z-1"
+-      "model": "vendor/a/b"
++      "model": "zeta/z-1"
+-  "providers": {},
++  "providers": {
++    "zeta": {
++      "env": [
++        "Z_KEY"
++      ],
++      "settings": {
++        "baseURL": "https://z.example/v1"
++      },
++      "models": {
++        "z-1": {
++          "modelID": "z-1",
++          "name": "Zé <1> & \"q\"",
++          "limit": {
++            "context": 128000,
++            "output": 4096
++          },
++          "cost": {
++            "input": 0.25,
++            "output": 1.5,
++            "cache": {
++              "read": 0.025
++            }
++          }
++        }
++      }
++    },
++    "deepseek": {}
++  },

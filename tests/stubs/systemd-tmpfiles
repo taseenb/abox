@@ -1,0 +1,16 @@
+#!/bin/sh
+# Test stub: systemd-tmpfiles --create NAME makes each `d PATH MODE` folder of $ABOX_ROOT/usr/lib/tmpfiles.d/NAME under
+# $ABOX_ROOT (its owners are root's: the sandbox leaves them); the call is logged.
+printf 'systemd-tmpfiles %s\n' "$*" >> "${TEST_LOG:-/dev/null}"
+name=""
+for arg in "$@"; do
+  case "$arg" in
+    -*) ;;
+    *) name=$arg ;;
+  esac
+done
+conf="$ABOX_ROOT/usr/lib/tmpfiles.d/$name"
+[ -f "$conf" ] || { echo "systemd-tmpfiles: $conf: no such file" >&2; exit 1; }
+awk '$1 == "d" { print $2, $3 }' "$conf" | while read -r path mode; do
+  mkdir -p "$ABOX_ROOT$path" && chmod "$mode" "$ABOX_ROOT$path"
+done

@@ -1,0 +1,5 @@
+# args: provider login github-copilot --secret-file <ROOT>/secret/providers.env
+# exit: 1
+--- stdout
+--- stderr
+abox: provider github-copilot reads GITHUB_TOKEN, a name that abox reserves. It cannot be used with one sealed key

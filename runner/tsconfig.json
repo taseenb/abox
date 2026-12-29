@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "types": ["node"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts", "dev/**/*.ts", "../extensions/**/*.ts", "../contracts/**/*.ts",
+    // the examples (examples/NAME): an example's page.ts is a page's (tsconfig.pages.json: the DOM and the kit's abox)
+    "../examples/**/*.ts"],
+    // ext init's variants are not here: the typed ones (--typecheck, --provides K) hold their own abox-ext.d.ts (a
+    // second module "abox:ext"), and test/init-templates.test.ts typechecks each on its own, as its author does; the
+    // others' entries are the same templates, and their page.ts is stripped there
+  "exclude": ["../examples/*/page.ts"]
+}

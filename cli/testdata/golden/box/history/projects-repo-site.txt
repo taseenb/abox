@@ -1,0 +1,7 @@
+# args: history --repo o/site
+# exit: 0
+--- stdout
+TIME (UTC)        RUN                         REPO#ISSUE                      TRIGGER         OUTCOME             PR      DURATION  COST      REVIEW            HARNESS       MODELS
+2020-11-02 10:00  p1                          o/r#1 (shop)                    alice           delivered           #7      6m30s     $0.42     -                 opencode      deepseek/deepseek-flash,deepseek/deepseek-pro
+2020-11-02 11:00  p2                          o/site#2                        bob             blocked             -       40s       -         -                 -             -
+--- stderr

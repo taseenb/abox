@@ -1,0 +1,15 @@
+# as doctor/healthy
+# args: doctor
+# exit: 1
+--- stdout: changed
+-  [ok]   agentd — on standby (<ROOT>/etc/abox/STANDBY; the service stays up)
++  [ok]   agentd — building (heartbeat <N>s ago)
++  [fail] progress — building: no output or cost for 20 min (limits.stall_min 10). agentd interrupts a silent turn and nudges it once before it blocks the run; a long-running tool call may still be working. See sudo abox journal -n 50, or comment `/abox stop` on the issue
+-  [ok]   standby — the box is on standby (<ROOT>/etc/abox/STANDBY)
++  [ok]   standby — the box is not on standby
+-doctor: 47 ok, 0 planned, 9 warning(s), 0 failure(s)
++doctor: 47 ok, 0 planned, 9 warning(s), 1 failure(s)
++
++Run sudo abox doctor --fix to repair safe drift.
++This check's log:         <ROOT>/var/log/abox/doctor-<STAMP>.log
++Install logs:             <ROOT>/var/log/abox

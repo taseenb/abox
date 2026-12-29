@@ -1,0 +1,72 @@
+# args: doctor
+# exit: 0
+--- stdout
+  [ok]   distribution — debian 12
+  [ok]   architecture — <ARCH>
+  [ok]   instance manifest — <UUID>
+  [ok]   manifest drift — every recorded object exists
+  [ok]   service account — abox (marker, nologin, no supplementary groups)
+  [ok]   agents account — abox-agent (marker, nologin, no supplementary groups, its own home)
+  [ok]   dev account — abox-dev (marker, nologin, no supplementary groups, its own home)
+  [ok]   web account — abox-web (marker, nologin, its own uid and group, no supplementary groups)
+  [ok]   manifest — ownership and modes match
+  [ok]   tool tree — <ROOT>/opt/abox
+  [ok]   abox binary — abox <VERSION>
+  [ok]   cli — <ROOT>/usr/local/bin/abox
+  [ok]   admin config — <ROOT>/home/tester/.abox/config.json
+  [ok]   deployed config — <ROOT>/etc/abox/config.json
+  [ok]   telemetry — telemetry is disabled; abox-opencode.service holds its manifest's settings
+  [warn] repo host — github provides the repo host, but its socket is not there, so no work starts. Run sudo abox config sync to start it
+  [ok]   provider deepseek — key sealed (provider_deepseek)
+  [warn] model price — no price for deepseek/deepseek-flash: its cost shows as $0 and no cost limit applies to it. Set providers.<id>.models.<m>.cost to give it one
+  [ok]   server credential — opencode_server_password sealed
+  [ok]   credential sealing — key mode host. The key is the file /var/lib/systemd/credential.secret, so the credentials are as safe as that disk
+  [ok]   code-host login — no code-host login in the service account's home
+  [ok]   OpenCode — 2.4.1 pinned in <ROOT>/opt/abox/opencode
+  [ok]   OpenCode — 2.4.1 pinned in <ROOT>/opt/abox/opencode/client
+  [ok]   OpenCode config — <ROOT>/etc/abox/opencode (its checks pass)
+  [ok]   skills store — <ROOT>/var/lib/abox/skills/store
+  [ok]   repositories — none are configured, so the daemon stays paused
+  [warn] people — the people list is empty, so nobody can start a run. Run sudo abox people add NAME github:LOGIN to add someone
+  [ok]   packaged units — not installed (no extension needs one)
+  [ok]   extension github — abox-github.service is active
+  [warn] extension github — provides repo-host@1: abox-github-repo-host-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/repo-host-1/github.sock and its /health
+  [warn] extension github — provides trigger@1: abox-github-trigger-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/trigger-1/github.sock and its /health
+  [ok]   extension opencode — abox-opencode.service is idle (starts on use)
+  [warn] extension opencode — provides agent-harness@1: abox-opencode-agent-harness-1.socket listens. Run sudo abox doctor to check <ROOT>/run/abox-svc/agent-harness-1/opencode.sock and its /health
+  [ok]   unit files — installed (server, daemon, web)
+  [ok]   units enabled — survive reboot
+  [ok]   units active — running; abox-opencode.service is idle (starts on use)
+  [ok]   workspace helper — test mode
+  [ok]   admin helper — test mode
+  [warn] backup — no archive in <ROOT>/var/backups/abox yet. Run sudo abox backup to take one
+  [ok]   OpenCode server — idle (starts on use): not asked, which would start it. agentd checks its models at its first run
+  [ok]   web grants — <ROOT>/etc/abox/web/grants is closed to others
+  [ok]   web UI — unit installed, live probe skipped (test mode)
+  [ok]   trails — 0 MB of trails (cap 1024 MB), index 0 MB (derived, rebuildable)
+  [warn] agentd — no status yet at <ROOT>/home/abox/.local/state/abox/status.json
+  [ok]   gateway — unit active, its secret sealed and the same in the person's .git-credentials (0600); live probe skipped (test mode)
+  [ok]   scratch cleanup — abox-dev-scratch.timer is enabled and active
+  [ok]   firewall — the extensions, the agents and the sessions stay off the local network
+  [ok]   logs — <ROOT>/var/log/abox (2 file(s))
+  [ok]   standby — the box is not on standby
+
+doctor: 41 ok, 0 planned, 8 warning(s), 0 failure(s)
+--- stderr
+--- calls
+systemctl is-active abox-github.service
+systemctl is-active abox-github-repo-host-1.socket
+systemctl is-active abox-github-trigger-1.socket
+systemctl is-active abox-opencode.service
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl is-active abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket abox-agentd.service abox-web.service abox-workspace.socket abox-admin.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl show -p ActiveState -p UnitFileState abox-opencode.service abox-opencode-agent-harness-1.socket
+systemctl is-enabled --quiet abox-gateway.service
+systemctl is-active --quiet abox-gateway.service
+systemctl is-enabled --quiet abox-gateway.socket
+systemctl is-active --quiet abox-gateway.socket
+systemctl is-enabled --quiet abox-dev-scratch.timer
+systemctl is-active --quiet abox-dev-scratch.timer
+systemctl show -p ActiveState -p UnitFileState abox-firewall.service
