@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abox.my/docs/sitemap-index.xml
