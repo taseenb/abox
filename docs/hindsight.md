@@ -152,7 +152,8 @@ and waits up to ten minutes for it to be healthy. If the restore fails, Memory i
 ## Upgrading
 
 Memory updates with abox, because the release pins its images and plugin. The upgrade takes a logical dump first and
-restores it when it fails. A database migration runs at the API's start and only goes forward.
+restores it when it fails. A database migration runs at the API's start and only goes forward: when you go back to an
+older release, its Hindsight runs on the newer database and keeps every memory.
 
 ## Troubleshooting
 
