@@ -28,7 +28,7 @@ and you can use one, or both at once:
 
 In both modes, the harness never sees your project's secrets.
 
-> **Status: early alpha (0.44.0).** abox
+> **Status: early alpha (0.45.0).** abox
 > works on real hosts today, but it is a work in progress. Expect breaking
 > changes. See [what works and what is next](#status) and the [ROADMAP](ROADMAP.md).
 
@@ -163,7 +163,7 @@ abox status                                      # the agents at work, runs, spe
 
 ## Status
 
-**Works today (0.44.0):** the installer, upgrade with rollback, backup, restore and uninstall; autonomous mode from issue
+**Works today (0.45.0):** the installer, upgrade with rollback, backup, restore and uninstall; autonomous mode from issue
 to draft pull request, with plans, questions, corrections, parallel runs and cost limits; direct mode and the git gateway;
 two harnesses, Claude and OpenCode; the secrets proxy; a web UI; the client; extensions, from abox or from outside, with a
 sandbox and a consent screen. No use of your local network by the agents, your sessions or the extensions.
