@@ -30,8 +30,8 @@ systemctl disable --now abox-hindsight.service
 systemctl daemon-reload
 systemctl reset-failed abox-hindsight.service
 docker info
-docker image inspect ghcr.io/taseenb/abox-hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee
-docker rmi ghcr.io/taseenb/abox-hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee
+docker image inspect ghcr.io/taseenb/abox/hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee
+docker rmi ghcr.io/taseenb/abox/hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee
 docker image inspect docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47
 docker rmi docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47
 systemctl disable --now abox-github.service

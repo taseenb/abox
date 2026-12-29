@@ -16,7 +16,7 @@ import { type Env, Failure, type Io } from "../pg.ts";
 
 const tree = realpathSync(join(import.meta.dirname, ".."));
 const runner = join(import.meta.dirname, "..", "..", "..", "runner", "src", "extmain.ts");
-const hsImage = `ghcr.io/taseenb/abox-hindsight:1.2.3-slim-onnx@sha256:${"a".repeat(64)}`;
+const hsImage = `ghcr.io/taseenb/abox/hindsight:1.4.1-slim-onnx@sha256:${"a".repeat(64)}`;
 const dbImage = `docker.io/pgvector/pgvector:pg18@sha256:${"b".repeat(64)}`;
 const images = JSON.stringify({ hindsight: hsImage, db: dbImage });
 

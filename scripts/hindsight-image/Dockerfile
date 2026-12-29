@@ -5,7 +5,7 @@
 # require. This thin layer adds only that package; it keeps the image at about
 # 2.1 GB instead of the ~3.8 GB full image and avoids PyTorch entirely.
 #
-# The maintainer publishes it as ghcr.io/taseenb/abox-hindsight. Installers pull the
+# The maintainer publishes it as ghcr.io/taseenb/abox/hindsight. Installers pull the
 # published image; they do not build it and do not need PyPI access.
 #
 # The base image is pinned here by its digest. requirements.txt pins every added package by its sha256.
@@ -14,7 +14,7 @@ FROM ${HINDSIGHT_BASE_IMAGE}
 
 # Connect the published package to this repository and replace the upstream
 # labels inherited from the base image. GitHub reads the source annotation to
-# link ghcr.io/<owner>/abox-hindsight to the abox repo.
+# link ghcr.io/<owner>/abox/hindsight to the abox repo.
 ARG HINDSIGHT_IMAGE_VERSION=dev
 LABEL org.opencontainers.image.source="https://github.com/taseenb/abox" \
       org.opencontainers.image.title="abox-hindsight" \

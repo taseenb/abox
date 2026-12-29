@@ -55,7 +55,7 @@ Next: sudo abox doctor
 +apt-get update -qq
 +apt-get install -y -qq golden-rollback
 +docker image inspect docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47
-+docker image inspect ghcr.io/taseenb/abox-hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee
++docker image inspect ghcr.io/taseenb/abox/hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee
 +docker network ls --quiet --filter label=com.docker.compose.project=abox-hindsight
 +systemctl enable abox-hindsight.service
 +systemctl restart abox-hindsight.service

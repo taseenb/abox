@@ -68,11 +68,11 @@ abox ext purge hindsight
 | Fact | Value |
 |---|---|
 | Id | `hindsight` |
-| Version | 2.4.0 |
+| Version | 2.4.1 |
 | Risk | **root-equivalent** |
 | Requires | `docker` |
 | Provides | `memory@1` |
-| Images | `docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47`, `ghcr.io/taseenb/abox-hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee` |
+| Images | `docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47`, `ghcr.io/taseenb/abox/hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee` |
 | Page | yes (in the web UI) |
 | Disk | 4 GiB |
 | Memory | 2 GiB |

@@ -1,4 +1,4 @@
-ok hindsight 2.4.0 <DIGEST>
+ok hindsight 2.4.1 <DIGEST>
 note: requires docker: checked when it is added
 note: whether its id is one of abox's own extensions': checked when it is added
 note: the entry's exports are checked on the box before it is added, because this machine has no Node 26
@@ -11,7 +11,7 @@ root-equivalent
   the harness plugin hindsight-claude-code for claude-code (https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.10.1.tgz, pinned by its sha256): code the harness runs, as the agents, with what it holds, the model providers' keys included (elevated)
   the harness plugin hindsight-opencode2 for opencode (https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.10.1.tgz, pinned by its sha256): code the harness runs, as the agents, with what it holds, the model providers' keys included (elevated)
 == the consent that abox ext add shows, without a plan =========
-Outside extension hindsight 2.4.0: Memory
+Outside extension hindsight 2.4.1: Memory
          Long-term memory for the agents: Hindsight and its PostgreSQL in Docker, and its plugin for Claude and for OpenCode.
 Source   folder ../../../../extensions/hindsight
 Tree     <DIGEST> (9 files, 84 KiB)
@@ -27,7 +27,7 @@ As root  services: abox-hindsight.service (as root, no network, Docker engine ac
          hooks: backup, restore  sandboxed, no network
          data: /var/lib/hindsight /var/backups/hindsight /var/lib/hindsight/hf-cache (uid 1000) /var/lib/hindsight/postgres (uid 999)  (kept on remove; purge deletes it)
          credentials: hindsight_db_password (generated, never over the data in /var/lib/hindsight/postgres)
-         images (Docker, pinned by their digests, removed by purge): db docker.io/pgvector/pgvector:pg18@<DIGEST>, hindsight ghcr.io/taseenb/abox-hindsight:1.4.1-slim-onnx@<DIGEST>
+         images (Docker, pinned by their digests, removed by purge): db docker.io/pgvector/pgvector:pg18@<DIGEST>, hindsight ghcr.io/taseenb/abox/hindsight:1.4.1-slim-onnx@<DIGEST>
          models (each uses the sealed API key of the provider it runs on): llm (extensions.hindsight.llm, else the small model, else the default model) on openai, anthropic, gemini. Its key is read by hindsight
 Agents   harness plugin: hindsight-claude-code for claude-code from https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.10.1.tgz (pinned by its sha256) in ~/.hindsight/claude-code  (the harness runs it as the agents, with what it holds, the model providers' keys included)
          harness plugin: hindsight-opencode2 for opencode from https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.10.1.tgz (pinned by its sha256) in ~/.hindsight/coding-agents  (the harness runs it as the agents, with what it holds, the model providers' keys included)
@@ -368,7 +368,7 @@ Environment="ABOX_BRIDGE=abx-aa475625981"
 Environment="COMPOSE_FILE=/var/lib/abox/extensions/hindsight/tree/compose.yaml"
 Environment="DOCKER_CONFIG=/tmp/docker"
 Environment="ABOX_IMAGE_DB=docker.io/pgvector/pgvector:pg18@<DIGEST>"
-Environment="ABOX_IMAGE_HINDSIGHT=ghcr.io/taseenb/abox-hindsight:1.4.1-slim-onnx@<DIGEST>"
+Environment="ABOX_IMAGE_HINDSIGHT=ghcr.io/taseenb/abox/hindsight:1.4.1-slim-onnx@<DIGEST>"
 LoadCredentialEncrypted=hindsight_db_password:/etc/credstore.encrypted/abox-hindsight-db-password.cred
 LoadCredentialEncrypted=provider_example:/etc/credstore.encrypted/abox-provider-example.cred
 Slice=system-aboxext.slice

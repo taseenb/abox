@@ -1,6 +1,6 @@
 {
   "id": "hindsight",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "name": "Memory",
   "description": "Long-term memory for the agents: Hindsight and its PostgreSQL in Docker, and its plugin for Claude and for OpenCode.",
   "icon": "icon.png",
@@ -33,7 +33,7 @@
   "capabilities": {
     "docker": {
       "images": {
-        "hindsight": "ghcr.io/taseenb/abox-hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee",
+        "hindsight": "ghcr.io/taseenb/abox/hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee",
         "db": "docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47"
       }
     }

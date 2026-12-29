@@ -1,6 +1,6 @@
 # The image of the Memory extension
 
-The recipe of `ghcr.io/taseenb/abox-hindsight`, the image that Memory runs. Nothing here goes to a box: a box only pulls the published
+The recipe of `ghcr.io/taseenb/abox/hindsight`, the image that Memory runs. Nothing here goes to a box: a box only pulls the published
 image, which `extensions/hindsight/extension.json` pins by its digest. It never builds one and never needs PyPI.
 
 - `Dockerfile`: the upstream slim image of [Hindsight](https://github.com/vectorize-io/hindsight), pinned by its digest, plus the
