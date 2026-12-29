@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:abox:extension:0.45.0",
+  "$id": "urn:abox:extension:0.45.1",
   "title": "abox extension manifest (extension.json)",
-  "description": "The manifest of an abox extension, for abox 0.45.0. `abox ext validate DIR` is the judge: it also checks what a schema cannot (the names that must start with the id, the files the manifest names, abox's own names, the data hooks and Compose files as text).",
-  "x-abox-version": "0.45.0",
+  "description": "The manifest of an abox extension, for abox 0.45.1. `abox ext validate DIR` is the judge: it also checks what a schema cannot (the names that must start with the id, the files the manifest names, abox's own names, the data hooks and Compose files as text).",
+  "x-abox-version": "0.45.1",
   "type": "object",
   "properties": {
     "$schema": {
