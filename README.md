@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/marks/gen/wordmark-dark.svg">
-    <img src="brand/marks/gen/wordmark-light.svg" alt="abox" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="brand/marks/gen/logo-dark.svg">
+    <img src="brand/marks/gen/logo-light.svg" alt="abox" width="275">
   </picture>
 </p>
 

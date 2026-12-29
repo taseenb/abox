@@ -1,7 +1,7 @@
 # brand
 
 The one source of abox's look. Nothing here runs on a box (`.gitattributes`: `/brand/** export-ignore`); only the generated marks
-(`marks/gen/` and `marks/readme/`) ship in the release tree, for the README's wordmark and picture.
+(`marks/gen/` and `marks/readme/`) ship in the release tree, for the README's logo and picture.
 
 | File | What |
 |---|---|
@@ -9,7 +9,7 @@ The one source of abox's look. Nothing here runs on a box (`.gitattributes`: `/b
 | `voice.md` | The voice guide: the positioning, the voice, the glossary, the taglines (with the social card's line), the roles and the drawings, and the words to keep out. The website's copy and the docs follow it; `tests/docs.test.sh` and `website/words.deny` check the words to keep out. |
 | `roles.json` | The four roles, in order: `role`, `name` (lower case, the role's only name) and `colour` (a key of the look's agents). |
 | `marks/` | The wordmark, `abox` in Geist Mono (weight 500, tracking -0.045 em), as outlines: the logo. The badge: a box from its corner, a solid cube in a hexagon's outline, for a favicon and other small places. Both in `currentColor`; the SVG is the source. |
-| `marks/gen/` | Generated: the wordmark in each theme's ink, for a page with no CSS (`-dark` is for a dark ground), and `favicon.svg`, the badge in the dark theme's ink on a dark rounded square, for a light tab and a dark one. The docs site's build copies the wordmark's two (its logo), the favicon, and `fonts/` with their licences (`site/src/theme.mjs`). |
+| `marks/gen/` | Generated: the wordmark in each theme's ink, for a page with no CSS (`-dark` is for a dark ground), `logo-*.svg`, the badge beside it, for the README, and `favicon.svg`, the badge in the dark theme's ink on a dark rounded square, for a light tab and a dark one. The docs site's build copies the wordmark's two (its logo), the favicon, and `fonts/` with their licences (`site/src/theme.mjs`). |
 | `marks/readme/` | Generated: the README's picture of a box, a still of `atlas/` for each theme. |
 | `icons/` | The SVG sources of the extension icons that abox draws itself: `container.svg`, `extension.svg` and `terminal.svg`. `extensions/ICONS.md` says which icon uses which and how to make the PNG. |
 | `text/art.json` | The terminal's drawings, version 3: the badge as text (`rows`, three rows of 7 columns). `build.mjs` copies them, with `roles.json`, to `cli/internal/look/art.json`. |

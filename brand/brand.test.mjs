@@ -127,7 +127,7 @@ const marks = () => [
 test("every mark is safe to inline: a view box, small, no script, reference, raster, style or id", () => {
   const files = marks();
   assert.deepEqual(files.map((f) => f.slice(MARKS.length + 1)).sort(), [
-    "badge.svg", "gen/favicon.svg", "gen/wordmark-dark.svg", "gen/wordmark-light.svg", "wordmark.svg",
+    "badge.svg", "gen/favicon.svg", "gen/logo-dark.svg", "gen/logo-light.svg", "gen/wordmark-dark.svg", "gen/wordmark-light.svg", "wordmark.svg",
   ]);
   for (const file of files) {
     const svg = readFileSync(file, "utf8");
@@ -142,7 +142,7 @@ test("every mark is safe to inline: a view box, small, no script, reference, ras
   }
 });
 
-test("the marks are in one colour; the badge is a box from its corner, clear at 16 px; the wordmark's copies are in the theme's ink; the favicon is the badge in the dark ink on its ground", () => {
+test("the marks are in one colour; the badge is a box from its corner, clear at 16 px; the wordmark's copies and the logo's are in the theme's ink; the favicon is the badge in the dark ink on its ground", () => {
   const read = (name) => readFileSync(join(MARKS, name), "utf8");
   const drawing = (svg) => svg.split("\n").filter((l) => !l.includes("<!--"));
   const { dark, light } = source().look.themes;
@@ -152,6 +152,9 @@ test("the marks are in one colour; the badge is a box from its corner, clear at 
   }
   for (const [theme, t] of [["dark", dark], ["light", light]]) {
     assert.deepEqual(drawing(read(`gen/wordmark-${theme}.svg`)), drawing(read("wordmark.svg").replaceAll("currentColor", hex(t.ink))), `gen/wordmark-${theme}.svg`);
+    const inked = (name) => drawing(read(`${name}.svg`).replaceAll("currentColor", hex(t.ink))).slice(1, -2);
+    const logo = drawing(read(`gen/logo-${theme}.svg`)).filter((l) => !/^  <\/?g/.test(l));
+    assert.deepEqual(logo.slice(1, -2), [...inked("badge"), ...inked("wordmark")].filter((l) => !/^  <\/?g/.test(l)), `gen/logo-${theme}.svg is the badge, then the wordmark`);
   }
   // a box from its corner: a cube in a hexagon's outline, both upright round the centre, and three faces of three lights
   const corners = [...read("badge.svg").matchAll(/<path d="([^"]+)"/g)].map(([, d]) => {

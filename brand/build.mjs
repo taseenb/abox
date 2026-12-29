@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // build.mjs: writes every file generated from brand/: cli/internal/look/tokens.json (tokens.json's `look`), css/tokens.css
 // (the variables the docs site and the website use), css/fonts.css (fonts/fonts.json), marks/gen/ (the wordmark in each
-// theme's ink, for a page with no CSS, and the favicon), marks/readme/ (the README's picture of a box, a still of atlas/
+// theme's ink, for a page with no CSS, alone and beside the badge, and the favicon), marks/readme/ (the README's picture of a box, a still of atlas/
 // for each theme) and cli/internal/look/art.json (text/art.json with the roles' names from roles.json, for the CLI).
 // `node brand/build.mjs` writes them; `node brand/build.mjs --check` writes nothing and exits 1 when one differs, naming
 // it. Plain Node, no dependency. Its tests: brand/brand.test.mjs (tests/brand.test.sh); the Go side holds the same
@@ -113,6 +113,19 @@ export function renderGenMark(svg, name, theme, look, what = `The ${theme} theme
   return svg.replaceAll("currentColor", hex(look.themes[theme].ink)).replace(/^(<svg[^>]*>)\n/, `$1\n  ${note}\n${under}`);
 }
 
+/** The badge and the wordmark side by side, for a page with no CSS: the website's header, its sizes in the wordmark's units. */
+export function renderLogo(badge, wordmark, theme, look) {
+  const inside = (svg) => svg.replace(/^<svg[^>]*>\n/, "").replace(/<\/svg>\s*$/, "").replaceAll("currentColor", hex(look.themes[theme].ink));
+  const [size, gap, width, height] = [30, 11, 78, 26];
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size + gap + width} ${size}" role="img" aria-label="abox">`,
+    `  <!-- ${GENERATED("brand/marks/badge.svg and wordmark.svg")} The ${theme} theme's ink. -->`,
+    `  <g transform="scale(${size / 32})">\n${inside(badge)}  </g>`,
+    `  <g transform="translate(${size + gap} ${(size - height) / 2})">\n${inside(wordmark)}  </g>`,
+    "</svg>\n",
+  ].join("\n");
+}
+
 /** The README's picture: one box of the example world at work, from its corner, on the page's own ground. */
 export function renderBox(theme, look) {
   const { scene, projection } = pictureOf(README.box, ...README.box.sizes.wide);
@@ -139,6 +152,7 @@ export function outputs(source = JSON.parse(readFileSync(SOURCE, "utf8")), fonts
     { path: TOKENS_CSS, content: renderTokensCss(source) },
     { path: FONTS_CSS, content: renderFontsCss(fonts) },
     ...["dark", "light"].map((theme) => ({ path: join(MARKS, "gen", `wordmark-${theme}.svg`), content: renderGenMark(wordmark, "wordmark", theme, source.look) })),
+    ...["dark", "light"].map((theme) => ({ path: join(MARKS, "gen", `logo-${theme}.svg`), content: renderLogo(badge, wordmark, theme, source.look) })),
     { path: join(MARKS, "gen", "favicon.svg"), content: favicon },
     ...["dark", "light"].map((theme) => ({ path: join(MARKS, "readme", `box-${theme}.svg`), content: renderBox(theme, source.look) })),
     { path: ART_OUT, content: renderArt(art, roles) },

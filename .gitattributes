@@ -3,7 +3,7 @@
 # nor do the developers' docs (docs/): the box's messages name a page of the site
 /docs export-ignore
 # nor does the brand's source (brand/: tokens, its generator and tests); the box reads only what it generates. Its
-# generated marks stay: the README draws its wordmark from brand/marks/gen/ and its picture from
+# generated marks stay: the README draws its logo from brand/marks/gen/ and its picture from
 # brand/marks/readme/. A folder export-ignore'd is never entered, so each folder is unset first, then its files
 /brand/** export-ignore
 /brand/marks -export-ignore
