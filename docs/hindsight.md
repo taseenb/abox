@@ -42,7 +42,8 @@ when no model resolves or its provider has no sealed key. Its options are `exten
   to its owner `0700` at every apply.
 - Resources: 2 GiB of memory are kept from the agents' runs, and the installer warns under 16 GiB of free disk.
 
-The static settings are in `compose.yaml`, never a secret. Changing the embedding model or its dimensions needs an export
+The static settings are in `compose.yaml`, never a secret. Hindsight's live sessions and knowledge banks are off, because
+nothing of abox uses them. Changing the embedding model or its dimensions needs an export
 and import of each bank, so old and new vectors do not mix.
 
 ## The API and the UI
@@ -95,7 +96,8 @@ folder into `~abox-agent/.hindsight/coding-agents`. The rendered `opencode.jsonc
 server between runs ([operations](operations.md#what-restarts-when)).
 
 Its configuration, `~abox-agent/.hindsight/coding-agent.json` (`0600`), is abox's and is written at every render:
-self-hosted, `autoUpdate: false`, and `optInPaths` with the enabled repositories' trees. Add a repository with `abox
+self-hosted, `autoUpdate: false`, `sessionsApi: false` (each turn is saved as a memory, and no whole
+transcript is kept), and `optInPaths` with the enabled repositories' trees. Add a repository with `abox
 repos`, not by editing it. Before a session's first prompt, the `opencode` extension waits up to 10 s for the session to
 list its plugins, so the recall is in that prompt. To check that the plugin loaded, read OpenCode's log line (`sudo grep
 'loading plugin' ~abox-agent/.local/share/opencode/log/opencode.log`), not `opencode plugin list`.
@@ -144,8 +146,8 @@ ext backup hindsight` backs up Memory alone.
 `sudo abox ext restore hindsight [ARCHIVE|DIR]` takes the newest `hindsight-*.dump` in what it is given (on a terminal it
 asks when several archives hold Memory). Without a `.sha256` line it warns and checks the header only. The database must
 be running, else nothing changes and it names `sudo abox config sync`. abox stops Memory's service (the API's container,
-not the database), the hook runs `pg_restore --clean --if-exists --no-owner`, starts the API and waits up to ten minutes
-for it to be healthy. If it fails, it starts the API again and reports.
+not the database). The hook restores the dump into a new database, which then takes the old one's place, starts the API
+and waits up to ten minutes for it to be healthy. If the restore fails, Memory is as it was.
 
 ## Upgrading
 

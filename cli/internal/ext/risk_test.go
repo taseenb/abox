@@ -18,9 +18,9 @@ func TestTheRiskLevel(t *testing.T) {
 			{RiskElevated, "service hindsight as root, in abox's sandbox: reads most of the system, writes only its own folders"},
 			{RiskElevated, "a provider key: model llm runs on one of the box's model providers, whose sealed API key its service hindsight reads"},
 			{RiskElevated, "the harness plugin hindsight-claude-code for claude-code (https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/" +
-				"hindsight-coding-agents-0.8.8.tgz, pinned by its sha256): code the harness runs, as the agents, with what it holds, the model providers' keys included"},
+				"hindsight-coding-agents-0.10.1.tgz, pinned by its sha256): code the harness runs, as the agents, with what it holds, the model providers' keys included"},
 			{RiskElevated, "the harness plugin hindsight-opencode2 for opencode (https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/" +
-				"hindsight-coding-agents-0.8.8.tgz, pinned by its sha256): code the harness runs, as the agents, with what it holds, the model providers' keys included"}}},
+				"hindsight-coding-agents-0.10.1.tgz, pinned by its sha256): code the harness runs, as the agents, with what it holds, the model providers' keys included"}}},
 	} {
 		m := firstParty(t)[id]
 		if got := m.Risk(nil); !reflect.DeepEqual(got, want) {

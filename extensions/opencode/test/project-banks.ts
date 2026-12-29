@@ -18,13 +18,15 @@ export const PROJECT_TREES = [0, 1, 2, 3].flatMap((k) => {
 export const PROJECT_MAP: Record<string, string> = Object.fromEntries(
   PROJECT_TREES.map((t) => [t.path, t.name.startsWith("project.") ? "coding-agent::project.demo" : `coding-agent::${t.name}`]));
 
-// isWithin and mapLookup: copied from @vectorize-io/hindsight-coding-agents 0.8.8 (the manifest's pinned tarball,
+// isWithin and mapLookup: copied from @vectorize-io/hindsight-coding-agents 0.10.1 (the manifest's pinned tarball,
 // dist/opencode2.js), configuredDir without its ~ expansion (every path here is absolute) and isWithin without its
 // Windows case.
 function configuredDir(dir: string): string {
   return normalize(dir).replace(new RegExp(`\\${sep}+$`), "");
 }
 function isWithin(directory: string, configured: string): boolean {
+  directory = directory.normalize("NFC");
+  configured = configured.normalize("NFC");
   return directory === configured || directory.startsWith(configured + sep);
 }
 function mapLookup(map3: Record<string, string>, directory: string): string | undefined {

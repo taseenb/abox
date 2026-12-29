@@ -8,6 +8,7 @@
     "<ROOT>/home/abox-agent/workspace/o__scratch"
   ],
   "autoUpdate": false,
+  "sessionsApi": false,
   "harnesses": {
     "opencode": {
       "disabled": false

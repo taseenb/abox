@@ -3,7 +3,7 @@
 The agents' long-term memory: Hindsight's HTTP API, as Memory (the `hindsight` extension) serves it. A memory **bank**
 holds what was retained (memories, the documents they came from, pages); recall finds what matches a query, reflect
 answers a question from it. The routes are Hindsight's, unchanged: each request reaches Hindsight as it was sent. This
-file gives each operation one example; Hindsight's own API reference (hindsight.vectorize.io) has every field. It
+file gives each operation one example; Hindsight's own API reference (hindsight.ai/oss) has every field. It
 has no `types.ts`: no TypeScript consumer reads it, and this page and the reference above are its shapes. Revision 1,
 no optional operation; served on a URL (`contract.json`'s `transport`), so it has no socket and no group.
 
@@ -26,9 +26,10 @@ API, as the web UI's port does ([security](../../docs/security.md)). The plugin'
 curl http://127.0.0.1:8888/health      # 200
 ```
 
-Every request the plugin (`@vectorize-io/hindsight-coding-agents` 0.8.8) makes is an operation of memory@1: the list
+Every request the plugin (`@vectorize-io/hindsight-coding-agents` 0.10.1) makes is an operation of memory@1: the list
 is `testdata/plugin-requests.json`, enumerated from the pinned tarball, and `go test ./internal/contract/...` checks
-each one. Its client can also delete a bank or a document, but nothing in it calls either: memory@1 leaves them out.
+each one. memory@1 leaves out what the plugin does not ask on a box: the delete of a bank or a document, which nothing in it
+calls, and the live sessions and mental models, which are behind settings that abox leaves off.
 
 ## Operations
 
@@ -89,7 +90,7 @@ them `…/knowledge-base/pages`, `…/knowledge-base/folders` and `…/knowledge
 
 ```sh
 curl "$MEM/version"
-# {"api_version": "1.2.3", …}
+# {"api_version": "1.4.1", …}
 curl "$MEM/v1/default/banks/coding-agent%3A%3Aabox/config"
 # {"bank_id": "coding-agent::abox", "config": {…}, "overrides": {…}}
 ```

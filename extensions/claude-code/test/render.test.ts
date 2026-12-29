@@ -223,6 +223,7 @@ const MEMORY_CC_CONFIG = [
   "    \"/home/agents/workspace/o__r\"",
   "  ],",
   "  \"autoUpdate\": false,",
+  "  \"sessionsApi\": false,",
   "  \"codebaseSurvey\": false,",
   "  \"harnesses\": {",
   "    \"claude-code\": {",

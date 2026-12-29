@@ -1425,13 +1425,13 @@ var/log/abox/latest.log l 777
     "hindsight": {
       "v": 3,
       "origin": "abox",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "options_hash": "sha256:8f76cf33574206059d697e3573ff4c290d26bc2619306875f73fd822ad9285c7",
       "status": "installed",
       "digest": "<DIGEST>",
       "manifest": {
         "id": "hindsight",
-        "version": "2.3.0",
+        "version": "2.4.0",
         "name": "Memory",
         "description": "Long-term memory for the agents: Hindsight and its PostgreSQL in Docker, and its plugin for Claude and for OpenCode.",
         "icon": "icon.png",
@@ -1515,7 +1515,7 @@ var/log/abox/latest.log l 777
           "docker": {
             "images": {
               "db": "docker.io/pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47",
-              "hindsight": "ghcr.io/taseenb/abox-hindsight:1.2.3-slim-onnx@sha256:0c56468904ba4f414618237b884396a4e9fb188dfed33371e7c787ec9389fdf6"
+              "hindsight": "ghcr.io/taseenb/abox-hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee"
             }
           }
         },
@@ -1586,7 +1586,7 @@ var/log/abox/latest.log l 777
             "plugins": [
               {
                 "name": "hindsight-claude-code",
-                "url": "https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.8.8.tgz",
+                "url": "https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.10.1.tgz",
                 "sha256": "d23126d1d69df6d60c9ff8f421b01de8c450cab49eed03e14c9d66d5a84ead81",
                 "dir": "~/.hindsight/claude-code",
                 "entry": "index.js",
@@ -1597,6 +1597,7 @@ var/log/abox/latest.log l 777
                     "optInOnly": true,
                     "optInPaths": [],
                     "autoUpdate": false,
+                    "sessionsApi": false,
                     "codebaseSurvey": false,
                     "harnesses": {
                       "claude-code": {
@@ -1646,7 +1647,7 @@ var/log/abox/latest.log l 777
             "plugins": [
               {
                 "name": "hindsight-opencode2",
-                "url": "https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.8.8.tgz",
+                "url": "https://registry.npmjs.org/@vectorize-io/hindsight-coding-agents/-/hindsight-coding-agents-0.10.1.tgz",
                 "sha256": "d23126d1d69df6d60c9ff8f421b01de8c450cab49eed03e14c9d66d5a84ead81",
                 "dir": "~/.hindsight/coding-agents",
                 "entry": "index.js",
@@ -1657,6 +1658,7 @@ var/log/abox/latest.log l 777
                     "optInOnly": true,
                     "optInPaths": [],
                     "autoUpdate": false,
+                    "sessionsApi": false,
                     "harnesses": {
                       "opencode": {
                         "disabled": false
@@ -1733,7 +1735,7 @@ var/log/abox/latest.log l 777
         {
           "n": 37,
           "kind": "image",
-          "key": "ghcr.io/taseenb/abox-hindsight:1.2.3-slim-onnx@sha256:0c56468904ba4f414618237b884396a4e9fb188dfed33371e7c787ec9389fdf6",
+          "key": "ghcr.io/taseenb/abox-hindsight:1.4.1-slim-onnx@sha256:3ee00e19ef1e84b9d22a808248b08f64b32cd7b4b1cddf3e173aa4d31ec697ee",
           "undo": "purge",
           "gen": 1
         },

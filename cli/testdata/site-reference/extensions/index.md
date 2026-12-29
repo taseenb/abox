@@ -12,6 +12,6 @@ The extensions that come with abox (`abox ext add ID` adds one). Each page's fac
 | [Claude](/docs/reference/extensions/claude-code/) | 1.8.0 | elevated | The Claude harness: Anthropic's Claude Code driven through the Claude Agent SDK, run as the agents, serving agent-harness@1 to agentd. |
 | [Docker](/docs/reference/extensions/docker/) | 1.3.0 | root-equivalent | The root Docker engine the box's services run on, and rootless Docker for the agents' own containers. |
 | [GitHub](/docs/reference/extensions/github/) | 1.11.0 | elevated | GitHub as the box's trigger source and repo host (trigger@1, repo-host@1), served by its own service: /abox mentions in issues and pull requests become work, replies and labels go back, and pull requests and git's credentials come from it. |
-| [Memory](/docs/reference/extensions/hindsight/) | 2.3.0 | root-equivalent | Long-term memory for the agents: Hindsight and its PostgreSQL in Docker, and its plugin for Claude and for OpenCode. |
+| [Memory](/docs/reference/extensions/hindsight/) | 2.4.0 | root-equivalent | Long-term memory for the agents: Hindsight and its PostgreSQL in Docker, and its plugin for Claude and for OpenCode. |
 | [mise](/docs/reference/extensions/mise/) | 1.1.0 | elevated | Language runtimes for the agents, chosen by each repository's own files (mise.toml, .tool-versions, .nvmrc, .python-version) and installed before the agent starts. |
 | [OpenCode](/docs/reference/extensions/opencode/) | 1.10.0 | elevated | The OpenCode harness: OpenCode's server, run as the agents, serving agent-harness@1 to agentd. |

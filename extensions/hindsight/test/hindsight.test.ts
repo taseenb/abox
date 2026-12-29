@@ -46,9 +46,10 @@ case "$1 $2" in
   "exec "*)
     case "$*" in
       *pg_isready*) [ "$FAKE_READY" != 0 ] ;;
+      *RENAME*) [ "$FAKE_RENAME" != 0 ] ;;
       *psql*) echo " 0.8.1 " ;;
       *pg_dump*) printf '%s' "$FAKE_DUMP" ;;
-      *pg_restore*) cat > "$D/restored" ;;
+      *pg_restore*) cat > "$D/restored"; [ "$FAKE_RESTORE" != 0 ] ;;
     esac ;;
 esac
 `;
@@ -348,6 +349,12 @@ test("the Compose file has no socket service: the API, its database and the data
   // the static settings are the API's environment: no env_file, no files/ beside the manifest
   assert.doesNotMatch(text, /env_file/);
   assert.match(composeService("hindsight"), /\n {6}- OTEL_SDK_DISABLED=true\n/);
+  // no whole transcript is kept: the server has no live sessions, and neither harness's plugin asks for one
+  assert.match(composeService("hindsight"), /\n {6}- HINDSIGHT_API_ENABLE_SESSIONS=false\n/);
+  assert.match(composeService("hindsight"), /\n {6}- HINDSIGHT_API_ENABLE_KB=false\n/);
+  for (const harness of ["opencode", "claude-code"]) {
+    assert.equal(manifest.harness[harness].plugins[0].config.content.sessionsApi, false, harness);
+  }
   assert.deepEqual(manifest.provides["memory@1"], { service: "hindsight", url: "http://127.0.0.1:{{options.ports.api}}" });
 });
 
@@ -367,11 +374,31 @@ test("restore: the API alone stopped, the dump restored, the API started, health
   restoreFrom(w.io, w.dumps);
   assert.equal(readFileSync(join(w.dir, "restored"), "utf8"), "PGDMP-rows");
   const steps = w.log().filter((l) => !/container inspect|pg_isready/.test(l)).map((l) => l.split(" ").slice(0, 3).join(" "));
-  assert.deepEqual(steps, ["docker stop --time", "docker exec -i", "docker start abox-hindsight",
+  assert.deepEqual(steps, ["docker stop --time", "docker exec abox-hindsight-db", "docker exec -i", "docker exec abox-hindsight-db",
+    "docker exec abox-hindsight-db", "docker start abox-hindsight",
     "docker inspect --format", "docker inspect --format", "docker inspect --format"]);
   assert.ok(w.log().includes("docker stop --time 75 abox-hindsight"));
   assert.deepEqual(w.slept, [2000, 2000]);
   assert.match(w.said.at(-1) ?? "", /^restored .*hindsight-20261121-101010\.dump$/);
+
+  // into a database of its own, which takes the place of Memory's in one transaction
+  const [made, into, swapped, dropped] = w.log().filter((l) => l.startsWith("docker exec") && !l.includes("pg_isready"));
+  assert.match(made ?? "", / -c DROP DATABASE IF EXISTS hindsight_next -c CREATE DATABASE hindsight_next$/);
+  assert.match(into ?? "", / pg_restore -U hindsight -d hindsight_next --exit-on-error --no-owner$/);
+  assert.match(swapped ?? "", / -c BEGIN; ALTER DATABASE hindsight RENAME TO hindsight_last; ALTER DATABASE hindsight_next RENAME TO hindsight; COMMIT$/);
+  assert.match(dropped ?? "", / -c DROP DATABASE IF EXISTS hindsight_last$/);
+
+  // a dump or a swap that fails: Memory's database stays, the half-made one goes, the API is back
+  for (const env of [{ FAKE_RESTORE: "0" }, { FAKE_RENAME: "0" }]) {
+    const failed = world(env);
+    failed.set("containers", "abox-hindsight", "abox-hindsight-db");
+    failed.set("running", "abox-hindsight", "abox-hindsight-db");
+    dumpIn(failed.dumps);
+    assert.throws(() => restoreFrom(failed.io, failed.dumps), /nothing was restored\. Memory is as it was/);
+    assert.match(failed.log().at(-2) ?? "", / -c DROP DATABASE IF EXISTS hindsight_next$/);
+    assert.equal(failed.log().at(-1), "docker start abox-hindsight");
+    assert.equal(failed.log().some((l) => l.endsWith("DROP DATABASE IF EXISTS hindsight_last")), false);
+  }
 
   // never healthy: the wait ends
   const slow = world();

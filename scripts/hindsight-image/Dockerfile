@@ -9,7 +9,7 @@
 # published image; they do not build it and do not need PyPI access.
 #
 # The base image is pinned here by its digest. requirements.txt pins every added package by its sha256.
-ARG HINDSIGHT_BASE_IMAGE=ghcr.io/vectorize-io/hindsight:1.2.3-slim@sha256:411820087fd3a34fa71ecbc9ca049d1f38cec0426148c801b886c07d580703d5
+ARG HINDSIGHT_BASE_IMAGE=ghcr.io/vectorize-io/hindsight:1.4.1-slim@sha256:3a5bb2e759240270e4ee789cdefe452d0207a13be58cc14eaf93dbed3a58e679
 FROM ${HINDSIGHT_BASE_IMAGE}
 
 # Connect the published package to this repository and replace the upstream

@@ -330,6 +330,7 @@ const MEMORY_OC_CONFIG = [
   "    \"/w/o__r\"",
   "  ],",
   "  \"autoUpdate\": false,",
+  "  \"sessionsApi\": false,",
   "  \"harnesses\": {",
   "    \"opencode\": {",
   "      \"disabled\": false",

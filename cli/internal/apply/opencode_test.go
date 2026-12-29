@@ -93,7 +93,7 @@ func TestMemorysPluginConfigIsTheOneItsGoWrote(t *testing.T) {
 	file := filepath.Join(home, ".hindsight", "coding-agent.json")
 	got, _ := os.ReadFile(file)
 	want := "{\n  \"serverMode\": \"self-hosted\",\n  \"apiUrl\": \"http://127.0.0.1:8888\",\n  \"optInOnly\": true,\n  \"optInPaths\": [\n" +
-		"    \"<ROOT>/home/abox-agent/workspace/o__r\"\n  ],\n  \"autoUpdate\": false,\n  \"harnesses\": {\n    \"opencode\": {\n" +
+		"    \"<ROOT>/home/abox-agent/workspace/o__r\"\n  ],\n  \"autoUpdate\": false,\n  \"sessionsApi\": false,\n  \"harnesses\": {\n    \"opencode\": {\n" +
 		"      \"disabled\": false\n    }\n  }\n}\n"
 	if w.norm(string(got)) != want {
 		t.Errorf("coding-agent.json:\n%s", lineDiff(want, w.norm(string(got))))

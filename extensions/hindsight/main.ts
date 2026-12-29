@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { closeSync, openSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import {
   type Io, Failure, api, checksum, container, database, docker, dockerOut, fail, hasImage, images, isDump, isReady,
-  newestDump, pgvector, ready, running, sha256, user, withIo,
+  newestDump, pgvector, ready, running, sha256, sql, user, withIo,
 } from "./pg.ts";
 
 // check (sudo abox doctor): the pinned images present, the database ready with pgvector, one line each; the failures' count.
@@ -70,9 +70,11 @@ export function backupTo(io: Io, dir: string | undefined): void {
   io.say(`backup ok: ${out} (${statSync(out).size} bytes)`);
 }
 
-// Memory's restore hook: the newest hindsight-*.dump, checked, restored with the API's container stopped (it must not
-// write while objects are dropped and made again), then the API started and waited for until healthy. The sandbox
-// has no systemd manager and no loopback, so it is all Docker's (abox stops the service around the hook, and its stop leaves the database up). healthWait: the API's time to be healthy again.
+// Memory's restore hook: the newest hindsight-*.dump, checked, restored into a database of its own, which then takes the
+// place of Memory's: what a newer Hindsight added has no part in it, and a dump that fails leaves Memory as it was. The
+// API's container is stopped meanwhile (it holds connections to the database that goes), then started and waited for
+// until healthy. The sandbox has no systemd manager and no loopback, so it is all Docker's (abox stops the service around
+// the hook, and its stop leaves the database up). healthWait: the API's time to be healthy again.
 export const healthWait = 600_000;
 
 export function restoreFrom(io: Io, dir: string | undefined, wait = healthWait): void {
@@ -100,16 +102,20 @@ export function restoreFrom(io: Io, dir: string | undefined, wait = healthWait):
     fail(`could not stop ${api}, so nothing was restored`);
   }
   const fd = openSync(dump, "r");
-  const restored = docker(io,
-    ["exec", "-i", container, "pg_restore", "-U", user, "-d", database, "--clean", "--if-exists", "--no-owner"],
-    [fd, "ignore", "inherit"]);
+  const next = `${database}_next`;
+  const last = `${database}_last`;
+  const restored = sql(io, `DROP DATABASE IF EXISTS ${next}`, `CREATE DATABASE ${next}`) &&
+    docker(io, ["exec", "-i", container, "pg_restore", "-U", user, "-d", next, "--exit-on-error", "--no-owner"], [fd, "ignore", "inherit"]) &&
+    sql(io, `DROP DATABASE IF EXISTS ${last}`,
+      `BEGIN; ALTER DATABASE ${database} RENAME TO ${last}; ALTER DATABASE ${next} RENAME TO ${database}; COMMIT`);
   closeSync(fd);
+  sql(io, `DROP DATABASE IF EXISTS ${restored ? last : next}`);
   // the API comes back either way
   if (!docker(io, ["start", api])) {
     fail(`${api} did not start. Run docker logs ${api} to see why`);
   }
   if (!restored) {
-    fail("pg_restore failed. The database may be incomplete");
+    fail("the restore failed, so nothing was restored. Memory is as it was");
   }
 
   const deadline = io.now() + wait;

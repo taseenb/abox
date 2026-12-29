@@ -157,6 +157,12 @@ services:
       # never polled and returns status only (no provider, model, endpoint or key).
       # It is reachable where the API's port is: on the box's loopback.
       - HINDSIGHT_API_ENABLE_BANK_LLM_HEALTH=true
+
+      # On by default upstream, and nothing of abox uses them. Live sessions keep a session's whole transcript, its
+      # tools' output included, for days (the plugin's sessionsApi is off too: it saves each turn as a memory).
+      # Knowledge banks convert files and videos in workers of their own.
+      - HINDSIGHT_API_ENABLE_SESSIONS=false
+      - HINDSIGHT_API_ENABLE_KB=false
     volumes:
       - /var/lib/hindsight/hf-cache:/home/hindsight/.cache
     security_opt:

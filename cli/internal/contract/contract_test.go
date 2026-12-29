@@ -292,6 +292,8 @@ type pluginRequests struct {
 	SHA256   string     `json:"sha256"`
 	Requests [][]string `json:"requests"`
 	Uncalled [][]string `json:"uncalled"`
+	// behind a setting that abox leaves off
+	SwitchedOff [][]string `json:"switched_off"`
 }
 
 // operationOf: the operation of c with a route taking method and path, "" for none.
@@ -313,7 +315,7 @@ func operationOf(t *testing.T, c *Contract, method, path string) string {
 }
 
 // memory@1 is the interface of the Memory plugin's requests: every fixture request is one of its operations; those
-// nothing calls (a bank's or document's delete) are none. The fixture is of the pinned plugin: a new pin enumerates
+// nothing calls (a bank's or document's delete) or abox switches off (the sessions) are none. The fixture is of the pinned plugin: a new pin enumerates
 // again.
 func TestThePluginsRequestsAreMemorysOperations(t *testing.T) {
 	registry := filepath.Join("..", "..", "..", RegistryDir)
@@ -360,9 +362,9 @@ func TestThePluginsRequestsAreMemorysOperations(t *testing.T) {
 			t.Errorf("the plugin's %s %s is no operation of memory@1", r[0], r[1])
 		}
 	}
-	for _, r := range fx.Uncalled {
+	for _, r := range append(fx.Uncalled, fx.SwitchedOff...) {
 		if op := operationOf(t, c, r[0], r[1]); op != "" {
-			t.Errorf("%s %s, which the plugin never calls, is memory@1's %s", r[0], r[1], op)
+			t.Errorf("%s %s, which the plugin does not call on a box, is memory@1's %s", r[0], r[1], op)
 		}
 	}
 }
