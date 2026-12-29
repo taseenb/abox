@@ -158,11 +158,14 @@ Restore one extension's data.
 ```text
 abox ext restore [ID] [ARCHIVE|DIR]
 
-ARCHIVE comes from abox backup or abox ext backup. Without ARCHIVE or DIR, the newest one.
+ARCHIVE comes from abox backup or abox ext backup. Without ARCHIVE or DIR, the newest one. The data
+it replaces are backed up first.
 
 examples:
   sudo abox ext restore hindsight /var/backups/abox/hindsight/hindsight-20261201T020000Z.tar.gz
 ```
+
+- `--no-backup`: do not back up the data that it replaces
 
 ## abox ext validate
 

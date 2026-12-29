@@ -53,8 +53,12 @@ export function BackupDialog({ ext, onClose, onDone }: { ext: OpExtension; onClo
   );
 }
 
-/** The CLI's sentence (`abox ext restore`): "Restored ID's data", "restore ok: ID from ARCHIVE". */
-export const restoredText = (ext: OpExtension, result: OpExtRestored): string => `Restored ${nameOf(ext)}'s data from ${result.restored ?? ""}.`;
+/** The CLI's sentences (`abox ext restore`): "restore ok: ID from ARCHIVE", "The data from before: ARCHIVE". */
+export const restoredText = (ext: OpExtension, result: OpExtRestored): string =>
+  `Restored ${nameOf(ext)}'s data from ${result.restored ?? ""}.${result.before === undefined ? "" : ` The data from before are in ${result.before}.`}`;
+
+/** The archive of the data that a restore replaced (the box's prefix for it). */
+const isBeforeRestore = (path: string): boolean => baseName(path).startsWith("before-restore-");
 
 /** Two steps, as `abox ext restore` on a terminal: which archive (ext.restore without one lists them), then the restore. */
 export function RestoreDialog({ ext, onClose, onDone }: { ext: OpExtension; onClose: () => void; onDone: (result: OpExtRestored) => void }) {
@@ -103,11 +107,12 @@ export function RestoreDialog({ ext, onClose, onDone }: { ext: OpExtension; onCl
               disabled={restore.isPending}
               options={archives.map((path) => {
                 const time = archiveTime(path);
-                return { value: path, label: <span className="font-mono">{baseName(path)}</span>, description: time !== null ? absoluteTime(time) : path };
+                return { value: path, label: <span className="font-mono">{baseName(path)}</span>, description: `${time !== null ? absoluteTime(time) : path}${isBeforeRestore(path) ? " · the data from before a restore" : ""}` };
               })}
             />
             <p>
-              The box checks the archive's .sha256, then runs {name}'s restore hook with it, which replaces {name}'s data with the archive's.
+              The box checks the archive's .sha256, then runs {name}'s restore hook with it, which replaces {name}'s data with the archive's. It
+              backs up the data from before first, so you can restore them here.
             </p>
           </>
         ) : (

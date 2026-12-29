@@ -40,11 +40,13 @@ describe("the data of an extension", () => {
   it("lists the archives newest first and restores the one chosen with ext.restore", async () => {
     const newest = `${DIR}/docker-20261208T120000Z.tar.gz`;
     const older = `${DIR}/docker-20261201T020000Z.tar.gz`;
+    const undo = `${DIR}/before-restore-20261130T020000Z.tar.gz`;
+    const before = `${DIR}/before-restore-20261209T120000Z.tar.gz`;
     const { writes } = opsBox(
       {
         "ext.list": () => done(list()),
         "ext.status": () => done(status),
-        "ext.restore": (body) => (body["archive"] === undefined ? done({ id: "docker", archives: [newest, older] }) : done({ id: "docker", archives: [], restored: body["archive"] })),
+        "ext.restore": (body) => (body["archive"] === undefined ? done({ id: "docker", archives: [newest, older, undo] }) : done({ id: "docker", archives: [], restored: body["archive"], before })),
       },
       READS,
     );
@@ -52,12 +54,13 @@ describe("the data of an extension", () => {
     await openMenu("Restore…");
     const dialog = await dialogReady("Restore Docker's data", "Restore");
     const radios = within(dialog).getAllByRole("radio");
-    expect(radios.map((radio) => (radio as HTMLInputElement).value)).toEqual([newest, older]);
+    expect(radios.map((radio) => (radio as HTMLInputElement).value)).toEqual([newest, older, undo]);
+    expect(within(dialog).getAllByText(/the data from before a restore/)).toHaveLength(1);
     expect(radios[0]).toBeChecked();
-    expect(dialog).toHaveTextContent("The box checks the archive's .sha256, then runs Docker's restore hook with it, which replaces Docker's data with the archive's.");
+    expect(dialog).toHaveTextContent("The box checks the archive's .sha256, then runs Docker's restore hook with it, which replaces Docker's data with the archive's. It backs up the data from before first, so you can restore them here.");
     fireEvent.click(within(dialog).getByRole("radio", { name: /docker-20261201T020000Z\.tar\.gz/ }));
     fireEvent.click(within(dialog).getByRole("button", { name: "Restore" }));
-    expect(await screen.findByText(`Restored Docker's data from ${older}.`)).toBeInTheDocument();
+    expect(await screen.findByText(`Restored Docker's data from ${older}. The data from before are in ${before}.`)).toBeInTheDocument();
     expect(writes()).toEqual([
       { name: "ext.restore", body: { id: "docker" } },
       { name: "ext.restore", body: { id: "docker", archive: older } },

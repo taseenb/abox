@@ -747,7 +747,9 @@ is older than 48 hours. A restore refuses an archive made by a newer abox, or by
    alone.
 3. It restores the missing trees of the catalog, applies, then restores skills (a skill of the same name is replaced and the old
    one kept in `/var/backups/abox/skills-STAMP/`).
-4. Each extension's data is restored with its services stopped. The replaced OpenCode databases are kept as
+4. Each extension's data is restored with its services stopped, after a backup of the data that are there
+   (`/var/backups/abox/ID/before-restore-STAMP.tar.gz`; `ext restore` makes the same one). Without that backup they are not
+   restored; `abox ext restore --no-backup ID ARCHIVE` goes past it. The replaced OpenCode databases are kept as
    `NAME.before-restore[.STAMP]`, Claude's sessions in `.before-restore.STAMP/`. A damaged `ask.db` is not restored.
 5. agentd's state is merged at its start: live runs and cursors stay, a day's cost keeps the higher value, and ledger, trails,
    handoffs and decisions take what they lack. A restored task forgets kept work that the box lacks.

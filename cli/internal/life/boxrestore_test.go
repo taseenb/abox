@@ -123,7 +123,8 @@ func TestBoxRestorePutsTheBoxBackInOrder(t *testing.T) {
 		}
 		at = i
 	}
-	for _, said := range []string{"   kept: github_token: the one already here\n", "came back: provider zai's API key (provider_zai)\n",
+	for _, said := range []string{"   kept: github_token: the one already here\n",
+		"   kept: extension ext-a's data from before the restore: " + engine.FinalBackups(w.p) + "/ext-a/before-restore-20261121T033000Z.tar.gz\n", "came back: provider zai's API key (provider_zai)\n",
 		"did not come back: repository secret o/r TOKEN", "/home/tester/.abox/opencode: a link, left alone"} {
 		if !strings.Contains(out, said) {
 			t.Errorf("no %q in:\n%s", said, out)
@@ -169,7 +170,9 @@ func TestBoxRestorePutsTheBoxBackInOrder(t *testing.T) {
 	if want := []string{"systemctl stop abox-agentd.service", "systemctl restart abox-agentd.service"}; !slices.Equal(units, want) {
 		t.Errorf("systemctl: %v", units)
 	}
-	if entries, _ := os.ReadDir(engine.FinalBackups(w.p)); len(entries) != 2 || dest == "" {
+	// the archive, its checksum, and a folder for each extension's replaced data
+	if entries, _ := os.ReadDir(engine.FinalBackups(w.p)); len(entries) != 4 || dest == "" ||
+		slices.ContainsFunc(entries, func(e os.DirEntry) bool { return strings.HasPrefix(e.Name(), ".staging-") }) {
 		t.Errorf("the staging stayed: %v", entries)
 	}
 }
@@ -239,14 +242,14 @@ func TestExtRestoreTakesAFolderAnArchiveOrTheNewest(t *testing.T) {
 	_ = os.MkdirAll(folder, 0o700)
 	w.write(filepath.Join(folder, "dump"), "by hand")
 	for _, from := range []string{folder, dest, ""} {
-		if got, err := w.engine().ExtRestore("ext-a", from); err != nil || (from != "" && got != from) || (from == "" && got != dest) {
+		if got, err := w.engine().ExtRestore("ext-a", from, false); err != nil || (from != "" && got.From != from) || (from == "" && got.From != dest) {
 			t.Fatalf("%q: %q %v", from, got, err)
 		}
 	}
 	if !slices.Equal(w.given, []string{"ext-a: by hand", "ext-a: rows", "ext-a: rows"}) {
 		t.Errorf("the hook got %q", w.given)
 	}
-	if _, err := w.engine().ExtRestore("nope", ""); err == nil || err.Error() != "nope is not an installed extension with a data.restore hook" {
+	if _, err := w.engine().ExtRestore("nope", "", false); err == nil || err.Error() != "nope is not an installed extension with a data.restore hook" {
 		t.Errorf("%v", err)
 	}
 }
@@ -257,7 +260,7 @@ func TestExtRestoreTakesTheArchiveMadeLast(t *testing.T) {
 	w, boxArchive := restoreWorld(t)
 	restored := func(want string) {
 		t.Helper()
-		if got, err := w.engine().ExtRestore("ext-a", ""); err != nil || got != want {
+		if got, err := w.engine().ExtRestore("ext-a", "", false); err != nil || got.From != want {
 			t.Errorf("restored %q (%v), want %q", got, err, want)
 		}
 	}

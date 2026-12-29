@@ -31,9 +31,11 @@ export interface OpExtBackedUp {
   archive: string;
 }
 
-/** ext.restore: without archive, the extension's archives in /var/backups/abox/ID, newest first; with one, restored. */
+/** ext.restore: without archive, the extension's archives in /var/backups/abox/ID, newest first; with one, restored, and before:
+ * the archive of the data that it replaced (absent when there was none). */
 export interface OpExtRestored {
   id: string;
   archives: string[];
   restored?: string;
+  before?: string;
 }

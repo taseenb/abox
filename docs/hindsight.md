@@ -149,6 +149,9 @@ be running, else nothing changes and it names `sudo abox config sync`. abox stop
 not the database). The hook restores the dump into a new database, which then takes the old one's place, starts the API
 and waits up to ten minutes for it to be healthy. If the restore fails, Memory is as it was.
 
+What Memory learned after the dump is not in it. abox first backs up the database that it replaces
+([operations](operations.md#backup-and-restore)) and prints the command that undoes the restore.
+
 ## Upgrading
 
 Memory updates with abox, because the release pins its images and plugin. The upgrade takes a logical dump first and

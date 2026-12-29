@@ -445,8 +445,11 @@ func (k *BoxRestore) extension(id string) error {
 		return nil
 	}
 	k.info("restoring extension %s's data", id)
-	ok, err := e.RestoreData(m, k.staged("ext/"+id))
-	if err == nil && ok {
+	before, err := e.ReplaceData(m, k.staged("ext/"+id), false)
+	if before != "" {
+		k.kept = append(k.kept, "extension "+id+"'s data from before the restore: "+before)
+	}
+	if err == nil {
 		k.back = append(k.back, "extension "+id+"'s data")
 	}
 	return err

@@ -78,7 +78,7 @@ Both commands take an `ARCHIVE` argument. `--dry-run` checks the archive, shows 
 
 An archive in another folder, such as one you wrote with `--out`, is not offered. Name it as the `ARCHIVE`.
 
-On a terminal, a restore with no `ARCHIVE` names the archive and asks once. If the box has several archives, in `/var/backups/abox/` and in the admin's home, it first asks `Which archive?` and lists them newest first, with the date, the abox version and the size. It then shows who made the archive and when, what is in it and what is not, and what the restore replaces. The restore replaces your configuration, prompts and admin files and each extension's data. The previous configuration is kept in `~/.abox/backups`. The question is `Restore it? Box on standby`. If you answer no, nothing changes.
+On a terminal, a restore with no `ARCHIVE` names the archive and asks once. If the box has several archives, in `/var/backups/abox/` and in the admin's home, it first asks `Which archive?` and lists them newest first, with the date, the abox version and the size. It then shows who made the archive and when, what is in it and what is not, and what the restore replaces. The restore replaces your configuration, prompts and admin files and each extension's data. The previous configuration is kept in `~/.abox/backups`, and the previous data of each extension in `/var/backups/abox/ID/before-restore-STAMP.tar.gz`. The question is `Restore it? Box on standby`. If you answer no, nothing changes.
 
 If you name an `ARCHIVE`, or if there is no terminal, the restore asks nothing. With no terminal and no `ARCHIVE`, it uses the newest archive in `/var/backups/abox/`.
 
@@ -112,6 +112,16 @@ abox ext restore ID
 ```
 
 `abox ext backup` takes `--out DIR`. Without it, the archive goes to `/var/backups/abox/ID/` and stays there until you run `abox ext purge`. `abox ext restore` takes an `ARCHIVE` or a `DIR`. Without one, on a terminal with several archives, it asks which one. Otherwise it takes the newest archive that holds the extension's data: a whole-box one in `/var/backups/abox/`, or one of the extension's own in `/var/backups/abox/ID/` (from `abox ext backup`, or the final backup of a removal). To restore another one, name it. The `ARCHIVE` may also be a whole-box archive from `abox backup`.
+
+A restore replaces all of the extension's data: what it learned or saved after the archive was made is not in it. So abox first backs up the data that are there, to `/var/backups/abox/ID/before-restore-STAMP.tar.gz`, and prints the command that undoes the restore:
+
+```text
+restore ok: hindsight from /var/backups/abox/hindsight/hindsight-20261201T020000Z.tar.gz
+The data from before: /var/backups/abox/hindsight/before-restore-20261229T101500Z.tar.gz
+To undo: sudo abox ext restore hindsight /var/backups/abox/hindsight/before-restore-20261229T101500Z.tar.gz
+```
+
+abox takes such an archive only when you name it or choose it from the list. If that backup fails, nothing is restored. To restore without it, for example over a damaged database, add `--no-backup`.
 
 In the web UI, Configuration, then Extensions, has **Back up** and **Restore…** in the menu of an extension with data. **Restore…** lists only the archives in `/var/backups/abox/ID/`. A whole-box backup and restore are commands only.
 

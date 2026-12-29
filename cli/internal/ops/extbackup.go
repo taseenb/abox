@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/taseenb/abox/cli/internal/backup"
 	"github.com/taseenb/abox/cli/internal/box"
+	"github.com/taseenb/abox/cli/internal/engine"
 	"github.com/taseenb/abox/cli/internal/extflow"
 )
 
@@ -41,6 +41,8 @@ type ExtRestored struct {
 	ID       string   `json:"id"`
 	Archives []string `json:"archives"`
 	Restored string   `json:"restored,omitempty"`
+	// Before: the archive of the data that the restore replaced
+	Before string `json:"before,omitempty"`
 }
 
 // extArchiveDir: the extension's own backup folder, the only place ext.restore takes an archive from.
@@ -80,7 +82,7 @@ func extRestore(ctx context.Context, d Deps, args ExtRestoreArgs) (*ExtRestored,
 	if m := InstalledManifest(d.S.FS, d.P, args.ID); m == nil || m.Data == nil || m.Data.Restore == "" {
 		return nil, Refused("%s is not an installed extension with a data.restore hook, so it has no data to restore. Run sudo abox ext status %s to see it", args.ID, args.ID)
 	}
-	archives := backup.ArchivesOf(dir, args.ID, "final")
+	archives := engine.OwnArchives(dir, args.ID)
 	res := &ExtRestored{ID: args.ID, Archives: append([]string{}, archives...)}
 	if args.Archive == "" {
 		return res, nil
@@ -97,11 +99,11 @@ func extRestore(ctx context.Context, d Deps, args ExtRestoreArgs) (*ExtRestored,
 		return nil, &Error{Kind: KindFailed, Detail: err.Error(), Err: err}
 	}
 	// ExtRestore opens the archive with its .sha256 checked (backup.Open) under the apply lock
-	from, err := eng.ExtRestore(args.ID, args.Archive)
+	done, err := eng.ExtRestore(args.ID, args.Archive, false)
 	if err != nil {
 		return nil, &Error{Kind: KindFailed, Detail: args.ID + "'s data were not restored: " + err.Error(), Err: err}
 	}
-	res.Restored = from
+	res.Restored, res.Before = done.From, done.Before
 	return res, nil
 }
 
