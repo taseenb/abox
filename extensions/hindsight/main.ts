@@ -105,7 +105,8 @@ export function restoreFrom(io: Io, dir: string | undefined, wait = healthWait):
   const next = `${database}_next`;
   const last = `${database}_last`;
   const restored = sql(io, `DROP DATABASE IF EXISTS ${next}`, `CREATE DATABASE ${next}`) &&
-    docker(io, ["exec", "-i", container, "pg_restore", "-U", user, "-d", next, "--exit-on-error", "--no-owner"], [fd, "ignore", "inherit"]) &&
+    docker(io, ["exec", "-i", container, "pg_restore", "-U", user, "-d", next, "--exit-on-error", "--no-owner"],
+      [fd, "ignore", "inherit"]) &&
     sql(io, `DROP DATABASE IF EXISTS ${last}`,
       `BEGIN; ALTER DATABASE ${database} RENAME TO ${last}; ALTER DATABASE ${next} RENAME TO ${database}; COMMIT`);
   closeSync(fd);

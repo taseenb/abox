@@ -374,8 +374,8 @@ test("restore: the API alone stopped, the dump restored, the API started, health
   restoreFrom(w.io, w.dumps);
   assert.equal(readFileSync(join(w.dir, "restored"), "utf8"), "PGDMP-rows");
   const steps = w.log().filter((l) => !/container inspect|pg_isready/.test(l)).map((l) => l.split(" ").slice(0, 3).join(" "));
-  assert.deepEqual(steps, ["docker stop --time", "docker exec abox-hindsight-db", "docker exec -i", "docker exec abox-hindsight-db",
-    "docker exec abox-hindsight-db", "docker start abox-hindsight",
+  assert.deepEqual(steps, ["docker stop --time", "docker exec -e", "docker exec -i", "docker exec -e", "docker exec -e",
+    "docker start abox-hindsight",
     "docker inspect --format", "docker inspect --format", "docker inspect --format"]);
   assert.ok(w.log().includes("docker stop --time 75 abox-hindsight"));
   assert.deepEqual(w.slept, [2000, 2000]);

@@ -105,10 +105,10 @@ export function pgvector(io: Io): string {
 }
 
 // sql runs each statement on its own (CREATE DATABASE takes no transaction), from the server's own database: Memory's
-// can be renamed. False: one failed, and none after it ran.
+// can be renamed. Its notices (a database that is not there to drop) stay out. False: one failed, and none after it ran.
 export function sql(io: Io, ...statements: string[]): boolean {
-  return docker(io, ["exec", container, "psql", "-U", user, "-d", "postgres", "-qv", "ON_ERROR_STOP=1",
-    ...statements.flatMap((s) => ["-c", s])]);
+  return docker(io, ["exec", "-e", "PGOPTIONS=-c client_min_messages=warning", container, "psql", "-U", user, "-d", "postgres",
+    "-qv", "ON_ERROR_STOP=1", ...statements.flatMap((s) => ["-c", s])]);
 }
 
 // images: the release's pinned images (ABOX_EXT_IMAGES, NAME to REPO:TAG@sha256:HEX), Memory's two required.
